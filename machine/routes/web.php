@@ -83,6 +83,9 @@ $router->group(['prefix' => 'master-jenis-dokumen',  'as' => 'master-jenis-dokum
 // Workflow
 $router->group(['prefix' => 'workflow',  'as' => 'workflow.'], function () use ($router){
 
+    Route::get('/sop', 'SopOkhController@index')->name('sop.index');
+    Route::get('/sop/{code}', 'SopOkhController@show')->name('sop.show');
+
     Route::post("data-pengajuan", "WorkflowController@dataPengajuan")->name('data-pengajuan');
     Route::post("submit-pengajuan", "WorkflowController@submitPengajuan")->name('submit-pengajuan');
     Route::post("update-status", "WorkflowController@updateStatus")->name('update-status');
