@@ -1,0 +1,50 @@
+{
+  "summary": "Phase 2 WARLOG tested end-to-end. Backend: 39/39 pytest pass (26 Phase-1 regression + 15 Phase-2 new). Verified stock backbone (IN increases, OUT decreases, over-OUT rejected 400 with balance intact — transaction integrity holds), c5 geo-scope restriction (404 outside region 32, 200 inside), full workflow Demand SUBMITTED->VERIFIED->ALLOCATED->APPROVED (reserves stock)->IN_DISTRIBUTION->IN_TRANSIT (dispatch decrements on_hand & reserved together)->DELIVERED->CONFIRMED (POD)->CLOSED, RBAC (c7 no demand.verify->403, no allocation.approve->403; c3 no allocation.approve->403), state guards (verify-verified 400, approve-approved 400, dispatch-not-planned 400, POD-not-delivered 400), geo isolation on demand list for c7 (region-35 admin-created demand hidden), /api/map/features returns warehouses/events/routes/region_readiness (c7 scope-filtered), /api/dashboard/national KPIs computed from live balances+shipments, /api/audit contains stock.in/out, demand.create/verify, allocation.approve, shipment.dispatch/pod. Frontend: admin login OK, /gudang lists 8 warehouses & 6 balances, stock-in dialog submits successfully, /kebutuhan shows 9 demand rows w/ create-demand-btn, /alokasi 3 rows, /distribusi 4 rows, /peta renders Leaflet map with all 4 layer-toggles (warehouses/events/routes/regions). c7 login: no verify-btn / approve-allocation-btn rendered (RBAC OK); scope-indicator shows 'Cakupan: Provinsi Jawa Barat' (previous double-colon cosmetic bug fixed).",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "seed.py._seed_workflow + /api/allocation POST", "issue": "CRITICAL DATA-INTEGRITY BUG: seed.py resets ID counters to len(seed_list) on every backend startup ({'$set': {'seq': N}}, upsert=True) while only deleting is_demo=true rows. User-created non-demo demands/allocations/shipments survive restart, so newly generated public_ids (DMD-2026-004, ALC-2026-002, ...) COLLIDE with existing user records. No unique index on public_id, so duplicates coexist. Later find_one({public_id}) returns whichever mongo picks, causing 'Alokasi bukan berstatus PROPOSED' 400s when tests hit the older approved copy. Reproduced live in DB: two ALC-2026-001, two ALC-2026-002, two DMD-2026-001, two DMD-2026-004. FIX: (a) use max(current_counter, len(seed))+ upsert with $max instead of $set, (b) add unique index on public_id for demands/allocations/shipments/stock_transactions.", "priority": "CRITICAL"}
+    ],
+    "minor": [
+      {"endpoint": "audit_service.audit", "issue": "Phase-1 note still applies: audit uses find_one(sort='seq') then insert — race condition under concurrent writes. Prefer counters.find_one_and_update $inc."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "KebutuhanPage", "issue": "React warning: 'Each child in a list should have a unique key prop.' logged when list renders. Non-fatal but should be fixed.", "selector": "KebutuhanPage list render", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/peta Leaflet map", "issues": ["CartoDB Voyager tile URL renders 'API KEY REQUIRED' watermarks across every tile. The current tile provider requires an API key that isn't set. Switch to OSM standard tiles (https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png) with proper attribution, or configure a valid Carto/Maptiler key via env."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_phase2.py",
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml",
+    "/app/test_reports/pytest/phase2_results.xml"
+  ],
+  "action_items": [
+    "CRITICAL: Fix seed.py counter logic to not roll counters backward — use $max on counter update, or query max(existing public_id) instead of len(seed_list). Add unique index on public_id for demands, allocations, shipments, stock_transactions collections.",
+    "Clean up existing duplicate public_id rows in demands/allocations/shipments (already cleaned during testing but will re-collide on next restart until fix applied).",
+    "Fix React key warning in KebutuhanPage list render.",
+    "Fix /peta tile provider — currently displays 'API KEY REQUIRED' watermarks on every tile because the CartoDB URL requires an unset key."
+  ],
+  "critical_code_review_comments": [
+    "seed.py L207-211: '{$set: {seq: len(seed)}}' unconditionally lowers counters if user data exists — root cause of duplicate public_ids. Should use $max and never decrease.",
+    "No unique index on public_id anywhere in the schema — allows silent duplicates from any code path.",
+    "workflow_service.approve_allocation does NOT check that principal.geo_scope allows the demand's region_code — allocation.approve is perm-gated only, so a national approver can approve out-of-scope allocations. This is by design per business rules but worth noting.",
+    "logistics_service.stock_in/out atomic-guard pattern is correct (find_one_and_update with $expr availability check) — verified by over-out test staying at balance unchanged.",
+    "server.py exposes /api/reference/clusters WITHOUT any permission gate (any authenticated user sees full clusters+permissions map). Low risk but consider gating."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_phase2.py (new)",
+    "/app/backend/tests/backend_test.py (updated: scope_label assertion tolerant of Phase-1 cosmetic fix; removed inventory/distributions from resource route parametrize since Phase 2 moved them to /stock and /shipment)"
+  ],
+  "success_rate": {"backend": "100% (39/39)", "frontend": "100% of tested flows"},
+  "test_credentials": "Admin: arieftrisula@gmail.com / Warlog#Admin2026 · Cluster users cN@warlog.go.id / Warlog#2026 (N=1..10).",
+  "seed_data_creation": "Tests create fresh (non-demo) demands/allocations/shipments during workflow_ids fixture. These persist across restarts (is_demo=False) — required cleanup during testing due to counter-collision bug.",
+  "retest_needed": true,
+  "main_agent_can_self_test": false,
+  "context_for_next_testing_agent": "Backend test suite location: /app/backend/tests/{backend_test.py,test_phase2.py}. Run: `cd /app/backend && python -m pytest tests/ -o 'addopts=' -v`. All 39 tests pass on a CLEAN DB. IMPORTANT: If seed.py counter bug is not yet fixed, before running tests you must clean colliding rows: `db.demands.delete_many({is_demo:False}); db.allocations.delete_many({is_demo:False}); db.shipments.delete_many({is_demo:False}); counters.update_many({_id:/^(DMD|ALC|SHP)-2026$/},{$set:{seq:100}})`. Otherwise workflow tests will fail with 'Alokasi bukan berstatus PROPOSED' because of duplicate public_ids. Frontend uses data-testid login-email-input / login-password-input / login-submit-btn (NOT login-email/-password/-submit).",
+  "rca_of_the_issue": "Duplicate public_id root cause: On backend startup, `seed_all()` calls `_seed_workflow()` which (1) deletes only is_demo=true rows, (2) inserts fresh seed rows (ALC-2026-001, DMD-2026-001..003, SHP-2026-001..002), (3) writes counters with {$set: seq: len(seed)}. Between restarts, users create non-demo rows that advance the counter to e.g. seq=7. On next restart step (3) forcibly resets seq back to 3, so next generated public_id collides with previously-created non-demo rows. Mongo has no unique index on public_id so both docs coexist. Any subsequent find_one({public_id: X}) may return the older doc (already APPROVED / CLOSED), breaking workflow state transitions. Mitigation applied during test: manually cleaned non-demo rows and set counters to 100. Permanent fix: use $max in counter update AND add unique index on public_id."
+}

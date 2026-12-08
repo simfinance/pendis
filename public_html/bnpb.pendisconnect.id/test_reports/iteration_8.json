@@ -1,0 +1,42 @@
+{
+  "summary": "Iteration 8: BL-04 SKU Mapping UI - All 7 frontend interactive flows tested and verified successfully. Resolved CRITICAL/WARNING/INFO mismatches, created and edited mappings with live validation, verified history tracking, audit trail, and responsive design.",
+  "backend_issues": {
+    "critical_bugs": [],
+    "flaky_endpoints": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "passed_tests": [
+    "FLOW 1: Resolve CRITICAL mismatch (INA-HYG-KIT:MISSING_MASTER) - ACCEPT option correctly NOT offered, empty note validation working, successful resolution with FKIT, CRITICAL count became 0",
+    "FLOW 2: UOM conversion (INA-BLK-STD:UOM_MISMATCH) - UOM_CONVERSION resolution type selected, factor set to 1, resolved status shows SELESAI with resolver email c8@warlog.go.id",
+    "FLOW 3: Create mapping with live validation (INA-VEL-4X4→TERPAL) - CATEGORY_MISMATCH warning appeared, SUGGESTED mapping created with validation 'catatan' chip",
+    "FLOW 4: Editable mapping (core BL-04 requirement) - Edited SUGGESTED mapping (TERPAL→TENDA), confirmed to CONFIRMED status, edited CONFIRMED mapping again (TENDA→TERPAL), 'sebelumnya: TERPAL' shown, version incremented to v3",
+    "FLOW 5: History dialog - 4 history entries displayed with UPDATED entries showing from_sku→to_sku transitions, actor email c8@warlog.go.id and note text visible",
+    "FLOW 6: Audit evidence - All 4 expected action types found: sku.mapping.create, sku.mapping.update, sku.mapping.confirm, sku.mismatch.resolve with proper actor emails and timestamps",
+    "FLOW 7: Responsive check - Desktop 1920x800: no horizontal overflow, no React errors; Mobile 390x844: no horizontal overflow, no React errors, dialogs usable and fit within 390px viewport"
+  ],
+  "test_report_links": [
+    "/root/.emergent/automation_output/20260910_160838/console_20260910_160838.log",
+    "/root/.emergent/automation_output/20260910_161018/console_20260910_161018.log",
+    ".screenshots/flow_initial.png",
+    ".screenshots/flow2_completed.png",
+    ".screenshots/flow3_mapping_created.png",
+    ".screenshots/flow4_editable_mapping.png",
+    ".screenshots/flow5_history.png",
+    ".screenshots/flow6_audit_page.png",
+    ".screenshots/flow7_desktop_1920x800.png",
+    ".screenshots/flow7_mobile_390x844.png",
+    ".screenshots/flow7_mobile_dialog.png"
+  ],
+  "action_item_for_main_agent": "",
+  "updated_files": [],
+  "success_percentage": {
+    "frontend": "100% (7/7 flows passed)",
+    "backend": "Not tested (as instructed - pytest already verified 190 passed over 5 runs)"
+  },
+  "should_call_test_agent_after_fix": false,
+  "should_main_agent_test_itself": false
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="12" time="8.710" timestamp="2026-09-09T16:15:29.685378+00:00" hostname="agent-env-c86ce016-918c-4dd5-a7f6-d2f44732996f"><testcase classname="tests.test_phase3.TestLockout" name="test_lockout_after_5_fails_then_429" time="1.108"><failure message="AssertionError: expected 429 on 6th, got 401 detail=Email atau kata sandi salah — 2 percobaan tersisa sebelum akun terkunci&#10;assert 401 == 429">tests/test_phase3.py:69: in test_lockout_after_5_fails_then_429
+    assert codes[5] == 429, f"expected 429 on 6th, got {codes[5]} detail={details[5]}"
+E   AssertionError: expected 429 on 6th, got 401 detail=Email atau kata sandi salah — 2 percobaan tersisa sebelum akun terkunci
+E   assert 401 == 429</failure></testcase><testcase classname="tests.test_phase3.TestLockout" name="test_success_clears_counter" time="3.795" /><testcase classname="tests.test_phase3.TestLiveNLRI" name="test_nlri_shape_and_live_flag" time="0.463"><failure message="AssertionError: assert ('name' in {'dimension': 'Logistics Availability', 'score': 73})">tests/test_phase3.py:112: in test_nlri_shape_and_live_flag
+    assert "name" in dim and "score" in dim
+E   AssertionError: assert ('name' in {'dimension': 'Logistics Availability', 'score': 73})</failure></testcase><testcase classname="tests.test_phase3.TestLiveNLRI" name="test_c10_can_view_nlri" time="0.546" /><testcase classname="tests.test_phase3.TestLiveNLRI" name="test_c7_no_resilience_view" time="0.524"><failure message="AssertionError: 200&#10;assert 200 == 403&#10; +  where 200 = &lt;Response [200]&gt;.status_code">tests/test_phase3.py:121: in test_c7_no_resilience_view
+    assert r.status_code == 403, r.status_code
+E   AssertionError: 200
+E   assert 200 == 403
+E    +  where 200 = &lt;Response [200]&gt;.status_code</failure></testcase><testcase classname="tests.test_phase3.TestLiveNLRI" name="test_nlri_reflects_stock_changes" time="0.430"><failure message="KeyError: 'name'">tests/test_phase3.py:145: in test_nlri_reflects_stock_changes
+    la_before = _dim(before, "Logistics Availability") or _dim(before, "Availability")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase3.py:142: in _dim
+    if name.lower() in x["name"].lower():
+                       ^^^^^^^^^
+E   KeyError: 'name'</failure></testcase><testcase classname="tests.test_phase3.TestChoropleth" name="test_admin_geojson" time="0.109" /><testcase classname="tests.test_phase3.TestChoropleth" name="test_c7_scoped_to_jabar" time="0.101" /><testcase classname="tests.test_phase3.TestAIAllocation" name="test_ai_suggestion_shape_and_no_side_effect" time="0.398" /><testcase classname="tests.test_phase3.TestAIAllocation" name="test_c7_no_allocation_write" time="0.411" /><testcase classname="tests.test_phase3.TestAIAllocation" name="test_governance_c3_cannot_approve" time="0.617" /><testcase classname="tests.test_phase3.TestAuditPhase3" name="test_audit_has_ai_suggestion" time="0.111" /></testsuite></testsuites>

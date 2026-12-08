@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIM-SOP Pendis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F4EC;
+    --surface:#FFFFFF;
+    --surface-2:#EFEBDD;
+    --ink:#1B2420;
+    --ink-soft:#5B6259;
+    --border:#E1DCC9;
+    --primary:#0B4A33;
+    --primary-dark:#083825;
+    --primary-tint:#E5EFE8;
+    --gold:#A9781F;
+    --gold-tint:#F3E9D1;
+    --amber:#B4791B;
+    --amber-tint:#FBF0DD;
+    --green-ok:#2E7D4F;
+    --green-ok-tint:#E4F3EA;
+    --red:#B23B2E;
+    --red-tint:#FBE7E3;
+    --radius-s:4px;
+    --radius-m:8px;
+    --font-head:"IBM Plex Serif", Georgia, serif;
+    --font-body:"IBM Plex Sans", Arial, sans-serif;
+  }
+  :root:not([data-theme="light"]){
+    --bg:#F6F4EC; --surface:#FFFFFF; --surface-2:#EFEBDD; --ink:#1B2420; --ink-soft:#5B6259; --border:#E1DCC9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#12160F; --surface:#181D17; --surface-2:#1E241C; --ink:#EDEFE6; --ink-soft:#A8AF9F; --border:#2B3327;
+      --primary-tint:#1B2E22; --gold-tint:#2B2415; --amber-tint:#2B2213; --green-ok-tint:#16281E; --red-tint:#2C1815;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#12160F; --surface:#181D17; --surface-2:#1E241C; --ink:#EDEFE6; --ink-soft:#A8AF9F; --border:#2B3327;
+    --primary-tint:#1B2E22; --gold-tint:#2B2415; --amber-tint:#2B2213; --green-ok-tint:#16281E; --red-tint:#2C1815;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--font-body);
+    min-height:100vh; display:flex; font-size:14.5px; line-height:1.5;
+  }
+  h1,h2,h3,h4{font-family:var(--font-head); font-weight:600; margin:0 0 6px 0; color:var(--ink);}
+  a{color:inherit;}
+  button{font-family:var(--font-body); cursor:pointer;}
+  ::-webkit-scrollbar{width:10px;height:10px;}
+  ::-webkit-scrollbar-thumb{background:var(--border); border-radius:6px;}
+
+  /* ---------- Sidebar ---------- */
+  .sidebar{
+    width:250px; flex:0 0 250px; background:var(--primary-dark); color:#EFF4EF;
+    display:flex; flex-direction:column; position:sticky; top:0; height:100vh; overflow-y:auto;
+  }
+  .brand{
+    padding:22px 20px 16px 20px; border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .brand .mark{
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand .mark .dot{width:10px;height:10px;border-radius:50%;background:var(--gold);flex:0 0 auto;}
+  .brand h1{font-size:17px; color:#fff; letter-spacing:.2px;}
+  .brand p{margin:4px 0 0 0; font-size:11.5px; color:#B9C7BC;}
+  nav{padding:14px 10px; flex:1;}
+  .nav-group-label{
+    font-size:11px; color:#8FA294; padding:14px 10px 6px 10px; font-weight:600;
+  }
+  .nav-item{
+    display:flex; align-items:center; gap:10px; width:100%; text-align:left;
+    padding:9px 12px; border:none; background:transparent; color:#DCE7DF;
+    border-radius:var(--radius-s); font-size:13.5px; margin-bottom:2px;
+  }
+  .nav-item svg{flex:0 0 auto; opacity:.85;}
+  .nav-item:hover{background:rgba(255,255,255,.06);}
+  .nav-item.active{background:var(--gold); color:#23200E; font-weight:600;}
+  .nav-item.active svg{opacity:1;}
+  .nav-badge{
+    margin-left:auto; background:var(--red); color:#fff; font-size:10.5px;
+    padding:1px 6px; border-radius:10px; font-weight:600;
+  }
+  .sidebar-foot{padding:14px 20px; border-top:1px solid rgba(255,255,255,.12); font-size:11px; color:#8FA294;}
+
+  /* ---------- Topbar ---------- */
+  .main{flex:1; min-width:0; display:flex; flex-direction:column;}
+  .topbar{
+    background:var(--surface); border-bottom:1px solid var(--border);
+    padding:14px 26px; display:flex; align-items:center; gap:16px; position:sticky; top:0; z-index:5;
+  }
+  .topbar h2{font-size:19px;}
+  .topbar .sub{color:var(--ink-soft); font-size:12.5px; margin-top:2px;}
+  .role-switch{margin-left:auto; display:flex; align-items:center; gap:8px;}
+  .role-switch label{font-size:12px; color:var(--ink-soft);}
+  select, input[type=text], input[type=date], input[type=file], textarea{
+    font-family:var(--font-body); border:1px solid var(--border); background:var(--surface);
+    color:var(--ink); border-radius:var(--radius-s); padding:8px 10px; font-size:13.5px;
+  }
+  textarea{resize:vertical;}
+  .content{padding:24px 26px 60px 26px; max-width:1180px;}
+  .view{display:none;}
+  .view.active{display:block; animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;}}
+
+  /* ---------- Common components ---------- */
+  .grid{display:grid; gap:16px;}
+  .cols-4{grid-template-columns:repeat(4,1fr);}
+  .cols-3{grid-template-columns:repeat(3,1fr);}
+  .cols-2{grid-template-columns:1.3fr .7fr;}
+  @media (max-width:900px){.cols-4{grid-template-columns:repeat(2,1fr);} .cols-3{grid-template-columns:1fr;} .cols-2{grid-template-columns:1fr;}}
+
+  .card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-m); padding:18px;
+  }
+  .stat-card .stat-label{font-size:12px; color:var(--ink-soft); text-transform:none;}
+  .stat-card .stat-value{font-family:var(--font-head); font-size:30px; margin-top:6px;}
+  .stat-card .stat-note{font-size:11.5px; margin-top:6px; color:var(--ink-soft);}
+  .stat-card.accent{border-left:4px solid var(--primary);}
+  .stat-card.accent-gold{border-left:4px solid var(--gold);}
+  .stat-card.accent-red{border-left:4px solid var(--red);}
+  .stat-card.accent-green{border-left:4px solid var(--green-ok);}
+
+  table{width:100%; border-collapse:collapse; font-size:13.2px;}
+  th{
+    text-align:left; font-size:11.5px; color:var(--ink-soft); font-weight:600;
+    padding:9px 10px; border-bottom:1px solid var(--border); white-space:nowrap;
+  }
+  td{padding:11px 10px; border-bottom:1px solid var(--border); vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  .table-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius-m); background:var(--surface);}
+
+  .pill{
+    display:inline-block; padding:3px 10px; border-radius:999px; font-size:11.5px; font-weight:600; white-space:nowrap;
+  }
+  .pill.diajukan{background:var(--gold-tint); color:var(--gold);}
+  .pill.diproses{background:var(--amber-tint); color:var(--amber);}
+  .pill.dikembalikan{background:var(--red-tint); color:var(--red);}
+  .pill.disahkan, .pill.selesai{background:var(--green-ok-tint); color:var(--green-ok);}
+  .pill.terlambat{background:var(--red-tint); color:var(--red);}
+
+  .btn{
+    border-radius:var(--radius-s); border:1px solid var(--border); background:var(--surface);
+    padding:8px 14px; font-size:13px; font-weight:600; color:var(--ink);
+  }
+  .btn:hover{border-color:var(--primary);}
+  .btn-primary{background:var(--primary); border-color:var(--primary); color:#fff;}
+  .btn-primary:hover{background:var(--primary-dark);}
+  .btn-gold{background:var(--gold); border-color:var(--gold); color:#241D0B;}
+  .btn-danger{background:transparent; border-color:var(--red); color:var(--red);}
+  .btn-sm{padding:5px 10px; font-size:12px;}
+  .btn-row{display:flex; gap:8px; flex-wrap:wrap;}
+
+  .section-title{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; gap:10px; flex-wrap:wrap;}
+  .section-title p{margin:2px 0 0 0; color:var(--ink-soft); font-size:12.8px;}
+
+  .field{margin-bottom:14px;}
+  .field label{display:block; font-size:12.5px; font-weight:600; margin-bottom:5px; color:var(--ink-soft);}
+  .field input, .field select, .field textarea{width:100%;}
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:0 16px;}
+  @media (max-width:700px){.form-grid{grid-template-columns:1fr;}}
+
+  .hint{font-size:11.5px; color:var(--ink-soft); margin-top:4px;}
+  .divider{height:1px; background:var(--border); margin:18px 0;}
+  .empty{padding:34px 10px; text-align:center; color:var(--ink-soft); font-size:13px;}
+
+  /* timeline / swimlane */
+  .timeline{display:flex; flex-wrap:wrap; gap:0; margin-top:6px;}
+  .tl-step{
+    flex:1 1 150px; min-width:150px; border-top:3px solid var(--border); padding:14px 12px 0 12px; position:relative;
+  }
+  .tl-step .tl-dot{
+    position:absolute; top:-8px; left:12px; width:13px; height:13px; border-radius:50%; background:var(--border); border:2px solid var(--surface);
+  }
+  .tl-step.done{border-top-color:var(--green-ok);} .tl-step.done .tl-dot{background:var(--green-ok);}
+  .tl-step.current{border-top-color:var(--gold);} .tl-step.current .tl-dot{background:var(--gold);}
+  .tl-step.pending{border-top-color:var(--border);} .tl-step.pending .tl-dot{background:var(--border);}
+  .tl-role{font-size:11px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.03em;}
+  .tl-name{font-size:13px; font-weight:600; margin:3px 0 3px 0;}
+  .tl-meta{font-size:11.5px; color:var(--ink-soft);}
+
+  details.sop-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-m); padding:14px 16px; margin-bottom:12px;}
+  details.sop-card summary{cursor:pointer; font-family:var(--font-head); font-size:15.5px; font-weight:600; list-style:none;}
+  details.sop-card summary::-webkit-details-marker{display:none;}
+  details.sop-card summary::before{content:"›"; display:inline-block; margin-right:8px; transition:transform .15s; color:var(--gold); font-weight:700;}
+  details.sop-card[open] summary::before{transform:rotate(90deg);}
+  .sop-meta{display:flex; gap:16px; flex-wrap:wrap; margin:10px 0 4px 0; font-size:12px; color:var(--ink-soft);}
+  .sop-meta span b{color:var(--ink);}
+  .sop-block{margin-top:12px;}
+  .sop-block h4{font-size:12.5px; text-transform:none; color:var(--ink-soft); margin-bottom:6px;}
+  .sop-block ul{margin:0; padding-left:18px; font-size:13px;}
+  .sop-block li{margin-bottom:3px;}
+  .warn-box{background:var(--red-tint); color:var(--red); border-radius:var(--radius-s); padding:10px 12px; font-size:12.8px; margin-top:10px;}
+
+  .toast-wrap{position:fixed; top:18px; right:18px; z-index:50; display:flex; flex-direction:column; gap:8px;}
+  .toast{background:var(--primary); color:#fff; padding:12px 16px; border-radius:var(--radius-s); font-size:13px; box-shadow:0 6px 18px rgba(0,0,0,.18); max-width:320px;}
+  .toast.err{background:var(--red);}
+
+  .bar-chart{display:flex; align-items:flex-end; gap:18px; height:190px; padding:10px 4px 0 4px;}
+  .bar-chart .bar-col{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;}
+  .bar-pair{display:flex; align-items:flex-end; gap:4px; height:100%; width:100%; justify-content:center;}
+  .bar{width:16px; border-radius:3px 3px 0 0;}
+  .bar.actual{background:var(--primary);}
+  .bar.sla{background:var(--gold);}
+  .bar-col .bar-label{font-size:10.5px; color:var(--ink-soft); margin-top:8px; text-align:center; line-height:1.25;}
+  .legend{display:flex; gap:18px; font-size:12px; color:var(--ink-soft); margin-top:6px;}
+  .legend span{display:flex; align-items:center; gap:6px;}
+  .legend i{width:10px; height:10px; border-radius:2px; display:inline-block;}
+
+  .checklist label{display:flex; align-items:flex-start; gap:8px; font-size:13px; padding:6px 0; border-bottom:1px dashed var(--border);}
+  .checklist label:last-child{border-bottom:none;}
+
+  .modal-backdrop{position:fixed; inset:0; background:rgba(10,14,10,.45); display:none; align-items:center; justify-content:center; z-index:40; padding:20px;}
+  .modal-backdrop.show{display:flex;}
+  .modal{background:var(--surface); border-radius:var(--radius-m); max-width:640px; width:100%; max-height:86vh; overflow-y:auto; padding:22px; border:1px solid var(--border);}
+  .modal-head{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;}
+  .modal-close{background:none;border:none;font-size:20px;color:var(--ink-soft);line-height:1;}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="mark"><span class="dot"></span><h1>SIM-SOP Pendis</h1></div>
+    <p>Ditjen Pendidikan Islam &middot; Kemenag RI</p>
+  </div>
+  <nav id="navList">
+    <div class="nav-group-label">Pemantauan</div>
+    <button class="nav-item" data-view="dashboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</button>
+    <button class="nav-item" data-view="pelacakan"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.6" y2="16.6"/></svg>Pelacakan Berkas</button>
+
+    <div class="nav-group-label">Proses Kerja</div>
+    <button class="nav-item" data-view="pengajuan"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Pengajuan Usulan</button>
+    <button class="nav-item" data-view="kotak-kerja"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M3 11h18M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Kotak Kerja <span class="nav-badge" id="badgeKotak">0</span></button>
+    <button class="nav-item" data-view="verifikasi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Verifikasi Berkas</button>
+    <button class="nav-item" data-view="draft"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Draft &amp; Paraf</button>
+    <button class="nav-item" data-view="pengesahan"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 2v4M16 2v4M4 10h16"/></svg>Pengesahan</button>
+
+    <div class="nav-group-label">Data &amp; Arsip</div>
+    <button class="nav-item" data-view="arsip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 13h4"/></svg>Arsip Digital</button>
+    <button class="nav-item" data-view="master-sop"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Master Data SOP</button>
+    <button class="nav-item" data-view="pengguna"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1"/><circle cx="17" cy="8" r="3"/><path d="M23 21v-1a5 5 0 0 0-4-4.9"/></svg>Pengguna &amp; Peran</button>
+    <button class="nav-item" data-view="laporan"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>Laporan &amp; Statistik</button>
+    <button class="nav-item" data-view="pengaturan"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09A1.65 1.65 0 0 0 15 4.6a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Pengaturan</button>
+  </nav>
+  <div class="sidebar-foot">Prototipe non-fungsional &middot; Data contoh (dummy)</div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div>
+      <h2 id="topTitle">Dashboard</h2>
+      <div class="sub" id="topSub">Ringkasan seluruh usulan SOP di lingkungan Ditjen Pendidikan Islam</div>
+    </div>
+    <div class="role-switch">
+      <label for="roleSelect">Masuk sebagai</label>
+      <select id="roleSelect">
+        <option value="Pengusul">Pengusul</option>
+        <option value="Sekretaris Ditjen">Sekretaris Ditjen</option>
+        <option value="Ketua Tim">Ketua Tim</option>
+        <option value="Kasubtim">Kasubtim</option>
+        <option value="Pelaksana/Fungsional" selected>Pelaksana/Fungsional</option>
+        <option value="Direktur Jenderal">Direktur Jenderal</option>
+        <option value="Admin">Admin</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ================= DASHBOARD ================= -->
+    <section class="view active" id="view-dashboard">
+      <div class="grid cols-4" style="margin-bottom:20px;">
+        <div class="card stat-card accent">
+          <div class="stat-label">Total Usulan Berjalan</div>
+          <div class="stat-value" id="statTotal">-</div>
+          <div class="stat-note">Semua jenis SOP</div>
+        </div>
+        <div class="card stat-card accent-gold">
+          <div class="stat-label">Menunggu Tindak Lanjut</div>
+          <div class="stat-value" id="statProses">-</div>
+          <div class="stat-note">Berada di Kotak Kerja pelaksana</div>
+        </div>
+        <div class="card stat-card accent-red">
+          <div class="stat-label">Lewat Batas Waktu Baku</div>
+          <div class="stat-value" id="statTerlambat">-</div>
+          <div class="stat-note">Perlu eskalasi</div>
+        </div>
+        <div class="card stat-card accent-green">
+          <div class="stat-label">Selesai / Disahkan</div>
+          <div class="stat-value" id="statSelesai">-</div>
+          <div class="stat-note">30 hari terakhir</div>
+        </div>
+      </div>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <div class="section-title"><h3>Usulan Terbaru</h3><p></p></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>No. Tracking</th><th>Jenis SOP</th><th>Pengusul</th><th>Tahap Saat Ini</th><th>Status</th></tr></thead>
+              <tbody id="dashboardTable"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Distribusi per Jenis SOP</h3>
+          <div id="distList" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PENGAJUAN ================= -->
+    <section class="view" id="view-pengajuan">
+      <div class="section-title">
+        <div><h3>Ajukan Usulan Baru</h3><p>Pilih jenis SOP — kolom isian akan menyesuaikan kelengkapan yang dipersyaratkan.</p></div>
+      </div>
+      <div class="grid cols-2">
+        <form class="card" id="formUsulan">
+          <div class="field">
+            <label>Jenis SOP</label>
+            <select id="fJenis"></select>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label>Nama Pengusul</label><input type="text" id="fNama" placeholder="Nama lengkap" required></div>
+            <div class="field"><label>NIP</label><input type="text" id="fNip" placeholder="197xxxxxxxxxxxxxxx"></div>
+            <div class="field"><label>Unit Kerja / Satker Asal</label><input type="text" id="fUnit" placeholder="Kanwil / PTKIN / Direktorat / Eselon I" required></div>
+            <div class="field"><label>Nomor Surat Usulan</label><input type="text" id="fNomorSurat" placeholder="B-xxx/xx/2026"></div>
+            <div class="field"><label>Tanggal Pengajuan</label><input type="date" id="fTanggal"></div>
+            <div class="field" id="fSpesifikWrap"><label id="fSpesifikLabel">Detail Spesifik</label><input type="text" id="fSpesifik" placeholder=""></div>
+          </div>
+          <div class="field"><label>Berkas Pendukung</label><input type="file" id="fFile"><div class="hint" id="fKelengkapanHint"></div></div>
+          <div class="field"><label>Catatan Tambahan</label><textarea id="fCatatan" rows="3" placeholder="Opsional"></textarea></div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Ajukan Usulan</button>
+            <button type="reset" class="btn">Bersihkan Form</button>
+          </div>
+        </form>
+
+        <div class="card">
+          <h4 style="margin-bottom:10px;">Ringkasan Alur SOP Terpilih</h4>
+          <div id="jenisInfo"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KOTAK KERJA ================= -->
+    <section class="view" id="view-kotak-kerja">
+      <div class="section-title">
+        <div><h3>Kotak Kerja</h3><p>Menampilkan berkas yang menunggu tindakan dari peran: <strong id="kkRoleLabel">-</strong></p></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>No. Tracking</th><th>Jenis SOP</th><th>Pengusul</th><th>Tahap</th><th>Diterima Sejak</th><th>Status Waktu</th><th>Aksi</th></tr></thead>
+          <tbody id="kotakKerjaTable"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="kotakKerjaEmpty" style="display:none;">Tidak ada berkas menunggu tindakan untuk peran ini.</div>
+    </section>
+
+    <!-- ================= VERIFIKASI ================= -->
+    <section class="view" id="view-verifikasi">
+      <div class="section-title"><div><h3>Verifikasi &amp; Validasi Berkas</h3><p>Checklist kelengkapan sebelum berkas dilanjutkan ke penyusunan draft.</p></div></div>
+      <div class="grid cols-2">
+        <div class="card">
+          <div class="field"><label>Pilih Berkas</label><select id="vBerkasSelect"></select></div>
+          <div class="checklist" id="vChecklist"></div>
+          <div class="field" style="margin-top:14px;"><label>Catatan Verifikator</label><textarea id="vCatatan" rows="3" placeholder="Wajib diisi bila dikembalikan"></textarea></div>
+          <div class="btn-row" style="margin-top:6px;">
+            <button class="btn btn-primary" id="btnLengkap">Berkas Lengkap — Lanjutkan</button>
+            <button class="btn btn-danger" id="btnKembalikan">Kembalikan ke Pengusul</button>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Riwayat Berkas Terpilih</h4>
+          <div id="vRiwayat" style="margin-top:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DRAFT & PARAF ================= -->
+    <section class="view" id="view-draft">
+      <div class="section-title"><div><h3>Penyusunan Draft &amp; Paraf Berjenjang</h3><p>Susun draft output (surat rekomendasi / hasil asesmen / dokumen MoU), lalu teruskan untuk diperiksa dan diparaf.</p></div></div>
+      <div class="grid cols-2">
+        <div class="card">
+          <div class="field"><label>Pilih Berkas</label><select id="dBerkasSelect"></select></div>
+          <div class="field"><label>Jenis Output</label><input type="text" id="dOutputLabel" disabled></div>
+          <div class="field"><label>Isi Draft Dokumen</label><textarea id="dDraftText" rows="9" placeholder="Ketik atau tempel isi draft di sini..."></textarea></div>
+          <div class="btn-row">
+            <button class="btn" id="btnSimpanDraft">Simpan Draft</button>
+            <button class="btn btn-primary" id="btnTeruskanParaf">Teruskan untuk Diperiksa</button>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Status Paraf Berjenjang</h4>
+          <div id="parafStatus" style="margin-top:8px;"></div>
+          <div class="divider"></div>
+          <div class="btn-row">
+            <button class="btn btn-gold btn-sm" id="btnParafKetuaTim">Paraf sebagai Ketua Tim</button>
+            <button class="btn btn-gold btn-sm" id="btnParafSekretaris">Paraf/Setuju sebagai Sekretaris</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PENGESAHAN ================= -->
+    <section class="view" id="view-pengesahan">
+      <div class="section-title"><div><h3>Pengesahan Dokumen</h3><p>Dokumen yang telah lengkap paraf, menunggu pengesahan pejabat berwenang.</p></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>No. Tracking</th><th>Jenis SOP</th><th>Output</th><th>Status Paraf</th><th>Aksi</th></tr></thead>
+          <tbody id="pengesahanTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= ARSIP ================= -->
+    <section class="view" id="view-arsip">
+      <div class="section-title">
+        <div><h3>Arsip Digital &amp; Manual</h3><p>Dokumen final yang telah disahkan dan didokumentasikan.</p></div>
+        <input type="text" id="arsipSearch" placeholder="Cari nomor tracking / pengusul...">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>No. Tracking</th><th>Jenis SOP</th><th>Pengusul</th><th>Tgl Disahkan</th><th>Output</th><th>Media Arsip</th></tr></thead>
+          <tbody id="arsipTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= MASTER SOP ================= -->
+    <section class="view" id="view-master-sop">
+      <div class="section-title"><div><h3>Master Data SOP</h3><p>Referensi 5 SOP yang menjadi acuan alur kerja aplikasi ini.</p></div></div>
+      <div id="masterSopList"></div>
+    </section>
+
+    <!-- ================= PENGGUNA ================= -->
+    <section class="view" id="view-pengguna">
+      <div class="section-title"><div><h3>Pengguna &amp; Peran</h3><p>Daftar akun beserta peran dan unit kerja.</p></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nama</th><th>NIP</th><th>Peran</th><th>Unit Kerja</th><th>Status</th></tr></thead>
+          <tbody id="penggunaTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= LAPORAN ================= -->
+    <section class="view" id="view-laporan">
+      <div class="section-title"><div><h3>Laporan &amp; Statistik</h3><p>Perbandingan rata-rata waktu proses aktual terhadap waktu baku (SLA) per jenis SOP.</p></div></div>
+      <div class="card">
+        <div class="bar-chart" id="barChart"></div>
+        <div class="legend"><span><i style="background:var(--primary)"></i>Rata-rata waktu aktual</span><span><i style="background:var(--gold)"></i>Waktu baku (SLA)</span></div>
+      </div>
+      <div class="grid cols-3" style="margin-top:16px;">
+        <div class="card"><div class="stat-label">Usulan Selesai Tepat Waktu</div><div class="stat-value">78%</div></div>
+        <div class="card"><div class="stat-label">Rata-rata Keterlambatan</div><div class="stat-value">4.2 jam</div></div>
+        <div class="card"><div class="stat-label">SOP Paling Sering Diajukan</div><div class="stat-value" style="font-size:17px;">Telaah MoU/PKS</div></div>
+      </div>
+    </section>
+
+    <!-- ================= PENGATURAN ================= -->
+    <section class="view" id="view-pengaturan">
+      <div class="section-title"><div><h3>Pengaturan Akun</h3><p></p></div></div>
+      <div class="card" style="max-width:480px;">
+        <div class="field"><label>Nama</label><input type="text" value="Contoh Pengguna"></div>
+        <div class="field"><label>Unit Kerja</label><input type="text" value="Sekretariat Ditjen Pendidikan Islam"></div>
+        <div class="field"><label>Notifikasi Email SLA</label><select><option>Aktif</option><option>Nonaktif</option></select></div>
+        <button class="btn btn-primary">Simpan Perubahan</button>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modalBody"></div>
+</div>
+
+<script>
+/* ===================== DATA SOP (diringkas dari 5 dokumen) ===================== */
+const SOP = {
+  "mutasi-pustakawan": {
+    nomor:"4758/KP/6/2026", judul:"Mutasi Jabatan Fungsional Pustakawan",
+    dasarHukum:["PermenPANRB No. 55/2022 ttg Jabatan Fungsional Pustakawan","PermenPANRB No. 56/2022 ttg Jabatan Fungsional Asisten Perpustakaan","PermenPANRB No. 1/2023 ttg Jabatan Fungsional","KSJ No. 77/2025 Perubahan KSJ No. 40/2024 ttg Pedoman Mutasi PNS Kemenag","SE Kepala Perpusnas No. 17/2023"],
+    kualifikasi:["Menguasai aplikasi perkantoran","Memahami tugas dan fungsi","Memahami regulasi jabatan fungsional pustakawan","Memahami regulasi mutasi"],
+    peringatan:"Apabila mutasi tidak dilaksanakan atau terlambat, berpotensi menghambat penataan kebutuhan pustakawan dan menimbulkan masalah administrasi kepegawaian.",
+    output:"Surat Rekomendasi Mutasi",
+    slaMenit: 165, slaHari:2, roleAwal:"Pengusul",
+    steps:[
+      {role:"Pengusul", nama:"Mengusulkan mutasi jabatan", waktu:5, output:"Berkas usulan", tipe:"NORMAL"},
+      {role:"Sekretaris Ditjen", nama:"Menerima usulan dari Kanwil/PTKIN/Eselon I/BDK", waktu:5, output:"Arahan/disposisi", tipe:"NORMAL"},
+      {role:"Ketua Tim", nama:"Menugaskan Ketua Tim menindaklanjuti", waktu:5, output:"Arahan/disposisi", tipe:"NORMAL"},
+      {role:"Kasubtim", nama:"Menugaskan Kasubtim menindaklanjuti", waktu:5, output:"Arahan/disposisi", tipe:"NORMAL"},
+      {role:"Pelaksana/Fungsional", nama:"Menugaskan Pelaksana/Fungsional", waktu:5, output:"Arahan/disposisi", tipe:"NORMAL"},
+      {role:"Pelaksana/Fungsional", nama:"Verifikasi & validasi berkas usulan", waktu:30, output:"Hasil verifikasi", tipe:"GATE_VERIFIKASI"},
+      {role:"Pelaksana/Fungsional", nama:"Menyusun draft surat rekomendasi", waktu:10, output:"Draft surat rekomendasi", tipe:"NORMAL"},
+      {role:"Kasubtim", nama:"Memeriksa draft surat rekomendasi", waktu:5, output:"Draft diperiksa", tipe:"GATE_PERSETUJUAN"},
+      {role:"Ketua Tim", nama:"Menyetujui draft (paraf)", waktu:5, output:"Draft diparaf", tipe:"NORMAL"},
+      {role:"Sekretaris Ditjen", nama:"Menyetujui draft (paraf)", waktu:30, output:"Draft diparaf", tipe:"NORMAL"},
+      {role:"Direktur Jenderal", nama:"Mengesahkan draft surat rekomendasi", waktu:2880, output:"Surat rekomendasi", tipe:"FINAL_SAH"},
+      {role:"Pelaksana/Fungsional", nama:"Dokumentasi & kirim ke satker pengusul", waktu:5, output:"Dokumen manual/digital", tipe:"SELESAI"}
+    ]
+  },
+  "mutasi-penerjemah": {
+    nomor:"4759/KP/6/2026", judul:"Mutasi Jabatan Fungsional Penerjemah",
+    dasarHukum:["PermenPANRB No. 16/2023 ttg Jabatan Fungsional Penerjemah","PermenPANRB No. 1/2023 ttg Jabatan Fungsional","KSJ No. 77/2025 Perubahan KSJ No. 40/2024 ttg Pedoman Mutasi PNS Kemenag"],
+    kualifikasi:["Menguasai aplikasi perkantoran","Memahami tugas dan fungsi","Memahami regulasi jabatan fungsional penerjemah","Memahami regulasi mutasi"],
+    peringatan:"Apabila tidak dilaksanakan atau terlambat, berpotensi menghambat penataan kebutuhan penerjemah dan menimbulkan masalah administrasi kepegawaian.",
+    output:"Surat Rekomendasi Mutasi",
+    slaMenit: 165, slaHari:2, roleAwal:"Pengusul",
+    steps:[
+      {role:"Pengusul", nama:"Mengusulkan mutasi jabatan", waktu:5, output:"Berkas usulan", tipe:"NORMAL"},
+      {role:"Sekretaris Ditjen", nama:"Menerima usulan dari Kanwil/PTKIN/Eselon I", waktu:5, output:"Arahan/disposisi", tipe:"NORMAL"},
+      {role:"Ketua Tim", nama:"Menugaskan Ketua Tim menindaklanjuti", waktu:5, output:"Arahan/disposisi", tipe:"NORMAL"},
+      {role:"Kasubtim", nama:"Menugaskan Kasubtim menindaklanjuti", waktu:5, output:"Arahan/disposisi", tipe:"NORMAL"},
+      {role:"Pelaksana/Fungsional", nama:"Menugaskan Pelaksana/Fungsional", waktu:5, output:"Arahan/disposisi", tipe:"NORMAL"},
+      {role:"Pelaksana/Fungsional", nama:"Verifikasi & validasi berkas usulan", waktu:30, output:"Hasil verifikasi", tipe:"GATE_VERIFIKASI"},
+      {role:"Pelaksana/Fungsional", nama:"Menyusun draft surat rekomendasi", waktu:10, output:"Draft surat rekomendasi", tipe:"NORMAL"},
+      {role:"Kasubtim", nama:"Memeriksa draft surat rekomendasi", waktu:5, output:"Draft diperiksa", tipe:"GATE_PERSETUJUAN"},
+      {role:"Ketua Tim", nama:"Menyetujui draft (paraf)", waktu:5, output:"Draft diparaf", tipe:"NORMAL"},
+      {role:"Sekretaris Ditjen", nama:"Menyetujui draft (paraf)", waktu:30, output:"Draft diparaf", tipe:"NORMAL"},
+      {role:"Direktur Jenderal", nama:"Mengesahkan draft surat rekomendasi", waktu:2880, output:"Surat rekomendasi", tipe:"FINAL_SAH"},
+      {role:"Pelaksana/Fungsional", nama:"Dokumentasi & kirim ke satker pengusul", waktu:5, output:"Dokumen manual/digital", tipe:"SELESAI"}
+    ]
+  },
+  "ortaker-ptkin": {
+    nomor:"4368/OT/5/2026", judul:"Pengusulan Perubahan Ortaker PTKIN",
+    dasarHukum:["PP No. 46/2019 ttg Pendidikan Tinggi Keagamaan","PMA No. 81/2022 ttg Pendirian, Perubahan, Pembubaran PTKN","PMA No. 33/2024 ttg Organisasi dan Tata Kerja Kemenag"],
+    kualifikasi:["Menguasai aplikasi perkantoran","Memahami tugas dan fungsi","Memahami regulasi pendirian/perubahan/pembubaran PTKN"],
+    peringatan:"Apabila asesmen tidak cermat, usulan berisiko ditolak pada tahap berikutnya (Biro Ortala dan Kementerian PANRB).",
+    output:"Hasil Asesmen Perubahan Ortaker",
+    slaMenit: 95, slaHari:0, roleAwal:"Dit. PTKI",
+    steps:[
+      {role:"Dit. PTKI", nama:"Mengirimkan berkas usulan", waktu:5, output:"Data usulan Direktorat PTKI", tipe:"NORMAL"},
+      {role:"Sekretaris Ditjen", nama:"Memerintahkan Ketua Tim OKH menindaklanjuti", waktu:5, output:"Arahan/disposisi", tipe:"NORMAL"},
+      {role:"Ketua Tim", nama:"Memerintahkan Kasubtim Ortala menindaklanjuti", waktu:5, output:"Arahan/disposisi", tipe:"NORMAL"},
+      {role:"Kasubtim", nama:"Memerintahkan Pelaksana/Fungsional memverifikasi", waktu:5, output:"Arahan/disposisi", tipe:"NORMAL"},
+      {role:"Pelaksana/Fungsional", nama:"Memverifikasi usulan", waktu:30, output:"Draft hasil asesmen", tipe:"GATE_VERIFIKASI"},
+      {role:"Ketua Tim", nama:"Menyetujui hasil asesmen (paraf)", waktu:10, output:"Draft diparaf Ketua Tim", tipe:"NORMAL"},
+      {role:"Sekretaris Ditjen", nama:"Mengesahkan hasil asesmen", waktu:30, output:"Hasil asesmen", tipe:"FINAL_SAH"},
+      {role:"Pelaksana/Fungsional", nama:"Mengirim & mendokumentasikan ke Biro Ortala", waktu:5, output:"Tanda terima, dokumen", tipe:"SELESAI"}
+    ]
+  },
+  "telaah-mou": {
+    nomor:"6120/HK/07/2026", judul:"Telaah Nota Kesepahaman (MoU) & Perjanjian Kerja Sama",
+    dasarHukum:["UU No. 24/2000 ttg Perjanjian Internasional","Perpres No. 29/2014 ttg SAKIP","PMA No. 33/2024 ttg Organisasi dan Tata Kerja Kemenag","PMA No. 40/2020 ttg Penyelenggaraan Kerja Sama","KMA 1807/2025 ttg Pedoman Perjanjian Kinerja"],
+    kualifikasi:["Menguasai aplikasi perkantoran","Memahami tugas dan fungsi","Memahami regulasi perjanjian kerja sama"],
+    peringatan:"Keterlambatan telaah dapat menunda penyusunan dan penandatanganan nota kesepahaman serta berdampak pada pelaksanaan program.",
+    output:"Dokumen MoU/PKS Tertelaah",
+    slaMenit: 555, slaHari:0, roleAwal:"Direktorat Pengusul",
+    steps:[
+      {role:"Sekretaris Ditjen", nama:"Menerima rancangan MoU dari Direktorat", waktu:5, output:"Draft MoU, disposisi", tipe:"NORMAL"},
+      {role:"Ketua Tim", nama:"Menugaskan Ketua Tim OKH", waktu:5, output:"Draft MoU, disposisi", tipe:"NORMAL"},
+      {role:"Kasubtim", nama:"Menugaskan Kasubtim Kerjasama", waktu:5, output:"Draft MoU, disposisi", tipe:"NORMAL"},
+      {role:"Pelaksana/Fungsional", nama:"Menugaskan Pelaksana/Fungsional", waktu:5, output:"Draft MoU, disposisi", tipe:"NORMAL"},
+      {role:"Pelaksana/Fungsional", nama:"Telaah substansi & legal drafting (melibatkan Biro HKLN)", waktu:480, output:"Draft hasil telaah", tipe:"NORMAL"},
+      {role:"Kasubtim", nama:"Memeriksa rancangan final MoU", waktu:10, output:"Draft MoU", tipe:"GATE_PERSETUJUAN"},
+      {role:"Ketua Tim", nama:"Menyetujui rancangan final (paraf)", waktu:10, output:"Draft diparaf Ketua Tim", tipe:"NORMAL"},
+      {role:"Sekretaris Ditjen", nama:"Menyetujui rancangan final (paraf)", waktu:30, output:"Draft diparaf Sekretaris", tipe:"FINAL_SAH"},
+      {role:"Pelaksana/Fungsional", nama:"Kirim & dokumentasikan ke unit terkait", waktu:5, output:"Dokumen manual & digital", tipe:"SELESAI"}
+    ]
+  },
+  "penyusunan-mou": {
+    nomor:"6121/HK/07/2026", judul:"Penyusunan Nota Kesepahaman (MoU)",
+    dasarHukum:["UU No. 24/2000 ttg Perjanjian Internasional","Perpres No. 29/2014 ttg SAKIP","PMA No. 33/2024 ttg Organisasi dan Tata Kerja Kemenag","PMA No. 40/2020 ttg Penyelenggaraan Kerja Sama","KMA 1807/2025 ttg Pedoman Perjanjian Kinerja"],
+    kualifikasi:["Menguasai aplikasi perkantoran","Memahami tugas dan fungsi","Memahami regulasi perjanjian kerja sama"],
+    peringatan:"Keterlambatan penyusunan dapat menunda pelaksanaan kerja sama serta berdampak pada pencapaian program dan kegiatan.",
+    output:"Dokumen MoU Baru",
+    slaMenit: 550, slaHari:0, roleAwal:"Sekretaris Ditjen",
+    steps:[
+      {role:"Ketua Tim", nama:"Menugaskan Ketua Tim OKH menyusun rancangan", waktu:5, output:"Agenda kerja, disposisi", tipe:"NORMAL"},
+      {role:"Kasubtim", nama:"Menugaskan Kasubtim Kerjasama menyusun rancangan", waktu:5, output:"Agenda kerja, disposisi", tipe:"NORMAL"},
+      {role:"Pelaksana/Fungsional", nama:"Menugaskan Pelaksana/Fungsional", waktu:5, output:"Agenda kerja, disposisi", tipe:"NORMAL"},
+      {role:"Pelaksana/Fungsional", nama:"Menyusun & menelaah rancangan MoU (melibatkan Biro HKLN)", waktu:480, output:"Draft MoU", tipe:"NORMAL"},
+      {role:"Kasubtim", nama:"Memeriksa rancangan final MoU", waktu:10, output:"Draft MoU", tipe:"GATE_PERSETUJUAN"},
+      {role:"Ketua Tim", nama:"Menyetujui rancangan final (paraf)", waktu:10, output:"Draft diparaf Ketua Tim", tipe:"NORMAL"},
+      {role:"Sekretaris Ditjen", nama:"Menyetujui rancangan final (paraf)", waktu:30, output:"Draft diparaf Sekretaris", tipe:"FINAL_SAH"},
+      {role:"Pelaksana/Fungsional", nama:"Kirim & dokumentasikan ke unit terkait", waktu:5, output:"Dokumen manual & digital", tipe:"SELESAI"}
+    ]
+  }
+};
+
+const JENIS_LABEL = {
+  "mutasi-pustakawan":"Mutasi Jabatan Fungsional Pustakawan",
+  "mutasi-penerjemah":"Mutasi Jabatan Fungsional Penerjemah",
+  "ortaker-ptkin":"Pengusulan Perubahan Ortaker PTKIN",
+  "telaah-mou":"Telaah Nota Kesepahaman (MoU) & PKS",
+  "penyusunan-mou":"Penyusunan Nota Kesepahaman (MoU)"
+};
+
+const SPESIFIK_FIELD = {
+  "mutasi-pustakawan":"Nama & Jabatan Fungsional Pegawai yang Dimutasi",
+  "mutasi-penerjemah":"Nama & Jabatan Fungsional Pegawai yang Dimutasi",
+  "ortaker-ptkin":"Unit/Struktur yang Diusulkan Diubah",
+  "telaah-mou":"Nama Mitra Kerja Sama",
+  "penyusunan-mou":"Nama Mitra Sasaran Kerja Sama"
+};
+
+/* ===================== DUMMY DATA USULAN ===================== */
+let usulanCounter = 6;
+let usulanList = [
+  {id:1, tracking:"DIT.PI-2026-000021", jenis:"mutasi-pustakawan", pengusul:"Kanwil Kemenag Jawa Tengah", stepIndex:5, status:"diproses", lampiranLengkap:null, draft:"", parafKetuaTim:false, parafSekretaris:false, diterimaSejak:"2 jam lalu", overdue:false},
+  {id:2, tracking:"DIT.PI-2026-000022", jenis:"telaah-mou", pengusul:"Direktorat KSKK Madrasah", stepIndex:4, status:"diproses", lampiranLengkap:true, draft:"", parafKetuaTim:false, parafSekretaris:false, diterimaSejak:"5 jam lalu", overdue:true},
+  {id:3, tracking:"DIT.PI-2026-000023", jenis:"ortaker-ptkin", pengusul:"Direktorat PTKI", stepIndex:4, status:"diproses", lampiranLengkap:null, draft:"", parafKetuaTim:false, parafSekretaris:false, diterimaSejak:"40 menit lalu", overdue:false},
+  {id:4, tracking:"DIT.PI-2026-000024", jenis:"mutasi-penerjemah", pengusul:"PTKIN UIN Sunan Ampel", stepIndex:7, status:"diproses", lampiranLengkap:true, draft:"Draft surat rekomendasi mutasi Sdr. A.N. dari Penerjemah Ahli Muda ke Ahli Madya...", parafKetuaTim:false, parafSekretaris:false, diterimaSejak:"1 hari lalu", overdue:true},
+  {id:5, tracking:"DIT.PI-2026-000019", jenis:"penyusunan-mou", pengusul:"Sekretariat Ditjen Pendis", stepIndex:6, status:"diproses", lampiranLengkap:true, draft:"Rancangan MoU kerja sama pertukaran dosen dengan Universitas Al-Azhar...", parafKetuaTim:true, parafSekretaris:false, diterimaSejak:"3 jam lalu", overdue:false},
+  {id:6, tracking:"DIT.PI-2026-000015", jenis:"mutasi-pustakawan", pengusul:"Kanwil Kemenag Jawa Barat", stepIndex:11, status:"selesai", lampiranLengkap:true, draft:"Surat rekomendasi telah terbit.", parafKetuaTim:true, parafSekretaris:true, diterimaSejak:"-", overdue:false, tglSah:"10 Sep 2026"}
+];
+
+let userList = [
+  {nama:"Ade Kurniawan", nip:"198501012010011005", role:"Pengusul (Kanwil Jateng)", unit:"Kanwil Kemenag Jawa Tengah", status:"Aktif"},
+  {nama:"Prof. Arskal Salim GP, M.Ag.", nip:"197009011996031003", role:"Sekretaris Ditjen", unit:"Sekretariat Ditjen Pendis", status:"Aktif"},
+  {nama:"Rina Setiawati", nip:"198203042008012003", role:"Ketua Tim OKH", unit:"Sekretariat Ditjen Pendis", status:"Aktif"},
+  {nama:"Budi Santosa", nip:"198711202015031002", role:"Kasubtim Kerjasama", unit:"Sekretariat Ditjen Pendis", status:"Aktif"},
+  {nama:"Nur Hidayah", nip:"199002142014022001", role:"Pelaksana/Fungsional", unit:"Sekretariat Ditjen Pendis", status:"Aktif"},
+  {nama:"Prof. Dr. H. M. Ali Ramdhani", nip:"196812121994031002", role:"Direktur Jenderal", unit:"Ditjen Pendidikan Islam", status:"Aktif"}
+];
+
+/* ===================== HELPERS ===================== */
+function fmtMenitToDurasi(menit){
+  if(menit >= 1440) return Math.round(menit/1440) + " hari";
+  if(menit >= 60) return (menit/60).toFixed(1).replace(".0","") + " jam";
+  return menit + " menit";
+}
+function statusPillHtml(status){
+  const map = {diajukan:"Diajukan", diproses:"Diproses", dikembalikan:"Dikembalikan", disahkan:"Disahkan", selesai:"Selesai"};
+  return `<span class="pill ${status}">${map[status]||status}</span>`;
+}
+function toast(msg, isErr){
+  const wrap = document.getElementById('toastWrap');
+  const el = document.createElement('div');
+  el.className = 'toast' + (isErr? ' err':'');
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(()=>{ el.style.transition='opacity .3s'; el.style.opacity='0'; setTimeout(()=>el.remove(), 300); }, 3200);
+}
+function currentStep(u){ return SOP[u.jenis].steps[u.stepIndex]; }
+function isFinal(u){ return u.status === 'selesai'; }
+
+/* ===================== NAV / VIEW SWITCH ===================== */
+const views = document.querySelectorAll('.view');
+const navItems = document.querySelectorAll('.nav-item');
+const titles = {
+  "dashboard":["Dashboard","Ringkasan seluruh usulan SOP di lingkungan Ditjen Pendidikan Islam"],
+  "pengajuan":["Pengajuan Usulan","Ajukan usulan baru sesuai jenis SOP"],
+  "kotak-kerja":["Kotak Kerja","Daftar berkas menunggu tindak lanjut sesuai peran"],
+  "verifikasi":["Verifikasi & Validasi Berkas","Pastikan kelengkapan berkas sebelum diproses lebih lanjut"],
+  "draft":["Draft & Paraf","Penyusunan draft output dan persetujuan berjenjang"],
+  "pengesahan":["Pengesahan Dokumen","Pengesahan akhir oleh pejabat berwenang"],
+  "arsip":["Arsip Digital & Manual","Dokumen final yang telah disahkan"],
+  "master-sop":["Master Data SOP","Referensi 5 SOP acuan alur kerja"],
+  "pengguna":["Pengguna & Peran","Manajemen akun dan peran pengguna"],
+  "laporan":["Laporan & Statistik","Analisis waktu proses terhadap SLA"],
+  "pengaturan":["Pengaturan Akun",""]
+};
+function setActiveView(name){
+  views.forEach(v => v.classList.toggle('active', v.id === 'view-'+name));
+  navItems.forEach(b => b.classList.toggle('active', b.dataset.view === name));
+  document.getElementById('topTitle').textContent = titles[name][0];
+  document.getElementById('topSub').textContent = titles[name][1];
+  renderAll();
+}
+navItems.forEach(btn => btn.addEventListener('click', () => setActiveView(btn.dataset.view)));
+
+/* ===================== RENDER: DASHBOARD ===================== */
+function renderDashboard(){
+  const total = usulanList.filter(u=>!isFinal(u)).length;
+  const proses = usulanList.filter(u=>u.status==='diproses').length;
+  const terlambat = usulanList.filter(u=>u.overdue && !isFinal(u)).length;
+  const selesai = usulanList.filter(u=>isFinal(u)).length;
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statProses').textContent = proses;
+  document.getElementById('statTerlambat').textContent = terlambat;
+  document.getElementById('statSelesai').textContent = selesai;
+
+  const tbody = document.getElementById('dashboardTable');
+  tbody.innerHTML = usulanList.slice(0,6).map(u=>{
+    const step = SOP[u.jenis].steps[Math.min(u.stepIndex, SOP[u.jenis].steps.length-1)];
+    return `<tr><td>${u.tracking}</td><td>${JENIS_LABEL[u.jenis]}</td><td>${u.pengusul}</td><td>${step.nama}</td><td>${statusPillHtml(u.status)}</td></tr>`;
+  }).join('');
+
+  const distWrap = document.getElementById('distList');
+  const counts = {};
+  Object.keys(JENIS_LABEL).forEach(k=>counts[k]=0);
+  usulanList.forEach(u=>counts[u.jenis]++);
+  const max = Math.max(1,...Object.values(counts));
+  distWrap.innerHTML = Object.keys(counts).map(k=>{
+    const pct = Math.round((counts[k]/max)*100);
+    return `<div style="margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:4px;"><span>${JENIS_LABEL[k]}</span><b>${counts[k]}</b></div>
+      <div style="background:var(--surface-2); border-radius:4px; height:8px;"><div style="width:${pct}%; background:var(--primary); height:8px; border-radius:4px;"></div></div>
+    </div>`;
+  }).join('');
+}
+
+/* ===================== RENDER: PENGAJUAN ===================== */
+function initPengajuanSelect(){
+  const sel = document.getElementById('fJenis');
+  sel.innerHTML = Object.keys(JENIS_LABEL).map(k=>`<option value="${k}">${JENIS_LABEL[k]}</option>`).join('');
+  sel.addEventListener('change', renderJenisInfo);
+  document.getElementById('fTanggal').value = new Date().toISOString().slice(0,10);
+}
+function renderJenisInfo(){
+  const jenis = document.getElementById('fJenis').value;
+  const s = SOP[jenis];
+  document.getElementById('fSpesifikLabel').textContent = SPESIFIK_FIELD[jenis];
+  document.getElementById('fKelengkapanHint').textContent = "Contoh kelengkapan: " + (s.steps[0].output || "berkas usulan") + " sesuai " + s.judul + ".";
+  const wrap = document.getElementById('jenisInfo');
+  wrap.innerHTML = `
+    <div class="sop-meta"><span>No. SOP <b>${s.nomor}</b></span><span>Waktu baku <b>${s.slaHari>0? s.slaHari+" hari lebih": fmtMenitToDurasi(s.slaMenit)}</b></span><span>Output akhir <b>${s.output}</b></span></div>
+    <div class="timeline">${s.steps.map((st,i)=>`
+      <div class="tl-step pending"><span class="tl-dot"></span>
+        <div class="tl-role">${st.role}</div>
+        <div class="tl-name">${st.nama}</div>
+        <div class="tl-meta">≈ ${fmtMenitToDurasi(st.waktu)}</div>
+      </div>`).join('')}
+    </div>
+    <div class="warn-box">${s.peringatan}</div>
+  `;
+}
+document.getElementById('formUsulan').addEventListener('submit', function(e){
+  e.preventDefault();
+  const jenis = document.getElementById('fJenis').value;
+  const nama = document.getElementById('fNama').value || "Pengusul";
+  const unit = document.getElementById('fUnit').value || "Unit tidak diketahui";
+  usulanCounter++;
+  const tracking = "DIT.PI-2026-" + String(100000+usulanCounter).slice(1);
+  usulanList.unshift({
+    id: usulanCounter, tracking, jenis, pengusul: unit + " (" + nama + ")",
+    stepIndex: 1, status:"diproses", lampiranLengkap:null, draft:"",
+    parafKetuaTim:false, parafSekretaris:false, diterimaSejak:"baru saja", overdue:false
+  });
+  toast("Usulan berhasil diajukan. Nomor tracking: " + tracking);
+  e.target.reset();
+  document.getElementById('fTanggal').value = new Date().toISOString().slice(0,10);
+  renderJenisInfo();
+  renderAll();
+});
+
+/* ===================== RENDER: KOTAK KERJA ===================== */
+function renderKotakKerja(){
+  const role = document.getElementById('roleSelect').value;
+  document.getElementById('kkRoleLabel').textContent = role;
+  const rows = usulanList.filter(u => !isFinal(u) && currentStep(u).role === role);
+  const tbody = document.getElementById('kotakKerjaTable');
+  document.getElementById('kotakKerjaEmpty').style.display = rows.length? 'none':'block';
+  tbody.innerHTML = rows.map(u=>{
+    const step = currentStep(u);
+    return `<tr>
+      <td>${u.tracking}</td><td>${JENIS_LABEL[u.jenis]}</td><td>${u.pengusul}</td>
+      <td>${step.nama}</td><td>${u.diterimaSejak}</td>
+      <td>${u.overdue? '<span class="pill terlambat">Lewat SLA</span>' : '<span class="pill diproses">Dalam SLA</span>'}</td>
+      <td><button class="btn btn-sm btn-primary" onclick="teruskanDisposisi(${u.id})">Teruskan</button></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('badgeKotak').textContent = rows.length;
+}
+function teruskanDisposisi(id){
+  const u = usulanList.find(x=>x.id===id);
+  if(!u) return;
+  const step = currentStep(u);
+  if(step.tipe === 'GATE_VERIFIKASI'){ toast("Berkas ini perlu diverifikasi di menu Verifikasi Berkas."); return; }
+  if(step.tipe === 'GATE_PERSETUJUAN'){ toast("Berkas ini perlu diperiksa di menu Draft & Paraf."); return; }
+  if(step.tipe === 'FINAL_SAH'){ toast("Berkas ini menunggu pengesahan di menu Pengesahan."); return; }
+  u.stepIndex = Math.min(u.stepIndex+1, SOP[u.jenis].steps.length-1);
+  u.diterimaSejak = "baru saja"; u.overdue=false;
+  if(SOP[u.jenis].steps[u.stepIndex].tipe === 'SELESAI'){ u.status='selesai'; u.tglSah = new Date().toLocaleDateString('id-ID'); }
+  toast("Disposisi diteruskan ke: " + currentStep(u).role);
+  renderAll();
+}
+
+/* ===================== RENDER: VERIFIKASI ===================== */
+function renderVerifikasi(){
+  const sel = document.getElementById('vBerkasSelect');
+  const gates = usulanList.filter(u=>!isFinal(u) && currentStep(u).tipe==='GATE_VERIFIKASI');
+  sel.innerHTML = gates.length? gates.map(u=>`<option value="${u.id}">${u.tracking} — ${JENIS_LABEL[u.jenis]}</option>`).join('') : '<option value="">Tidak ada berkas menunggu verifikasi</option>';
+  sel.onchange = renderVerifikasiDetail;
+  renderVerifikasiDetail();
+}
+function renderVerifikasiDetail(){
+  const id = parseInt(document.getElementById('vBerkasSelect').value);
+  const u = usulanList.find(x=>x.id===id);
+  const checklistWrap = document.getElementById('vChecklist');
+  const riwayatWrap = document.getElementById('vRiwayat');
+  if(!u){ checklistWrap.innerHTML = '<div class="empty">Pilih berkas terlebih dahulu.</div>'; riwayatWrap.innerHTML=''; return; }
+  const s = SOP[u.jenis];
+  const items = ["Kelengkapan surat usulan sesuai " + s.judul, "Kesesuaian dengan " + (s.dasarHukum[0]||"dasar hukum"), "Kelengkapan data/identitas pemohon", "Lampiran pendukung terunggah"];
+  checklistWrap.innerHTML = items.map((it,i)=>`<label><input type="checkbox" id="chk${i}"> ${it}</label>`).join('');
+  riwayatWrap.innerHTML = `
+    <div class="sop-meta"><span>Jenis <b>${s.judul}</b></span><span>Tahap <b>${currentStep(u).nama}</b></span></div>
+    <div class="hint">Pengusul: ${u.pengusul}</div>
+  `;
+}
+document.getElementById('btnLengkap').addEventListener('click', ()=>{
+  const id = parseInt(document.getElementById('vBerkasSelect').value);
+  const u = usulanList.find(x=>x.id===id);
+  if(!u){ toast("Pilih berkas terlebih dahulu.", true); return; }
+  u.stepIndex++; u.lampiranLengkap = true; u.overdue=false; u.diterimaSejak="baru saja";
+  toast("Berkas dinyatakan lengkap, diteruskan ke: " + currentStep(u).role);
+  renderAll();
+});
+document.getElementById('btnKembalikan').addEventListener('click', ()=>{
+  const id = parseInt(document.getElementById('vBerkasSelect').value);
+  const u = usulanList.find(x=>x.id===id);
+  const catatan = document.getElementById('vCatatan').value;
+  if(!u){ toast("Pilih berkas terlebih dahulu.", true); return; }
+  if(!catatan){ toast("Isi catatan alasan pengembalian.", true); return; }
+  u.status = 'dikembalikan'; u.stepIndex = 0;
+  toast("Berkas dikembalikan ke pengusul: " + u.pengusul);
+  renderAll();
+});
+
+/* ===================== RENDER: DRAFT & PARAF ===================== */
+function renderDraft(){
+  const sel = document.getElementById('dBerkasSelect');
+  const eligible = usulanList.filter(u=>!isFinal(u) && u.stepIndex >= 0 && (currentStep(u).tipe==='GATE_PERSETUJUAN' || u.draft || currentStep(u).nama.toLowerCase().includes('draft')));
+  const pool = eligible.length? eligible : usulanList.filter(u=>!isFinal(u));
+  sel.innerHTML = pool.map(u=>`<option value="${u.id}">${u.tracking} — ${JENIS_LABEL[u.jenis]}</option>`).join('') || '<option value="">Tidak ada berkas</option>';
+  sel.onchange = renderDraftDetail;
+  renderDraftDetail();
+}
+function renderDraftDetail(){
+  const id = parseInt(document.getElementById('dBerkasSelect').value);
+  const u = usulanList.find(x=>x.id===id);
+  const parafWrap = document.getElementById('parafStatus');
+  if(!u){ document.getElementById('dOutputLabel').value=''; document.getElementById('dDraftText').value=''; parafWrap.innerHTML=''; return; }
+  document.getElementById('dOutputLabel').value = SOP[u.jenis].output;
+  document.getElementById('dDraftText').value = u.draft || '';
+  parafWrap.innerHTML = `
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+      <span class="pill ${u.parafKetuaTim? 'selesai':'diajukan'}">${u.parafKetuaTim? '✓ Ketua Tim':'Menunggu Ketua Tim'}</span>
+      <span class="pill ${u.parafSekretaris? 'selesai':'diajukan'}">${u.parafSekretaris? '✓ Sekretaris':'Menunggu Sekretaris'}</span>
+    </div>
+    <div class="hint">Tahap saat ini: ${currentStep(u).nama}</div>
+  `;
+}
+document.getElementById('btnSimpanDraft').addEventListener('click', ()=>{
+  const id = parseInt(document.getElementById('dBerkasSelect').value);
+  const u = usulanList.find(x=>x.id===id);
+  if(!u){ toast("Pilih berkas terlebih dahulu.", true); return; }
+  u.draft = document.getElementById('dDraftText').value;
+  toast("Draft disimpan.");
+});
+document.getElementById('btnTeruskanParaf').addEventListener('click', ()=>{
+  const id = parseInt(document.getElementById('dBerkasSelect').value);
+  const u = usulanList.find(x=>x.id===id);
+  if(!u){ toast("Pilih berkas terlebih dahulu.", true); return; }
+  if(!u.draft){ toast("Isi draft terlebih dahulu.", true); return; }
+  if(currentStep(u).tipe==='GATE_PERSETUJUAN') u.stepIndex++;
+  toast("Draft diteruskan untuk diperiksa: " + currentStep(u).role);
+  renderAll();
+});
+document.getElementById('btnParafKetuaTim').addEventListener('click', ()=>{
+  const id = parseInt(document.getElementById('dBerkasSelect').value);
+  const u = usulanList.find(x=>x.id===id);
+  if(!u){ toast("Pilih berkas terlebih dahulu.", true); return; }
+  u.parafKetuaTim = true; u.stepIndex = Math.min(u.stepIndex+1, SOP[u.jenis].steps.length-1);
+  toast("Paraf Ketua Tim direkam.");
+  renderAll();
+});
+document.getElementById('btnParafSekretaris').addEventListener('click', ()=>{
+  const id = parseInt(document.getElementById('dBerkasSelect').value);
+  const u = usulanList.find(x=>x.id===id);
+  if(!u){ toast("Pilih berkas terlebih dahulu.", true); return; }
+  u.parafSekretaris = true;
+  toast("Paraf/persetujuan Sekretaris direkam.");
+  renderAll();
+});
+
+/* ===================== RENDER: PENGESAHAN ===================== */
+function renderPengesahan(){
+  const rows = usulanList.filter(u=>!isFinal(u) && currentStep(u).tipe==='FINAL_SAH');
+  const tbody = document.getElementById('pengesahanTable');
+  tbody.innerHTML = rows.length? rows.map(u=>`
+    <tr>
+      <td>${u.tracking}</td><td>${JENIS_LABEL[u.jenis]}</td><td>${SOP[u.jenis].output}</td>
+      <td>${u.parafKetuaTim && u.parafSekretaris? '<span class="pill selesai">Lengkap</span>' : '<span class="pill diproses">Belum lengkap</span>'}</td>
+      <td><button class="btn btn-sm btn-gold" onclick="sahkanDokumen(${u.id})">Sahkan Dokumen</button></td>
+    </tr>`).join('') : `<tr><td colspan="5" class="empty">Tidak ada dokumen menunggu pengesahan.</td></tr>`;
+}
+function sahkanDokumen(id){
+  const u = usulanList.find(x=>x.id===id);
+  if(!u) return;
+  u.stepIndex = Math.min(u.stepIndex+1, SOP[u.jenis].steps.length-1);
+  if(SOP[u.jenis].steps[u.stepIndex].tipe === 'SELESAI'){ /* menunggu dokumentasi akhir */ }
+  toast("Dokumen disahkan: " + SOP[u.jenis].output);
+  renderAll();
+}
+
+/* ===================== RENDER: ARSIP ===================== */
+function renderArsip(){
+  const q = (document.getElementById('arsipSearch').value || '').toLowerCase();
+  const rows = usulanList.filter(u=>isFinal(u) && (u.tracking.toLowerCase().includes(q) || u.pengusul.toLowerCase().includes(q)));
+  document.getElementById('arsipTable').innerHTML = rows.length? rows.map(u=>`
+    <tr><td>${u.tracking}</td><td>${JENIS_LABEL[u.jenis]}</td><td>${u.pengusul}</td><td>${u.tglSah||'-'}</td><td>${SOP[u.jenis].output}</td><td>Manual &amp; Digital</td></tr>
+  `).join('') : `<tr><td colspan="6" class="empty">Belum ada dokumen di arsip.</td></tr>`;
+}
+document.getElementById('arsipSearch').addEventListener('input', renderArsip);
+
+/* ===================== RENDER: MASTER SOP ===================== */
+function renderMasterSop(){
+  const wrap = document.getElementById('masterSopList');
+  wrap.innerHTML = Object.keys(SOP).map(k=>{
+    const s = SOP[k];
+    return `<details class="sop-card">
+      <summary>${s.judul} <span style="font-weight:400; color:var(--ink-soft); font-size:12.5px;">— No. SOP ${s.nomor}</span></summary>
+      <div class="sop-meta"><span>Jumlah tahap <b>${s.steps.length}</b></span><span>Waktu baku total <b>${s.slaHari>0? '±'+s.slaHari+' hari': fmtMenitToDurasi(s.slaMenit)}</b></span><span>Output <b>${s.output}</b></span></div>
+      <div class="sop-block"><h4>Dasar Hukum</h4><ul>${s.dasarHukum.map(d=>`<li>${d}</li>`).join('')}</ul></div>
+      <div class="sop-block"><h4>Kualifikasi Pelaksana</h4><ul>${s.kualifikasi.map(d=>`<li>${d}</li>`).join('')}</ul></div>
+      <div class="sop-block"><h4>Alur Kegiatan</h4>
+        <div class="table-wrap"><table><thead><tr><th>#</th><th>Pelaksana</th><th>Kegiatan</th><th>Waktu Baku</th><th>Output</th></tr></thead>
+        <tbody>${s.steps.map((st,i)=>`<tr><td>${i+1}</td><td>${st.role}</td><td>${st.nama}</td><td>${fmtMenitToDurasi(st.waktu)}</td><td>${st.output}</td></tr>`).join('')}</tbody></table></div>
+      </div>
+      <div class="warn-box">${s.peringatan}</div>
+    </details>`;
+  }).join('');
+}
+
+/* ===================== RENDER: PENGGUNA ===================== */
+function renderPengguna(){
+  document.getElementById('penggunaTable').innerHTML = userList.map(u=>`
+    <tr><td>${u.nama}</td><td>${u.nip}</td><td>${u.role}</td><td>${u.unit}</td><td><span class="pill selesai">${u.status}</span></td></tr>
+  `).join('');
+}
+
+/* ===================== RENDER: LAPORAN ===================== */
+function renderLaporan(){
+  const chart = document.getElementById('barChart');
+  const data = Object.keys(SOP).map(k=>{
+    const s = SOP[k];
+    const slaMin = s.slaHari>0 ? s.slaHari*1440 + 165 : s.slaMenit;
+    const actual = Math.round(slaMin * (0.75 + Math.random()*0.5));
+    return {label:s.judul.split(' ').slice(0,3).join(' '), sla:slaMin, actual};
+  });
+  const max = Math.max(...data.map(d=>Math.max(d.sla,d.actual)));
+  chart.innerHTML = data.map(d=>`
+    <div class="bar-col">
+      <div class="bar-pair">
+        <div class="bar actual" style="height:${Math.max(6,(d.actual/max)*150)}px" title="Aktual: ${fmtMenitToDurasi(d.actual)}"></div>
+        <div class="bar sla" style="height:${Math.max(6,(d.sla/max)*150)}px" title="SLA: ${fmtMenitToDurasi(d.sla)}"></div>
+      </div>
+      <div class="bar-label">${d.label}</div>
+    </div>
+  `).join('');
+}
+
+/* ===================== INIT ===================== */
+function renderAll(){
+  renderDashboard();
+  renderKotakKerja();
+  renderVerifikasi();
+  renderDraft();
+  renderPengesahan();
+  renderArsip();
+  renderMasterSop();
+  renderPengguna();
+  renderLaporan();
+}
+document.getElementById('roleSelect').addEventListener('change', renderAll);
+initPengajuanSelect();
+renderJenisInfo();
+renderAll();
+</script>
+</body>
+</html>

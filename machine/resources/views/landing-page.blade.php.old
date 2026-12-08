@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendis Connect - Platform Digital Layanan LN & Kerja Sama Kemenag RI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Pattern Futuristik Light Mode */
+        .bg-light-grid {
+            background-color: #f8fafc;
+            background-image: 
+                radial-gradient(at 10% 20%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
+                radial-gradient(at 90% 80%, rgba(245, 158, 11, 0.06) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(241, 245, 249, 0.5) 0px, transparent 100%);
+        }
+        .glass-panel-light {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-light-grid font-sans text-slate-800 selection:bg-emerald-500 selection:text-white">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="sticky top-0 z-50 glass-panel-light border-b border-slate-200/80 px-6 py-3.5 transition-all">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Brand Identity -->
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-white p-1 shadow-sm border border-slate-200 flex items-center justify-center">
+                    <img src="https://pendisconnect.id/images/logo-kemenag.png" alt="Logo Kemenag" class="w-full h-full object-contain">
+                </div>
+                <div>
+                    <span class="text-base font-black tracking-tight text-emerald-900 leading-none block">
+                        PENDIS <span class="text-amber-500">CONNECT</span>
+                    </span>
+                    <span class="text-[10px] text-slate-500 font-semibold tracking-wider uppercase block mt-0.5">
+                        Kementerian Agama RI
+                    </span>
+                </div>
+            </div>
+
+            <!-- Menu Navigation -->
+            <div class="hidden md:flex items-center space-x-8 text-xs font-semibold text-slate-600">
+                <a href="#layanan" class="hover:text-emerald-700 transition">Layanan Utama</a>
+                <a href="#workflow" class="hover:text-emerald-700 transition">Alur Proses (SLA)</a>
+                <a href="#keunggulan" class="hover:text-emerald-700 transition">Keunggulan</a>
+                <a href="#template" class="hover:text-emerald-700 transition">Template & SOP</a>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center space-x-3">
+                <a href="{{route('dashboard')}}" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-md shadow-emerald-900/10 transition transform active:scale-95 flex items-center space-x-2">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Masuk Sistem</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Hero Content -->
+            <div class="md:col-span-7 space-y-6">
+                <div class="inline-flex items-center space-x-2 bg-emerald-50 border border-emerald-200 text-emerald-800 px-3.5 py-1.5 rounded-full text-xs font-bold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Platform Resmi Ditjen Pendidikan Islam</span>
+                </div>
+
+                <h1 class="text-4xl md:text-5xl font-black text-slate-900 leading-tight tracking-tight">
+                    Layanan Luar Negeri & Kerja Sama Dalam <span class="bg-clip-text text-transparent bg-gradient-to-r from-emerald-700 via-emerald-600 to-amber-500">Satu Pintu Digital</span>.
+                </h1>
+
+                <p class="text-sm md:text-base text-slate-600 leading-relaxed max-w-2xl">
+                    Transformasi tata kelolaNota Kesepahaman (MoU), Perjanjian Kerja Sama (PKS), serta Layanan Luar Negeri secara terstandar, transparan dan terukur berdasarkan Service Level Agreement (SLA).
+                </p>
+
+                <!-- Hero CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 pt-2">
+                    <a href="{{route('workflow.pengajuan')}}" class="bg-gradient-to-r from-emerald-700 to-emerald-600 hover:from-emerald-800 hover:to-emerald-700 text-white font-bold text-xs px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-700/20 text-center transition">
+                        Buat Pengajuan Baru <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="#layanan" class="bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-xs px-6 py-3.5 rounded-xl text-center transition shadow-sm">
+                        Eksplorasi Layanan
+                    </a>
+                </div>
+
+                <!-- Live Metrics Summary -->
+                <div class="pt-6 border-t border-slate-200 grid grid-cols-3 gap-4">
+                    <div>
+                        <p class="text-2xl font-black text-slate-900">100%</p>
+                        <p class="text-[11px] text-slate-500 font-medium">Digital & Paperless</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-black text-emerald-700">9j 10m</p>
+                        <p class="text-[11px] text-slate-500 font-medium">SLA Target MoU/PKS</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-black text-amber-500">Real-Time</p>
+                        <p class="text-[11px] text-slate-500 font-medium">Pelacakan Status</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Hero Card / Floating UI Preview -->
+            <div class="md:col-span-5 relative">
+                <div class="absolute -top-10 -right-10 w-72 h-72 bg-emerald-400/20 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="glass-panel-light p-6 rounded-3xl shadow-2xl border border-white/80 relative z-10 space-y-4">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                        </div>
+                        <span class="text-[10px] font-mono font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">Live Status Engine</span>
+                    </div>
+
+                    <!-- Tracking Card Sample -->
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-3">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">KS-SET-MOU-2026-0001</span>
+                                <h4 class="text-xs font-bold text-slate-800 mt-1">Nota Kesepahaman - UIN Malang & Univ. X</h4>
+                            </div>
+                            <span class="text-[10px] bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full">Proses SLA</span>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-[11px] font-medium text-slate-500">
+                                <span>Tahap: Legal Drafting (OKH)</span>
+                                <span class="font-bold text-slate-800">SLA: 10 Menit</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                <div class="bg-emerald-500 h-full w-4/5 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Audit Trail Sample -->
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-100 flex items-center justify-between text-xs">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs">
+                                <i class="fa-solid fa-stamp"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-slate-400">Sekretaris Ditjen Pendis</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 2: DUO LAYANAN UTAMA -->
+    <section id="layanan" class="py-16 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-6 space-y-12">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <h2 class="text-2xl md:text-3xl font-black text-slate-900">Katalog Layanan Terpadu</h2>
+                <p class="text-xs md:text-sm text-slate-500">Dua pilar utama pelayanan publik digital di lingkungan Direktorat Jenderal Pendidikan Islam.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Layanan 1: Kerja Sama -->
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-200 hover:border-emerald-300 transition duration-300 relative overflow-hidden group">
+                    <div class="w-12 h-12 bg-emerald-600 text-white rounded-2xl flex items-center justify-center text-xl shadow-lg shadow-emerald-600/20 mb-6">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">1. Layanan Kerja Sama</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-6">
+                        Pengelolaan Nota Kesepahaman (NK/MoU), Perjanjian Kerja Sama (PKS), usulan Hibah, dan Bantuan Pendidikan secara terstruktur.
+                    </p>
+                    <ul class="space-y-2.5 text-xs text-slate-700 mb-8">
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Telaah & Penyusunan MoU/PKS (SOP 6120 & 6121)</span></li>
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Legal Drafting & Paraf Berjenjang OKH</span></li>
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Monitoring Masa Berlaku Kerja Sama (Expiry Tracker)</span></li>
+                    </ul>
+                    <a href="{{route('dashboard')}}" class="inline-flex items-center text-xs font-bold text-emerald-700 hover:text-emerald-800">
+                        Pengajuan Kerja Sama <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
+                    </a>
+                </div>
+
+                <!-- Layanan 2: Luar Negeri -->
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-200 hover:border-amber-300 transition duration-300 relative overflow-hidden group">
+                    <div class="w-12 h-12 bg-amber-500 text-slate-900 rounded-2xl flex items-center justify-center text-xl shadow-lg shadow-amber-500/20 mb-6">
+                        <i class="fa-solid fa-earth-americas"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">2. Layanan Luar Negeri</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-6">
+                        Pemrosesan dokumen administrasi dan kelembagaan luar negeri secara terverifikasi untuk civitas akademika dan institusi.
+                    </p>
+                    <ul class="space-y-2.5 text-xs text-slate-700 mb-8">
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-amber-500"></i><span>Rekomendasi Studi & Penyetaraan Ijazah Luar Negeri</span></li>
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-amber-500"></i><span>Verifikasi Ijazah & Rekomendasi ITAS / Visa</span></li>
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-amber-500"></i><span>Pengurusan Dokumen RPTKA & Izin Tenaga Asing</span></li>
+                    </ul>
+                    <a href="{{route('dashboard')}}" class="inline-flex items-center text-xs font-bold text-amber-700 hover:text-amber-800">
+                        Pengajuan Layanan LN <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: WORKFLOW ENGINE (6 TAHAPAN & SLA) -->
+    <section id="workflow" class="py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-6 space-y-12">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-xs font-bold uppercase text-emerald-700 tracking-wider">Transparansi Workflow</span>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-900">6 Tahapan Standar Penyelesaian</h2>
+                <p class="text-xs md:text-sm text-slate-500">Setiap pengajuan diproses melalui rantai alur kerja terukur dengan jaminan SLA ketat.</p>
+            </div>
+
+            <!-- Workflow Grid Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                
+                <!-- Step 1 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm relative space-y-3">
+                    <span class="text-xs font-black text-slate-300">01</span>
+                    <h4 class="font-bold text-xs text-slate-900">Draft Pengajuan</h4>
+                    <p class="text-[11px] text-slate-500">Operator mengunggah draf & kelengkapan metadata.</p>
+                    <span class="inline-block text-[10px] font-mono bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Kodifikasi Unik</span>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm relative space-y-3">
+                    <span class="text-xs font-black text-emerald-600">02</span>
+                    <h4 class="font-bold text-xs text-slate-900">Verifikasi OKH</h4>
+                    <p class="text-[11px] text-slate-500">Disposisi berjenjang Sekretaris, Ketua Tim & Kasubtim.</p>
+                    <span class="inline-block text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded">SLA: 15 Menit</span>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm relative space-y-3">
+                    <span class="text-xs font-black text-emerald-600">03</span>
+                    <h4 class="font-bold text-xs text-slate-900">Reviu Substansi</h4>
+                    <p class="text-[11px] text-slate-500">Telaah materi oleh Pelaksana & Biro HKLN.</p>
+                    <span class="inline-block text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded">SLA: 8 Jam</span>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm relative space-y-3">
+                    <span class="text-xs font-black text-emerald-600">04</span>
+                    <h4 class="font-bold text-xs text-slate-900">Legal Drafting</h4>
+                    <p class="text-[11px] text-slate-500">Pemeriksaan draf final oleh Ketua Tim OKH.</p>
+                    <span class="inline-block text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded">SLA: 10 Menit</span>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm relative space-y-3">
+                    <span class="text-xs font-black text-emerald-600">05</span>
+                    <h4 class="font-bold text-xs text-slate-900">Persetujuan</h4>
+                    <p class="text-[11px] text-slate-500">Paraf digital & Pengesahan TTE Sekretaris.</p>
+                    <span class="inline-block text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded">SLA: 40 Menit</span>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm relative space-y-3">
+                    <span class="text-xs font-black text-amber-500">06</span>
+                    <h4 class="font-bold text-xs text-slate-900">Repository</h4>
+                    <p class="text-[11px] text-slate-500">Pendokumentasian e-Arsip & distribusi otomatis.</p>
+                    <span class="inline-block text-[10px] font-bold bg-amber-50 text-amber-700 px-2 py-0.5 rounded">e-Arsip Final</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: KEUNGGULAN SYSTEM -->
+    <section id="keunggulan" class="py-16 bg-emerald-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+            <div class="space-y-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-800 text-amber-400 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-stopwatch"></i>
+                </div>
+                <h3 class="font-bold text-base">Monitoring SLA & Countdown</h3>
+                <p class="text-xs text-emerald-100/70 leading-relaxed">
+                    Sistem mendeteksi keterlambatan secara otomatis serta mengirimkan pengingat (reminder) H-1 dan H+1 agar dokumen selesai tepat waktu.
+                </p>
+            </div>
+            <div class="space-y-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-800 text-amber-400 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-barcode"></i>
+                </div>
+                <h3 class="font-bold text-base">Kodifikasi Otomatis & Terstandar</h3>
+                <p class="text-xs text-emerald-100/70 leading-relaxed">
+                    Setiap berkas memiliki penomoran unik (seperti `KS-SET-MOU-2026-0001`) yang mempermudah identifikasi dan pencarian.
+                </p>
+            </div>
+            <div class="space-y-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-800 text-amber-400 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-box-archive"></i>
+                </div>
+                <h3 class="font-bold text-base">E-Arsip Terpusat & Multi-Format</h3>
+                <p class="text-xs text-emerald-100/70 leading-relaxed">
+                    Seluruh dokumen tersimpan aman dalam repositori terpusat dan dapat diekspor dalam format CSV, Excel, maupun PDF kapan saja.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: TEMPLATE & DOWNLOAD -->
+    <section id="template" class="py-16 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="space-y-2">
+                <h3 class="text-xl font-bold text-slate-900">Butuh Template Dokumen Resmi?</h3>
+                <p class="text-xs text-slate-500">Unduh format baku Nota Kesepahaman (NK) dan Perjanjian Kerja Sama (PKS) sesuai standar Kemenag.</p>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-5 py-3 rounded-xl transition flex items-center space-x-2">
+                    <i class="fa-solid fa-file-word text-blue-600"></i>
+                    <span>Template MoU (.docx)</span>
+                </a>
+                <a href="#" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-5 py-3 rounded-xl transition flex items-center space-x-2">
+                    <i class="fa-solid fa-file-word text-blue-600"></i>
+                    <span>Template PKS (.docx)</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-12 text-xs border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div class="space-y-3">
+                <div class="flex items-center space-x-2 text-white">
+                    <img src="https://pendisconnect.id/images/logo-kemenag.png" alt="Logo Kemenag" class="w-6 h-6 object-contain">
+                    <span class="font-bold text-sm">Pendis Connect</span>
+                </div>
+                <p class="text-[11px] text-slate-500 leading-relaxed">
+                    Direktorat Jenderal Pendidikan Islam<br>
+                    Kementerian Agama Republik Indonesia
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-3 text-xs uppercase tracking-wider">SOP Terkait</h4>
+                <ul class="space-y-2 text-[11px]">
+                    <li><a href="#" class="hover:text-emerald-400 transition">SOP 6120 - Telaah MoU & PKS</a></li>
+                    <li><a href="#" class="hover:text-emerald-400 transition">SOP 6121 - Penyusunan MoU</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-3 text-xs uppercase tracking-wider">Layanan</h4>
+                <ul class="space-y-2 text-[11px]">
+                    <li><a href="#" class="hover:text-emerald-400 transition">Kerja Sama & Hibah</a></li>
+                    <li><a href="#" class="hover:text-emerald-400 transition">Layanan Luar Negeri</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-3 text-xs uppercase tracking-wider">Keamanan & Layanan</h4>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 pt-6 border-t border-slate-800 text-center text-[10px] text-slate-600">
+            &copy; 2026 Direktorat Jenderal Pendidikan Islam - Kementerian Agama RI. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

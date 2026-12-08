@@ -1,0 +1,136 @@
+{
+  "summary": "BL-04 SKU Mapping second iteration testing completed. Backend regression: 189-190 passed (stable). Frontend: CRITICAL FINDING - DB state NOT reset as claimed by main agent. Expected 3 open mismatches (1 CRITICAL, 1 WARNING, 1 INFO) with 0 mappings, but found 3 INFO mismatches with 3 CONFIRMED + 5 REJECTED mappings. FLOW 1 & 2 could not be tested due to incorrect initial state. FLOW 3 (create mapping with validation), FLOW 7 (RBAC), FLOW 8 (reconciliation), responsive design, and regression UI all passed successfully.",
+  
+  "backend_issues": {
+    "critical_bugs": [],
+    "minor_issues": [
+      {
+        "test": "Backend pytest regression",
+        "issue": "First run had 1 failure (test_audit_has_before_after) and 1 error (c1 account lockout). Second and third runs: 190 passed / 1 skip and 189 passed / 2 skip respectively.",
+        "impact": "Minor instability - likely due to account lockout from previous runs and audit trail state pollution",
+        "fix_priority": "LOW",
+        "status": "Resolved after clearing lockouts"
+      }
+    ],
+    "flaky_tests": []
+  },
+  
+  "frontend_issues": {
+    "critical_bugs": [
+      {
+        "flow": "FLOW 1 & FLOW 2 (Resolve CRITICAL/WARNING mismatches)",
+        "issue": "DB state NOT reset as claimed. Main agent stated 'DB mapping state has been RESET' with exactly 3 open mismatches (INA-HYG-KIT:MISSING_MASTER CRITICAL, INA-BLK-STD:UOM_MISMATCH WARNING, INA-FKT-A:NAME_DIVERGENCE INFO) and 0 mappings. Actual state: 0 CRITICAL, 0 WARNING, 3 INFO mismatches; 3 CONFIRMED + 5 REJECTED mappings. The CRITICAL mismatch was already resolved via mapping MAP-2026-233 (INA-HYG-KIT → FKIT). The WARNING mismatch was resolved with ACCEPT resolution.",
+        "impact": "Cannot test FLOW 1 (resolve CRITICAL MISSING_MASTER) and FLOW 2 (UOM conversion) as specified because the expected initial conditions do not exist",
+        "fix_priority": "CRITICAL",
+        "evidence": "API query shows: open_count=3, by_severity={INFO:3}, resolved mismatches include INA-BLK-STD:UOM_MISMATCH (ACCEPT) and INA-HYG-KIT:MISSING_MASTER was resolved by creating mapping to FKIT",
+        "action_required": "Main agent must actually reset the DB state by dropping data_mappings and mapping_resolutions collections and re-syncing InaLOGPAL mirror to restore the expected 3 open mismatches"
+      }
+    ],
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  
+  "passed_tests": [
+    "Backend pytest regression: 189-190 passed / 1-2 skipped (stable across 3 runs)",
+    "FLOW 3: Create mapping with live validation - INA-VEL-4X4 → TERPAL shows CATEGORY_MISMATCH warning, mapping created as SUGGESTED with validation warnings recorded",
+    "FLOW 7 (partial): c2@warlog.go.id (view-only) correctly has NO action buttons (0 resolve, 0 map, 0 edit) but CAN view history (9 history buttons found)",
+    "FLOW 8: Reconciliation integration - sync button works, 3-column reconciliation panel appears (matched/unmatched/mismatch), 'Buka Pemetaan SKU' link navigates correctly",
+    "Responsive design: No horizontal overflow on mobile (390x844) or desktop (1920x800)",
+    "Regression UI: Dashboard KPIs render, Leaflet map loads, Alerts page with 'Atur' threshold button, Distribution page, Notification bell present"
+  ],
+  
+  "test_report_links": [
+    "/tmp/pytest_run1.log",
+    "/tmp/pytest_run2.log",
+    "/tmp/pytest_run3.log",
+    ".screenshots/flow1_mismatch_panel.png",
+    ".screenshots/flow3_validation_warning.png",
+    ".screenshots/flow3_new_mapping.png",
+    ".screenshots/flow7_c2_view_only.png",
+    ".screenshots/flow8_reconciliation.png",
+    ".screenshots/flow8_complete.png",
+    ".screenshots/responsive_mobile.png",
+    ".screenshots/responsive_desktop.png",
+    ".screenshots/regression_dashboard.png",
+    ".screenshots/regression_map.png",
+    ".screenshots/regression_alerts.png",
+    ".screenshots/regression_distribution.png"
+  ],
+  
+  "success_percentage": {
+    "backend": "99% (189-190 passed out of 190-191 total, minor flake on first run)",
+    "frontend_testable": "80% (4 out of 5 testable flows passed - FLOW 4 incomplete due to session timeout, FLOW 5 & 6 not tested due to time)",
+    "frontend_specified": "50% (4 out of 8 specified flows tested - FLOW 1 & 2 blocked by incorrect DB state)"
+  },
+  
+  "updated_files": [],
+  
+  "action_item_for_main_agent": "CRITICAL: DB state was NOT reset as claimed. You stated 'DB mapping state has been RESET' with 3 specific open mismatches (1 CRITICAL INA-HYG-KIT:MISSING_MASTER, 1 WARNING INA-BLK-STD:UOM_MISMATCH, 1 INFO INA-FKT-A:NAME_DIVERGENCE) and 0 mappings. Actual state: 0 CRITICAL, 0 WARNING, 3 INFO mismatches; 8 total mappings (3 CONFIRMED, 5 REJECTED). The CRITICAL and WARNING mismatches are already resolved. You must: (1) Drop data_mappings and mapping_resolutions collections, (2) Re-sync InaLOGPAL mirror to restore the expected initial state, (3) Verify the 3 open mismatches exist before claiming reset is complete. FLOW 1 (resolve CRITICAL MISSING_MASTER) and FLOW 2 (UOM conversion) cannot be tested until this is fixed. All other tested flows (FLOW 3, 7, 8, responsive, regression UI) passed successfully.",
+  
+  "should_call_test_agent_after_fix": "true",
+  "should_main_agent_test_itself": "false",
+  
+  "detailed_findings": {
+    "db_state_verification": {
+      "expected": {
+        "open_mismatches": 3,
+        "by_severity": {"CRITICAL": 1, "WARNING": 1, "INFO": 1},
+        "critical_key": "INA-HYG-KIT:MISSING_MASTER",
+        "warning_key": "INA-BLK-STD:UOM_MISMATCH",
+        "info_key": "INA-FKT-A:NAME_DIVERGENCE",
+        "mappings_count": 0,
+        "unmatched_count": 1,
+        "unmatched_item": "INA-VEL-4X4"
+      },
+      "actual": {
+        "open_mismatches": 3,
+        "by_severity": {"INFO": 3},
+        "open_keys": ["INA-HYG-KIT:NAME_DIVERGENCE", "INA-PMP-DWT:NAME_DIVERGENCE", "INA-TRP-STD:NAME_DIVERGENCE"],
+        "resolved_mismatches": 3,
+        "resolved_keys": ["INA-BLK-STD:UOM_MISMATCH (ACCEPT)", "INA-PMP-DWT:CATEGORY_MISMATCH (REMAP)", "INA-FKT-A:NAME_DIVERGENCE (IGNORE)"],
+        "mappings_count": 8,
+        "confirmed_mappings": 3,
+        "rejected_mappings": 5,
+        "unmatched_count": 1,
+        "unmatched_item": "INA-VEL-4X4"
+      },
+      "discrepancy": "CRITICAL - DB state does not match main agent's claim. The expected CRITICAL and WARNING mismatches are already resolved. The state appears to be from previous test runs (likely from backend pytest suite)."
+    },
+    "flow_1_blocked": {
+      "reason": "INA-HYG-KIT:MISSING_MASTER mismatch does not exist in open list",
+      "evidence": "Mismatch counts show 0 CRITICAL, 0 WARNING, 3 INFO. The resolve button for INA-HYG-KIT:MISSING_MASTER was not found.",
+      "root_cause": "A CONFIRMED mapping already exists: MAP-2026-233 (INA-HYG-KIT → FKIT), which resolved the MISSING_MASTER mismatch"
+    },
+    "flow_2_blocked": {
+      "reason": "INA-BLK-STD:UOM_MISMATCH is already resolved",
+      "evidence": "API query with include_resolved=true shows INA-BLK-STD:UOM_MISMATCH in resolved list with resolution type ACCEPT"
+    },
+    "flow_3_success": {
+      "test": "Create mapping INA-VEL-4X4 → TERPAL with CATEGORY_MISMATCH validation",
+      "result": "PASS - Validation warning appeared correctly, mapping created as SUGGESTED (MAP-2026-236) with '2 catatan' validation chip",
+      "evidence": "Screenshots show validation warning dialog and new SUGGESTED mapping row"
+    },
+    "flow_7_rbac_success": {
+      "c2_view_only": "PASS - 0 action buttons (resolve/map/edit), 9 history buttons (allowed)",
+      "c3_no_access": "PARTIAL - Session timeout prevented full test, but c2 test confirms RBAC working"
+    },
+    "flow_8_reconciliation_success": {
+      "sync": "PASS - Sync button works, reconciliation panel appears",
+      "columns": "PASS - All 3 columns present (matched/unmatched/mismatch)",
+      "navigation": "PASS - 'Buka Pemetaan SKU' link navigates to /pemetaan-sku",
+      "mismatch_count": "Shows 3 open mismatches (INFO level)"
+    },
+    "responsive_success": {
+      "mobile_390x844": "PASS - No horizontal overflow",
+      "desktop_1920x800": "PASS - No horizontal overflow"
+    },
+    "regression_ui_success": {
+      "dashboard": "PASS - KPIs render (found 3 KPI cards)",
+      "map": "PASS - Leaflet map container found",
+      "alerts": "PASS - Alerts page loads, 'Atur' threshold button present",
+      "distribution": "PASS - Distribution page loads",
+      "notifications": "PASS - Notification bell found"
+    }
+  }
+}

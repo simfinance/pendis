@@ -1,0 +1,65 @@
+{
+  "summary": "FINAL PHASE 2 SIGN-OFF: Frontend/UI/GIS regression validation. Tested login/RBAC (superadmin, c7, c9), Dashboard KPI, Leaflet map + choropleth + geo-scoping, Inventaris/Gudang live data, Distribusi list, Intelijen (AI recs + Alerts + Rules catalogue), Integrasi (mocked InaLOGPAL sync), all secondary pages (resiliensi, peralatan, operasi, administrasi, audit), and responsive mobile 390x844. All Phase 1/2/3/5 flows are functional. No white-screens, no crashes, no leaflet re-init errors, no NaN/undefined visible in UI. Two known non-blocking console noise patterns confirmed still present (401 on /api/auth/me during initial session cleanup, and 403s on cross-cluster API calls from Dashboard widgets when logged in as narrow-scope roles like c9).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Dashboard as narrow-scope role (c9 = TI/Keamanan Siber)", "issue": "Dashboard triggers 7 API calls that return 403 for c9 (/api/map/features, /api/map/regions-geojson, /api/stock/balances, /api/shipment, /api/alerts, /api/resources/risks, /api/ai/recommendations). UI still renders KPI numbers (some possibly stale/fallback), but the 403s pollute the browser console. Recommendation: either (a) gate the widget fetches on role permission, or (b) suppress console errors from these expected RBAC denials.", "affected_selectors": ["/dashboard for c9"]},
+      {"flow": "Initial session bootstrap", "issue": "Still 4x 401 on /api/auth/me during page load before login token is set — same non-blocking noise flagged in iteration_3; recommend using an in-memory pre-auth flag to skip /me until a token exists.", "affected_selectors": ["global"]}
+    ],
+    "design_issues": [
+      {"screen": "Mobile 390x844 /intelijen", "issues": ["Text/description in prinsip-AI card wraps very narrowly because sidebar consumes ~180px even on mobile — no hamburger/collapse. Sidebar is not hidden on mobile, resulting in a very narrow content column though no horizontal overflow. Consider a mobile drawer pattern (hamburger) to hide sidebar under 768px."]},
+      {"screen": "Mobile 390x844 all pages", "issues": ["No dedicated hamburger/menu-toggle testid; only user-menu-trigger exists. Sidebar is always visible and eats horizontal space on phones."]}
+    ]
+  },
+  "test_report_links": ["/app/test_reports/iteration_4.json"],
+  "action_items": [
+    "LOW: Gate dashboard widget fetches by role/permission (or suppress logged 403s) — c9 dashboard emits ~7 expected-403 console errors on every load.",
+    "LOW: Skip /api/auth/me request when no token in localStorage/state to eliminate the 4x 401 startup noise.",
+    "LOW/UX: Introduce mobile hamburger to hide the sidebar under 768px; currently the sidebar consumes ~180px on 390px viewport, squeezing content (especially /intelijen and /peta legends).",
+    "HIGH (still open from iteration_3): Login lockout identifier uses request.client.host — behind K8s ingress this splits counters across pods. Use X-Forwarded-For or drop IP from identifier."
+  ],
+  "critical_code_review_comments": [
+    "Dashboard makes several API calls unconditionally, ignoring the caller's permission set — this generates console noise and wastes requests for narrow-scope roles (c9 saw 7x 403). Compute a role→widget map on the client and only fetch what the role can view.",
+    "No mobile-aware layout: sidebar stays visible below 768px viewport. Users on 390px devices lose ~46% of horizontal space to the nav. Add a Tailwind `md:` gated drawer.",
+    "Console `/api/auth/me` 401 storm on unauthenticated first paint is still present after 3 iterations — this is a small guard to add in the axios interceptor / auth bootstrap."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "not retested (skip per request)", "frontend": "100% of tested Phase 1/2/3/5 flows functional; only cosmetic/UX findings"},
+  "test_credentials": "arieftrisula@gmail.com / Warlog#Admin2026 (superadmin C2); c7@warlog.go.id / Warlog#2026 (BPBD JaBar, region 32); c9@warlog.go.id / Warlog#2026 (TI/Keamanan Siber, has integrasi permission).",
+  "seed_data_creation": "None (no destructive operations performed).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "gis_tests": {
+    "peta_admin": "Leaflet container OK · 21 tiles loaded · 31 choropleth paths · Kesiapan legend + Gudang/Kejadian/Rute layer toggles work · no leaflet re-init errors",
+    "peta_c7_geoscoped": "Only 10 choropleth paths (region 32 scope), scope banner shows 'Provinsi Jawa Barat' · geo-scoping enforced correctly",
+    "peta_console_errors": "none observed on /peta"
+  },
+  "ui_tests": {
+    "login_rbac": "Superadmin, c7, c9 all login OK · nav items filtered by role (c7 loses /alokasi /administrasi /integrasi /audit; c9 sees only /dashboard /administrasi /integrasi /audit) · scope banner updates · no white-screens on cross-role page access (c7 hitting /integrasi renders shell without crash)",
+    "dashboard_kpi": "All 8 KPI cards render numeric values (Bencana=2, Kekurangan=3, Ketersediaan=72%, Peralatan=62%, Gudang=75%, Distribusi=8, Risiko=2, NLRI=76) · gauge + 10-dimension bar chart render",
+    "inventaris_gudang": "48 stock rows (admin) / 6 rows (c7 filtered to Bekasi) · pemenuhan % rendered · no negative values seen",
+    "kebutuhan_alokasi_distribusi": "Tables render 74 / 42 / 12 rows respectively for admin · action buttons present (Tiba, Bukti Digital, Berangkatkan)",
+    "intelijen": "ai-recs-panel + alerts-panel + alert-rules-catalogue all present · 6 CRITICAL / 15 WARNING alerts visible · PENDING/VALIDATED/REJECTED rows populate",
+    "integrasi_c9": "mocked banner visible · Sinkronkan click succeeds ('Sinkronisasi selesai — 7 rekaman read-only') · reconciliation-panel + 7 external-row-* appear · Cocok(5)/Perlu Pemetaan(2) split correct",
+    "responsive_390": "No horizontal overflow on /dashboard /peta /inventaris /distribusi /intelijen (all overflow_px=0). However sidebar not hidden on mobile — content column becomes narrow."
+  },
+  "regression": {
+    "phase1": "auth, dashboard, peta, inventaris, gudang, peralatan/resiliensi, audit — all render OK",
+    "phase2": "kebutuhan → alokasi → distribusi flow reachable; testids for evidence dialog present",
+    "phase3": "NLRI dimension bars visible in dashboard; choropleth per province rendered",
+    "phase5": "AI recs panel + alerts panel + alert rules catalogue + integrasi mocked banner + sync flow all working"
+  },
+  "console_and_network_findings": {
+    "expected_401_on_first_paint": "GET /api/auth/me x4 before token is set (same as iteration_3 — non-blocking)",
+    "expected_403_for_narrow_scope": "As c9: /api/map/features, /api/map/regions-geojson, /api/stock/balances, /api/shipment, /api/alerts, /api/resources/risks, /api/ai/recommendations — RBAC-correct but pollutes console",
+    "leaflet_errors": "none",
+    "runtime_react_errors": "none observed on any tested page"
+  },
+  "remaining_risks": [
+    "Login-lockout weakening under multi-pod ingress (iteration_3 unresolved HIGH).",
+    "Dashboard widget over-fetching for narrow-scope roles (cosmetic 403 noise, not a data leak — API correctly denies).",
+    "Mobile UX: sidebar always visible on 390px viewport."
+  ],
+  "context_for_next_testing_agent": "Frontend is stable and Phase 2 sign-off ready from UI/GIS perspective. If the pending HIGH-priority fix (X-Forwarded-For for lockout in server.py login()) is applied, re-run test_phase3.py lockout tests with strict 6-attempt assertion. All other items are LOW/cosmetic."
+}

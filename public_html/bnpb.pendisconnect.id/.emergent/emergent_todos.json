@@ -1,0 +1,26 @@
+[
+  {
+    "content": "BL-04 sign-off recorded in PRD",
+    "status": "in_progress"
+  },
+  {
+    "content": "BL-05: mark-all-read + severity filter (backend + NotificationBell UI)",
+    "status": "pending"
+  },
+  {
+    "content": "Mismatch export to CSV (backend endpoint + UI download)",
+    "status": "pending"
+  },
+  {
+    "content": "Bulk resolve of similar mismatches with one shared justification",
+    "status": "pending"
+  },
+  {
+    "content": "Backend tests for BL-05 + CSV export + bulk resolve",
+    "status": "pending"
+  },
+  {
+    "content": "Full regression + testing_agent_v3 end-to-end validation",
+    "status": "pending"
+  }
+]

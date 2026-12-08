@@ -1,0 +1,184 @@
+{
+  "project_name": "WARLOG (RESILIENCE WARLOG SYSTEM — Warung Logistik BNPB)",
+  "program_title": "National Disaster Logistics & Equipment Technology Resilience Program 2026–2030",
+  "app_type": "hybrid_fullstack (government enterprise command-center / executive intelligence platform)",
+  "design_philosophy": {
+    "core_principles": [
+      "ONE NATIONAL PICTURE, ONE LOGISTICS NETWORK, ONE RESILIENCE OBJECTIVE",
+      "ONE PLATFORM, DIFFERENT VIEW — Dynamic adaptation to user role/cluster, org, authority, geographic scope, operational mode, and task",
+      "KNOW / DECIDE / DO Framework — Every view answers: What do I need to know? What do I need to decide? What do I need to do?",
+      "Information Hierarchy: SUMMARY → DETAIL → ANALYSIS → ACTION",
+      "Command Center Executive Precision — Clean, authoritative, crisp typography, subtle slate/navy borders, generous whitespace, high visibility"
+    ],
+    "anti_patterns_banned": [
+      "No generic Vercel/Stripe blue-gray template look",
+      "No neon/cyberpunk glowing futuristic gaming styles",
+      "No heavy glossy 3D gradients or rounded card clutter",
+      "No centered paragraph/hero alignments; use structured grid alignment",
+      "No unlabelled mock data — all seeded/mock values must display a [DEMO] or [SIMULATION] badge"
+    ]
+  },
+  "theme_and_colors": {
+    "primary_archetype": "ARCHETYPE 4: SWISS & HIGH-CONTRAST / GOVERNMENT ENTERPRISE",
+    "color_tokens": {
+      "bnpb_navy_deep": "#0B192C",
+      "bnpb_navy_primary": "#1E3E62",
+      "bnpb_navy_light": "#2D547F",
+      "bnpb_orange_primary": "#FF6500",
+      "bnpb_orange_hover": "#E05600",
+      "bnpb_orange_subtle": "#FFF0E6",
+      "slate_bg_main": "#F8FAFC",
+      "slate_bg_card": "#FFFFFF",
+      "slate_border": "#E2E8F0",
+      "slate_text_primary": "#0F172A",
+      "slate_text_secondary": "#475569",
+      "slate_text_muted": "#64748B"
+    },
+    "operational_mode_palettes": {
+      "NORMAL": {
+        "mode_name": "NORMAL",
+        "label": "Mode Normal (Rutin / Kesiapsiagaan)",
+        "badge_bg": "#F1F5F9",
+        "badge_text": "#334155",
+        "border_accent": "#94A3B8",
+        "banner_bg": "#F8FAFC",
+        "banner_border": "#CBD5E1"
+      },
+      "ALERT": {
+        "mode_name": "ALERT/SIAGA",
+        "label": "Mode Siaga Darurat (Alert)",
+        "badge_bg": "#FFF7ED",
+        "badge_text": "#C2410C",
+        "border_accent": "#FF6500",
+        "banner_bg": "#FFEDD5",
+        "banner_border": "#FDBA74"
+      },
+      "DISASTER": {
+        "mode_name": "DISASTER/DARURAT",
+        "label": "Mode Tanggap Darurat (Active Disaster)",
+        "badge_bg": "#1E3E62",
+        "badge_text": "#FFFFFF",
+        "border_accent": "#FF6500",
+        "banner_bg": "#0B192C",
+        "banner_border": "#FF6500",
+        "banner_text": "#FFFFFF"
+      },
+      "RECOVERY": {
+        "mode_name": "RECOVERY/PEMULIHAN",
+        "label": "Mode Pemulihan & Transisi",
+        "badge_bg": "#EFF6FF",
+        "badge_text": "#1D4ED8",
+        "border_accent": "#3B82F6",
+        "banner_bg": "#DBEAFE",
+        "banner_border": "#93C5FD"
+      }
+    }
+  },
+  "typography": {
+    "font_family_heading": "Outfit, Cabinet Grotesk, sans-serif",
+    "font_family_body": "Inter, system-ui, sans-serif",
+    "font_family_mono": "JetBrains Mono, monospace",
+    "scale": {
+      "h1_executive": "text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900",
+      "h2_section": "text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900",
+      "h3_card_title": "text-lg sm:text-xl font-semibold text-slate-800",
+      "body_regular": "text-sm sm:text-base leading-relaxed text-slate-600",
+      "label_overline": "text-xs font-semibold tracking-widest uppercase text-slate-500"
+    }
+  },
+  "layout_and_navigation": {
+    "app_shell": {
+      "top_bar": {
+        "height": "h-16",
+        "bg": "bg-[#0B192C] text-white border-b border-slate-800",
+        "elements": [
+          "BNPB Emblem/Logo Placeholder labeled 'BNPB LOGO'",
+          "System Title: WARLOG — RESILIENCE WARLOG SYSTEM",
+          "Program Tag: BNPB 2026–2030",
+          "Interactive Operational Mode Selector (NORMAL, SIAGA, DARURAT, PEMULIHAN)",
+          "Scope Indicator Badge (e.g. 'Cakupan: Nasional / Seluruh Indonesia')",
+          "User Profile & Cluster Badge (e.g. 'Deputi Logistik & Peralatan BNPB')"
+        ]
+      },
+      "sidebar": {
+        "width": "w-64",
+        "bg": "bg-white border-r border-slate-200",
+        "navigation_groups": [
+          {
+            "group": "Pusat Komando (Command Center)",
+            "items": [
+              {"label": "Dashboard Nasional", "route": "/dashboard", "icon": "LayoutDashboard"},
+              {"label": "Peta Resiliensi Nasional", "route": "/peta", "icon": "Map"}
+            ]
+          },
+          {
+            "group": "Kluster & Sumber Daya",
+            "items": [
+              {"label": "Kluster Logistik (Kebutuhan & Alokasi)", "route": "/kluster-logistik", "icon": "Package"},
+              {"label": "Peralatan & Kesiapsiagaan", "route": "/peralatan", "icon": "Truck"},
+              {"label": "Gudang & Depo Nasional", "route": "/gudang", "icon": "Warehouse"},
+              {"label": "Status Distribusi", "route": "/distribusi", "icon": "Route"}
+            ]
+          },
+          {
+            "group": "Intelijen & Tata Kelola",
+            "items": [
+              {"label": "Intelijen Logistik & NLRI", "route": "/intelijen", "icon": "TrendingUp"},
+              {"label": "Manajemen Akses & Wilayah", "route": "/administrasi", "icon": "ShieldCheck"},
+              {"label": "Audit Trail Logistik", "route": "/audit", "icon": "FileText"}
+            ]
+          }
+        ]
+      }
+    },
+    "kpi_grid_structure": {
+      "grid_class": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6",
+      "cards": [
+        {"title": "Bencana Aktif (Active Disasters)", "data_field": "active_disasters_count", "accent": "border-l-4 border-l-red-500"},
+        {"title": "Kekurangan Kritis (Critical Shortages)", "data_field": "critical_shortages_count", "accent": "border-l-4 border-l-amber-500"},
+        {"title": "Ketersediaan Inventaris (%)", "data_field": "inventory_availability_pct", "accent": "border-l-4 border-l-emerald-500"},
+        {"title": "Kesiapan Peralatan (%)", "data_field": "equipment_readiness_pct", "accent": "border-l-4 border-l-blue-500"},
+        {"title": "Kesiapan Gudang (%)", "data_field": "warehouse_readiness_pct", "accent": "border-l-4 border-l-indigo-500"},
+        {"title": "Status Distribusi Aktif", "data_field": "active_distributions", "accent": "border-l-4 border-l-sky-500"},
+        {"title": "Risiko Kritis Logistik", "data_field": "critical_risks_count", "accent": "border-l-4 border-l-orange-500"},
+        {"title": "Indeks Resiliensi Logistik (NLRI)", "data_field": "nlri_score", "accent": "border-l-4 border-l-[#FF6500]"}
+      ]
+    },
+    "triad_framework_sections": {
+      "know": {
+        "title": "APA YANG PERLU SAYA KETAHUI? (WHAT DO I NEED TO KNOW?)",
+        "components": ["KPI Summary Cards", "National Interactive Map Overlay", "Alert & Mode Status Banner"]
+      },
+      "decide": {
+        "title": "APA YANG PERLU SAYA PUTUSKAN? (WHAT DO I NEED TO DECIDE?)",
+        "components": ["Pending Allocation Approval Matrix", "Resource Gap Analysis Table", "Cross-Cluster Emergency Relief Requests"]
+      },
+      "do": {
+        "title": "APA YANG PERLU SAYA LAKUKAN? (WHAT DO I NEED TO DO?)",
+        "components": ["Priority Mobilization Directives", "Dispatch Equipment Orders", "Acknowledge Warehouse Intake Alerts"]
+      }
+    }
+  },
+  "component_specifications": {
+    "login_page": {
+      "path": "/app/frontend/src/components/auth/LoginView.js",
+      "design": "Splitscreen layout: Left side deep Navy (#0B192C) with official BNPB national resilient grid graphic & program mandate; Right side crisp White card for secure role/cluster login with operational mode preview",
+      "roles_preview": [
+        "Kepala / Deputi BNPB (Pusat Komando Nasional)",
+        "Manajer Kluster Logistik (Logistics Cluster Manager)",
+        "Kepala BPBD Provinsi / Kabupaten (Regional Operations)",
+        "Kepala Gudang & Peralatan (Warehouse & Asset Manager)"
+      ]
+    },
+    "demo_badge": {
+      "jsx_snippet": "<span className=\"inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-semibold bg-amber-100 text-amber-800 border border-amber-300 ml-2\" data-testid=\"demo-data-badge\">DEMO DATA</span>"
+    }
+  },
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Ensure all interactive components (buttons, links, selects, switches, table rows) contain explicit data-testid attributes formatted in kebab-case (e.g., data-testid=\"mode-selector-normal-btn\").",
+    "DO NOT use raw transparent backgrounds on dropdowns, headers, or overlays.",
+    "Always maintain WCAG AA contrast standards. Hover states must explicitly set text color (e.g., hover:bg-[#1E3E62] hover:text-white).",
+    "Use strict Bahasa Indonesia labels for all primary interface items as specified: Dashboard Nasional, Peta Nasional, Inventaris, Gudang, Peralatan, Kebutuhan, Alokasi, Distribusi, Intelijen Logistik, Resiliensi, Administrasi, Audit.",
+    "Include a visible [DEMO DATA] badge on any simulated stats or chart widgets."
+  ]
+}

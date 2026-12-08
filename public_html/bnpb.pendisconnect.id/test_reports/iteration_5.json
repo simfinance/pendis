@@ -1,0 +1,53 @@
+{
+  "summary": "PHASE 2 FINAL SIGN-OFF regression (frontend-only) after mobile-drawer/table-scroll layout fix. Verified across superadmin, c3, c6, c7, c9 accounts on desktop (1920x800) and mobile (390x844). All 14 pages render with permanent sidebar and no horizontal overflow on desktop; hamburger correctly hidden. Mobile drawer opens via mobile-menu-toggle, overlay renders, nav-item click closes drawer, and clicking overlay area outside the sidebar closes drawer. All 8 mobile table pages have wrapper overflow-x=auto and doc_overflow=0. GIS /peta stable across 3x back-and-forth navigations (21 tiles, 33 choropleth paths, legend + layer toggles present, ZERO Leaflet re-init errors). Geo-scope for c7 correct (region 32, 12 choropleth paths, scope banner 'Provinsi Jawa Barat', filtered nav & 6 gudang rows). Phase 2 flows OK: Buat Alokasi dialog + Saran AI (c3), Intelijen recs/alerts + Jalankan Ulang (c3), Bukti Digital dialog on distribusi (c6), Integrasi mocked banner + Sinkronkan toast '7 rekaman (read-only)' (c9). No non-401/403 network failures. NO regressions introduced by the layout patch.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Buat Alokasi dialog (all viewports)", "issues": ["Hydration console warning: '<span> cannot be a child of <option>' emitted from the Kebutuhan Select inside Buat Rencana Alokasi dialog. Native <select><option> is being rendered with <span> children (icons/badges). This is a React DOM-validation warning; UI still functions. Consider switching to shadcn Select component or removing <span> wrappers inside <option>."]}
+    ]
+  },
+  "test_report_links": ["/app/test_reports/iteration_5.json"],
+  "action_items": [
+    "LOW: Remove <span> from <option> children inside Buat Rencana Alokasi (AlokasiPage) to eliminate React hydration warning.",
+    "CARRIED OVER (LOW from iteration_4): Gate dashboard widget fetches by role/permission or suppress logged 403s for narrow-scope roles.",
+    "CARRIED OVER (LOW from iteration_4): Skip /api/auth/me while unauthenticated to remove 401 startup noise.",
+    "CARRIED OVER (HIGH from iteration_3): Login lockout identifier uses request.client.host — behind K8s ingress this splits counters across pods. Use X-Forwarded-For or drop IP from identifier. (Not retested this iteration by explicit user request.)"
+  ],
+  "critical_code_review_comments": [
+    "Sidebar aside at z-40 sits on top of overlay at z-30 across the full viewport height on mobile. The overlay technically covers all screen but the visible sidebar area still intercepts pointer events; clicking overlay only closes the drawer when the tap lands to the RIGHT of the sidebar's 256px width. This is standard drawer behaviour, but if you want the whole overlay area (including behind the sidebar visually) to close, keep as-is; if you want the sidebar itself click-through closable, add explicit close-on-inside-click. Not blocking.",
+    "Native HTML <select> is used in Alokasi (and possibly other dialogs) with <span> children inside <option>. This produces a hydration warning and does not honor design system. Migrate to shadcn Select."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "not tested (per request)", "frontend": "100% of tested layout regression + Phase 2 smoke E2E flows passing"},
+  "test_credentials": "arieftrisula@gmail.com / Warlog#Admin2026; c3,c6,c7,c9@warlog.go.id / Warlog#2026",
+  "seed_data_creation": "None. No writes performed (Buat Alokasi dialog opened but Escape-cancelled; Sinkronkan is read-only mocked).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "layout_regression_results": {
+    "desktop_1920x800": "14/14 pages PASS — hamburger hidden, sidebar visible, doc & main overflow = 0 on every route (/dashboard /peta /inventaris /gudang /kebutuhan /alokasi /distribusi /intelijen /resiliensi /peralatan /operasi /administrasi /integrasi /audit)",
+    "mobile_390x844_drawer": "PASS — hamburger visible on all pages tested, click opens sidebar (translate to left:0), overlay (data-testid=sidebar-overlay) renders, nav-item click navigates and closes drawer (sidebar_left=-256, overlay unmounted), overlay-area click at (340,500) closes drawer",
+    "mobile_390x844_tables": "PASS — /inventaris /kebutuhan /alokasi /distribusi /intelijen /audit /administrasi /gudang all have parent overflow-x=auto and doc_overflow=0; table widths 640–859px scroll horizontally inside container",
+    "mobile_dialogs": "PASS — Buat Alokasi dialog fits within 390px viewport (x=0..390); Bukti Digital dialog opens as c6"
+  },
+  "gis_results": {
+    "desktop_peta_stability": "3x navigate-away/return: consistently tiles=21 paths=33 legend=true container=true; ZERO Leaflet 'Map container is already initialized' errors",
+    "mobile_peta": "tiles=9 paths=33 rendered on 390x844",
+    "geo_scope_c7": "12 choropleth paths (region 32 only), scope banner='Cakupan: Provinsi Jawa Barat', /inventaris filtered to 6 rows, nav items limited (no /alokasi /administrasi /integrasi /audit)"
+  },
+  "phase2_e2e_results": {
+    "c3_kebutuhan": "89 rows render",
+    "c3_alokasi": "Buat Alokasi dialog opens, Saran AI button present",
+    "c3_intelijen": "ai-recs-panel + alerts-panel present, 'Jalankan Ulang' clickable and executes",
+    "c6_distribusi": "5 'Bukti Digital' buttons, dialog opens",
+    "c9_integrasi": "Mocked banner present, 'Sinkronkan' toast: 'Sinkronisasi selesai — 7 rekaman (read-only)'"
+  },
+  "console_and_network": {
+    "console_errors": "14 total — dominated by expected 401 (/api/auth/me pre-login) and 403 (RBAC-correct denials for narrow-scope roles). One NEW non-blocking finding: React hydration warning about <span> child inside <option> from AlokasiPage Select.",
+    "non_401_403_network_failures": "0 (zero) across full test run",
+    "leaflet_runtime_errors": "0"
+  },
+  "screenshots": ["/tmp/mobile_drawer_open.png", "/tmp/mobile_inventaris.png", "/tmp/mobile_peta.png", "/tmp/mobile_alokasi_dialog.png"],
+  "context_for_next_testing_agent": "Layout regression completely clean — the mobile-drawer/table-scroll patch introduced no regressions. Phase 2 is UI/GIS sign-off ready. Remaining open items are all carried from prior iterations (login-lockout X-Forwarded-For HIGH, dashboard over-fetch 403 noise LOW, /me 401 startup noise LOW) plus one new LOW: <span>-in-<option> hydration warning in Alokasi Select. No new blocking issues."
+}
