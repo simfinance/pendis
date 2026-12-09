@@ -73,3 +73,38 @@ Layanan belum dipanggil dari controller atau antarmuka pengajuan. Belum ada penu
 
 ### Berikutnya
 Sebelum mengaktifkan layanan dari alur pengajuan, lakukan review keamanan dan konsistensi penyimpanan terhadap migration serta tentukan endpoint internal yang tetap terpisah dari workflow lama. Jangan menambah cakupan fitur di luar enam SOP dan rancangan awal.
+
+## Task 8 — Integrasi flow SOP pada endpoint pengajuan
+
+- **Status:** Selesai sebagai implementasi endpoint; siap diuji pada lingkungan uji setelah migration diterapkan.
+- **Tanggal:** 9 Desember 2026
+- **Waktu selesai:** 20.18 WIB
+- **Branch:** `feature/sop-okh-machine`
+
+### Pekerjaan
+1. Menghubungkan `SopOkhController` dengan `SopOkhWorkflowService`.
+2. Menambahkan endpoint untuk melihat status SOP pada pengajuan, memulai SOP, dan mencatat penyelesaian tahap/keputusan.
+3. Detail pengajuan SOP menampilkan definisi SOP, tahap aktif, status selesai, dan riwayat proses.
+4. Memperkuat operasi mulai dan pencatatan tahap menggunakan transaksi serta `lockForUpdate()` agar dua request bersamaan tidak memproses tahap yang sama secara bersamaan.
+5. Mempertahankan endpoint serta alur workflow lama tanpa mengubah status tahapan verifikasi/reviu/legal/approval.
+6. Menambahkan panduan skenario uji end-to-end dan validasi negatif.
+
+### Endpoint baru
+- `GET /workflow/{id}/sop`
+- `POST /workflow/{id}/sop/start`
+- `POST /workflow/{id}/sop/step`
+
+### Berkas
+- `machine/app/Http/Controllers/SopOkhController.php`
+- `machine/app/Services/SopOkhWorkflowService.php`
+- `machine/routes/web.php`
+- `docs/panduan-uji-flow-sop-okh.md`
+
+### Batasan dan verifikasi
+- Migration belum dijalankan dan pengujian runtime belum dilakukan.
+- Autentikasi diwajibkan, tetapi validasi kesesuaian akun dengan aktor/jabatan SOP belum dapat diterapkan karena skema pengguna belum memuat pemetaan aktor.
+- Kode SOP dipilih eksplisit saat memulai pengujian; pemetaan otomatis sembilan Jenis Pengajuan Kepegawaian ke SOP tidak diasumsikan.
+- Tidak ada perubahan pada workflow lama maupun database aktif.
+
+### Berikutnya
+Uji migration dan endpoint pada salinan basis data uji. Setelah struktur pemetaan akun/aktor dan aturan pemilihan SOP ditetapkan, barulah pembatasan aktor dan pemilihan SOP otomatis dapat diaktifkan.
