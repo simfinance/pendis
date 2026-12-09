@@ -1,12 +1,12 @@
 <?php
 
-namespace App\\Http\\Controllers;
+namespace App\Http\Controllers;
 
-use App\\Services\\SopOkhWorkflowService;
-use App\\Submission;
-use App\\SubmissionSopHistory;
-use Illuminate\\Http\\Request;
-use Illuminate\\Validation\\ValidationException;
+use App\Services\SopOkhWorkflowService;
+use App\Submission;
+use App\SubmissionSopHistory;
+use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class SopOkhController extends Controller
 {
