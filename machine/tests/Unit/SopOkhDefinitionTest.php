@@ -2,6 +2,8 @@
 
 namespace Tests\Unit;
 
+use App\Services\SopOkhWorkflowService;
+use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
 class SopOkhDefinitionTest extends TestCase
@@ -116,5 +118,4 @@ class SopOkhDefinitionTest extends TestCase
 
         $service->resolveNextStep($step, null, 2);
     }
-
 }
