@@ -49,7 +49,7 @@ Buat lapisan model dan layanan untuk membaca definisi SOP, memulai pencatatan ta
 
 - **Status:** Selesai sebagai lapisan layanan; belum dihubungkan ke form pengajuan atau endpoint aksi.
 - **Tanggal:** 9 Desember 2026
-- **Waktu selesai:** 20.12 WIB
+- **Waktu selesai:** 20.13 WIB
 - **Branch:** `feature/sop-okh-machine`
 
 ### Pekerjaan
