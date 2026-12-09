@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Services;
+namespace App\\Services;
 
-use App\Submission;
-use App\SubmissionSopHistory;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\ValidationException;
+use App\\Submission;
+use App\\SubmissionSopHistory;
+use Illuminate\\Support\\Facades\\DB;
+use Illuminate\\Validation\\ValidationException;
 
 class SopOkhWorkflowService
 {
@@ -19,19 +19,23 @@ class SopOkhWorkflowService
             ]);
         }
 
-        if (!empty($submission->sop_code)) {
-            throw ValidationException::withMessages([
-                'sop_code' => 'Pengajuan sudah memiliki SOP.',
-            ]);
-        }
-
         return DB::transaction(function () use ($submission, $sopCode, $actorUserId, $notes) {
-            $submission->sop_code = $sopCode;
-            $submission->sop_current_step = 1;
-            $submission->save();
+            $lockedSubmission = Submission::whereKey($submission->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if (!empty($lockedSubmission->sop_code)) {
+                throw ValidationException::withMessages([
+                    'sop_code' => 'Pengajuan sudah memiliki SOP.',
+                ]);
+            }
+
+            $lockedSubmission->sop_code = $sopCode;
+            $lockedSubmission->sop_current_step = 1;
+            $lockedSubmission->save();
 
             SubmissionSopHistory::create([
-                'submission_id' => $submission->id,
+                'submission_id' => $lockedSubmission->id,
                 'sop_code' => $sopCode,
                 'step_number' => 1,
                 'action' => 'dimulai',
@@ -40,7 +44,7 @@ class SopOkhWorkflowService
                 'created_at' => now(),
             ]);
 
-            return $submission->fresh();
+            return $lockedSubmission->fresh();
         });
     }
 
@@ -51,35 +55,37 @@ class SopOkhWorkflowService
         $actorUserId = null,
         $notes = null
     ) {
-        $sopCode = $submission->sop_code;
-        $sops = config('sop_okh.sops', []);
-
-        if (empty($sopCode) || !array_key_exists($sopCode, $sops)) {
-            throw ValidationException::withMessages([
-                'sop_code' => 'Pengajuan belum terhubung dengan definisi SOP yang valid.',
-            ]);
-        }
-
-        if ((int) $submission->sop_current_step !== (int) $stepNumber) {
-            throw ValidationException::withMessages([
-                'step_number' => 'Tahapan yang dikirim bukan tahapan aktif pengajuan.',
-            ]);
-        }
-
-        $step = $this->findStep($sops[$sopCode], $stepNumber);
-        $nextStep = $this->resolveNextStep($step, $decision, count($sops[$sopCode]['steps']));
-
         return DB::transaction(function () use (
             $submission,
-            $sopCode,
             $stepNumber,
             $decision,
             $actorUserId,
-            $notes,
-            $nextStep
+            $notes
         ) {
+            $lockedSubmission = Submission::whereKey($submission->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $sopCode = $lockedSubmission->sop_code;
+            $sops = config('sop_okh.sops', []);
+
+            if (empty($sopCode) || !array_key_exists($sopCode, $sops)) {
+                throw ValidationException::withMessages([
+                    'sop_code' => 'Pengajuan belum terhubung dengan definisi SOP yang valid.',
+                ]);
+            }
+
+            if ((int) $lockedSubmission->sop_current_step !== (int) $stepNumber) {
+                throw ValidationException::withMessages([
+                    'step_number' => 'Tahapan yang dikirim bukan tahapan aktif pengajuan.',
+                ]);
+            }
+
+            $step = $this->findStep($sops[$sopCode], $stepNumber);
+            $nextStep = $this->resolveNextStep($step, $decision, count($sops[$sopCode]['steps']));
+
             SubmissionSopHistory::create([
-                'submission_id' => $submission->id,
+                'submission_id' => $lockedSubmission->id,
                 'sop_code' => $sopCode,
                 'step_number' => $stepNumber,
                 'action' => $decision === null ? 'diselesaikan' : 'keputusan',
@@ -89,10 +95,10 @@ class SopOkhWorkflowService
                 'created_at' => now(),
             ]);
 
-            $submission->sop_current_step = $nextStep;
-            $submission->save();
+            $lockedSubmission->sop_current_step = $nextStep;
+            $lockedSubmission->save();
 
-            return $submission->fresh();
+            return $lockedSubmission->fresh();
         });
     }
 
