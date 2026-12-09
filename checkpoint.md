@@ -140,3 +140,28 @@ Uji migration dan endpoint pada salinan basis data uji. Setelah struktur pemetaa
 
 ### Berikutnya
 Pasang branch pada server uji, jalankan migration di database uji, login melalui browser, lalu lakukan trial menggunakan satu pengajuan khusus uji dari awal sampai akhir termasuk cabang pengembalian.
+
+
+## Task 10 — Perbaikan fatal ParseError pada namespace PHP
+
+- **Status:** Perbaikan dikomit ke branch; pemeriksaan sumber selesai.
+- **Tanggal:** 9 Desember 2026
+- **Waktu selesai:** 22.12 WIB
+- **Branch:** `feature/sop-okh-machine`
+
+### Temuan
+1. `SopOkhController.php` dan `SopOkhWorkflowService.php` memiliki separator namespace yang tertulis sebagai backslash ganda.
+2. Kondisi tersebut menyebabkan PHP membaca deklarasi namespace dan import class sebagai sintaks tidak valid.
+
+### Perbaikan
+1. Memperbaiki deklarasi namespace `App\\Http\\Controllers` menjadi `App\Http\Controllers`.
+2. Memperbaiki seluruh deklarasi import pada controller dan service menjadi separator namespace PHP tunggal.
+3. Memeriksa ulang dua file dari branch GitHub setelah commit; tidak ditemukan backslash ganda yang tersisa pada kedua file.
+4. Memeriksa daftar seluruh berkas PHP yang ditambahkan/diubah pada branch; tidak ditemukan pola backslash ganda yang sama pada berkas PHP lainnya.
+
+### Commit
+- Controller: `ec09ae0dbd38bce9328b6228051cf1e85085d76d`
+- Service: `c0c5c4ef97f183daf638b46289db90229685993b`
+
+### Batasan verifikasi
+Pemeriksaan isi repository telah dilakukan. Lint runtime menggunakan PHP 7.4 dan trial browser belum dapat dijalankan dari sesi ini; karena itu belum dinyatakan lulus. Tidak ada perubahan pada database atau deployment produksi.
