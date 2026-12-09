@@ -44,3 +44,32 @@ Migration hanya ditambahkan ke repository dan belum dijalankan. Belum ada klaim 
 
 ### Berikutnya
 Buat lapisan model dan layanan untuk membaca definisi SOP, memulai pencatatan tahapan, dan menyimpan riwayat keputusan tanpa mengubah alur pengajuan lama. Penugasan otomatis berdasarkan jabatan tetap ditunda sampai pemetaan akun pengguna tersedia.
+
+## Task 7 — Model dan layanan pencatatan tahapan SOP
+
+- **Status:** Selesai sebagai lapisan layanan; belum dihubungkan ke form pengajuan atau endpoint aksi.
+- **Tanggal:** 9 Desember 2026
+- **Waktu selesai:** 20.12 WIB
+- **Branch:** `feature/sop-okh-machine`
+
+### Pekerjaan
+1. Menambahkan model `SubmissionSopHistory` untuk membaca dan menyimpan catatan pada tabel `submission_sop_histories`.
+2. Memperbarui `Submission` agar atribut `sop_code` dan `sop_current_step` dapat diisi melalui model.
+3. Menambahkan `SopOkhWorkflowService` dengan operasi:
+   - `start()` untuk menghubungkan pengajuan ke salah satu dari enam definisi SOP dan mencatat tahap pertama.
+   - `recordStep()` untuk mencatat penyelesaian tahap, menyimpan keputusan bila tahap memiliki cabang, dan memperbarui tahap aktif.
+   - `resolveNextStep()` untuk mengikuti tujuan cabang yang telah didefinisikan pada dokumen SOP.
+4. Tahap terakhir mengosongkan `sop_current_step` sebagai penanda bahwa rangkaian SOP selesai; tidak membuat tahap tambahan.
+5. Menambahkan pengujian untuk tujuan cabang, keputusan wajib pada tahap bercabang, dan penyelesaian tahap terakhir.
+
+### Berkas
+- `machine/app/SubmissionSopHistory.php`
+- `machine/app/Services/SopOkhWorkflowService.php`
+- `machine/app/Submission.php`
+- `machine/tests/Unit/SopOkhDefinitionTest.php`
+
+### Batasan dan verifikasi
+Layanan belum dipanggil dari controller atau antarmuka pengajuan. Belum ada penugasan otomatis berdasarkan jabatan, perubahan status workflow lama, atau penambahan sembilan jenis pengajuan. Pengujian belum dijalankan pada runtime Laravel; commit kode dan test bukan bukti bahwa seluruh test telah lulus.
+
+### Berikutnya
+Sebelum mengaktifkan layanan dari alur pengajuan, lakukan review keamanan dan konsistensi penyimpanan terhadap migration serta tentukan endpoint internal yang tetap terpisah dari workflow lama. Jangan menambah cakupan fitur di luar enam SOP dan rancangan awal.
