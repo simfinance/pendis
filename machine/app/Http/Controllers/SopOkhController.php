@@ -58,6 +58,16 @@ class SopOkhController extends Controller
         ]);
     }
 
+    public function page($id)
+    {
+        $submission = Submission::findOrFail($id);
+
+        return view('contents.workflow.sop-okh', [
+            'title' => 'Proses SOP OKH',
+            'submission' => $submission,
+        ]);
+    }
+
     public function detailSubmission($id)
     {
         $submission = Submission::findOrFail($id);
