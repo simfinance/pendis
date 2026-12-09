@@ -108,3 +108,35 @@ Sebelum mengaktifkan layanan dari alur pengajuan, lakukan review keamanan dan ko
 
 ### Berikutnya
 Uji migration dan endpoint pada salinan basis data uji. Setelah struktur pemetaan akun/aktor dan aturan pemilihan SOP ditetapkan, barulah pembatasan aktor dan pemilihan SOP otomatis dapat diaktifkan.
+
+## Task 9 — UI browser operasional flow SOP OKH
+
+- **Status:** Selesai sebagai implementasi UI; menunggu pemasangan branch pada server uji dan trial browser.
+- **Tanggal:** 9 Desember 2026
+- **Waktu selesai:** 20.25 WIB
+- **Branch:** `feature/sop-okh-machine`
+
+### Pekerjaan
+1. Menambahkan halaman `contents.workflow.sop-okh` untuk menjalankan proses SOP dari browser.
+2. Menambahkan tombol **Buka Proses SOP OKH** pada halaman Detail Pengajuan.
+3. Menambahkan tampilan pemilihan SOP, identitas dokumen, tahap aktif, aktor, kelengkapan, durasi, keluaran, daftar tahap, dan riwayat.
+4. Menambahkan kontrol keputusan dinamis untuk tahap yang memiliki cabang pada definisi SOP. Pilihan keputusan dibaca dari konfigurasi SOP, bukan ditulis ulang di UI.
+5. Menghubungkan tombol mulai dan simpan tahap ke endpoint SOP yang sudah tersedia; UI memuat ulang status dan riwayat setelah tindakan berhasil.
+6. Mempertahankan halaman dan alur pengajuan lama.
+
+### Berkas
+- `machine/resources/views/contents/workflow/sop-okh.blade.php`
+- `machine/app/Http/Controllers/SopOkhController.php`
+- `machine/routes/web.php`
+- `machine/resources/views/contents/workflow/detail-pengajuan.blade.php`
+- `docs/panduan-uji-flow-sop-okh.md`
+
+### Batasan dan verifikasi
+- UI sudah ditambahkan ke branch GitHub, tetapi belum tampil pada website aktif sebelum branch dipasang ke server uji.
+- Trial browser aktual belum dilakukan dari sesi ini.
+- Migration belum dijalankan; UI memerlukan migration pada database uji.
+- Belum ada validasi aktor/jabatan dan pemilihan SOP otomatis.
+- Jangan menguji pada database produksi atau pengajuan operasional.
+
+### Berikutnya
+Pasang branch pada server uji, jalankan migration di database uji, login melalui browser, lalu lakukan trial menggunakan satu pengajuan khusus uji dari awal sampai akhir termasuk cabang pengembalian.
