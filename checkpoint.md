@@ -22,5 +22,25 @@
 ### Batasan
 Tidak ada perubahan database aktif, tidak ada migration yang dijalankan, dan tidak ada data sensitif dari dump yang disalin ke dokumentasi.
 
+## Task 6 — Migration pencatatan identitas SOP dan riwayat tahapan
+
+- **Status:** Selesai sebagai berkas migration; belum dijalankan pada basis data.
+- **Tanggal:** 9 Desember 2026
+- **Waktu selesai:** 19.56 WIB
+- **Branch:** `feature/sop-okh-machine`
+
+### Pekerjaan
+1. Menambahkan kolom nullable `sop_code` dan `sop_current_step` pada tabel `submissions`.
+2. Menambahkan tabel `submission_sop_histories` untuk mencatat pengajuan, kode SOP, nomor tahap, aksi, keputusan, pengguna pelaksana, catatan, dan waktu.
+3. Membuat pemeriksaan keberadaan tabel/kolom agar migration lebih aman terhadap skema yang sudah memiliki sebagian elemen.
+4. Tidak menambahkan foreign key karena ekspor aktual tidak menunjukkan pola foreign key dan tipe kolom identitas pengguna perlu dipertahankan kompatibel dengan skema saat ini.
+5. Tidak mengubah tabel status maupun tabel proses lama.
+
+### Berkas
+- `machine/database/migrations/2026_12_09_195600_add_sop_tracking_to_submissions_table.php`
+
+### Batasan dan verifikasi
+Migration hanya ditambahkan ke repository dan belum dijalankan. Belum ada klaim bahwa migration berhasil pada server. Pengujian runtime Laravel dan pemeriksaan rollback tetap perlu dilakukan pada lingkungan uji sebelum deployment.
+
 ### Berikutnya
-Rancang migration aditif untuk relasi pengajuan-SOP serta riwayat tahapan dan keputusan. Pemetaan akun pengguna ke jabatan SOP tetap menjadi perhatian sebelum penugasan otomatis dibuat.
+Buat lapisan model dan layanan untuk membaca definisi SOP, memulai pencatatan tahapan, dan menyimpan riwayat keputusan tanpa mengubah alur pengajuan lama. Penugasan otomatis berdasarkan jabatan tetap ditunda sampai pemetaan akun pengguna tersedia.
