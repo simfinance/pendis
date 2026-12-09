@@ -85,6 +85,7 @@ $router->group(['prefix' => 'workflow',  'as' => 'workflow.'], function () use (
 
     Route::get('/sop', 'SopOkhController@index')->name('sop.index');
     Route::get('/sop/{code}', 'SopOkhController@show')->name('sop.show');
+    Route::get('/{id}/sop/ui', 'SopOkhController@page')->name('sop.ui');
     Route::get('/{id}/sop', 'SopOkhController@detailSubmission')->name('sop.detail');
     Route::post('/{id}/sop/start', 'SopOkhController@start')->name('sop.start');
     Route::post('/{id}/sop/step', 'SopOkhController@submitStep')->name('sop.step');
