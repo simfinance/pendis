@@ -90,7 +90,8 @@ class SopOkhDefinitionTest extends TestCase
         $sops = config('sop_okh.sops');
 
         foreach ($sops as $sop) {
-            $lastStep = end($sop['steps']);
+            $steps = $sop['steps'];
+            $lastStep = end($steps);
 
             $this->assertNull(
                 $service->resolveNextStep(
