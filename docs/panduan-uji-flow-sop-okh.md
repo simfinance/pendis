@@ -127,3 +127,26 @@ Lanjutkan sampai tahap terakhir. Setelah tahap terakhir dicatat, `current_step` 
 - Pemilihan `sop_code` pada tahap mulai masih eksplisit untuk pengujian. Pemetaan otomatis dari sembilan Jenis Pengajuan Kepegawaian ke SOP tidak dibuat karena sembilan Jenis Pengajuan tersebut bukan daftar SOP dan pemetaan satu-ke-satu belum ditetapkan.
 - Endpoint ini tidak mengubah status workflow lama, tabel verifikasi/reviu/legal/approval, maupun data pengajuan lama.
 - Pengujian runtime dan pengujian integrasi database tetap harus dilakukan pada lingkungan uji setelah migration diterapkan.
+
+## Trial melalui UI browser
+
+Setelah branch ini dipasang pada lingkungan uji dan migration berhasil dijalankan:
+
+1. Login ke aplikasi.
+2. Buka menu Pengajuan dan pilih satu pengajuan uji.
+3. Pada halaman Detail Pengajuan, klik **Buka Proses SOP OKH**.
+4. Jika SOP belum dimulai, pilih salah satu dari enam SOP pada daftar, isi catatan awal bila diperlukan, lalu klik **Mulai SOP**.
+5. UI menampilkan identitas SOP, nomor dokumen, unit, tahap aktif, aktor, kelengkapan, durasi, output, dan urutan seluruh tahap.
+6. Untuk tahap biasa, isi catatan bila diperlukan lalu klik **Simpan Tahap**.
+7. Untuk tahap bercabang, pilih salah satu keputusan yang ditampilkan UI sebelum menyimpan tahap.
+8. Periksa tabel Riwayat Pelaksanaan setelah setiap tindakan. Tahap aktif dan riwayat akan dimuat ulang otomatis.
+9. Lanjutkan sampai selesai dan pastikan UI menampilkan status **Selesai**.
+
+UI ini menggunakan endpoint JSON SOP yang sama dengan pengujian API. Tombol proses tidak menggantikan dokumen SOP; operator tetap harus memastikan pekerjaan nyata pada tahap tersebut telah dilakukan sebelum mencatat penyelesaiannya.
+
+### Catatan uji browser
+- UI hanya dapat dibuka setelah branch `feature/sop-okh-machine` dipasang pada server uji; perubahan pada branch GitHub belum otomatis tampil pada website aktif.
+- Gunakan data pengajuan khusus uji dan jangan melakukan trial pada pengajuan operasional/produksi.
+- Migration harus diterapkan pada database uji sebelum halaman memuat status SOP.
+- Pemilihan SOP dilakukan manual karena aturan pemetaan jenis pengajuan ke enam SOP belum disahkan.
+- Pembatasan aksi menurut aktor/jabatan belum aktif karena data pemetaan pengguna ke aktor SOP belum tersedia.
