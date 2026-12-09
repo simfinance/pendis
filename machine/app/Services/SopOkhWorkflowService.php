@@ -67,7 +67,7 @@ class SopOkhWorkflowService
         }
 
         $step = $this->findStep($sops[$sopCode], $stepNumber);
-        $nextStep = $this->resolveNextStep($step, $decision);
+        $nextStep = $this->resolveNextStep($step, $decision, count($sops[$sopCode]['steps']));
 
         return DB::transaction(function () use (
             $submission,
@@ -96,7 +96,7 @@ class SopOkhWorkflowService
         });
     }
 
-    public function resolveNextStep(array $step, $decision = null)
+    public function resolveNextStep(array $step, $decision = null, $totalSteps = null)
     {
         if (isset($step['decision'])) {
             if ($decision === null || !array_key_exists($decision, $step['decision'])) {
@@ -112,6 +112,10 @@ class SopOkhWorkflowService
             throw ValidationException::withMessages([
                 'decision' => 'Tahapan ini tidak memiliki pilihan keputusan.',
             ]);
+        }
+
+        if ($totalSteps !== null && (int) $step['number'] >= (int) $totalSteps) {
+            return null;
         }
 
         return isset($step['number']) ? $step['number'] + 1 : null;
