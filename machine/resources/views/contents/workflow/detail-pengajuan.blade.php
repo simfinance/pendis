@@ -412,6 +412,11 @@
 
                             </a>
 
+                            <a href="{{ route('workflow.sop.ui', ['id' => $submission->id]) }}" class="btn btn-primary">
+                                <i class="fas fa-project-diagram mr-1"></i>
+                                Buka Proses SOP OKH
+                            </a>
+
                             @if($submission->status == 0)
 
                                 <button type="button"
