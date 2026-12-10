@@ -1,0 +1,134 @@
+# Urutan Pelaksanaan Kerja — PENDIS
+
+Dokumen ini merupakan urutan kerja implementasi berdasarkan keputusan teknis pada `docs/KEPUTUSAN-TEKNIS-PEMBATASAN-AKSES-DIVISI.md`.
+
+## Prinsip kendali pekerjaan
+
+- Mulai dari kondisi terkini branch `main`; repository ini satu-satunya sumber kode.
+- Perubahan aplikasi hanya pada direktori `machine/`.
+- Jangan mengubah direktori staging.
+- Jangan menggabungkan branch eksperimen workflow lama secara otomatis.
+- Pertahankan fitur dan alur existing. Setiap perubahan harus memiliki alasan yang dapat ditelusuri ke keputusan teknis atau SOP dalam ruang lingkup.
+- Kerjakan berurutan dan validasi setiap tahap sebelum lanjut.
+
+## Tahap 1 — Baseline dan pemeriksaan teknis
+
+1. Ambil kondisi terbaru branch `main`.
+2. Inventarisasi struktur Laravel, route, controller, model, middleware, view, migration, dan konfigurasi yang terkait dengan pengguna, pengajuan, dokumen, riwayat, serta workflow.
+3. Periksa skema database aktual dan data yang sudah berjalan. Jangan mengasumsikan struktur hanya dari model atau dump yang belum tentu sama dengan database aktif.
+4. Pastikan pemetaan role admin dan role petugas berdasarkan implementasi aktual.
+5. Catat endpoint yang menampilkan, mengubah, mengunduh, atau mengakses riwayat pengajuan.
+6. Cocokkan kebutuhan enam SOP dengan alur existing. Tandai hanya gap yang terbukti; jangan menambah tahap berdasarkan asumsi.
+7. Buat catatan baseline dan daftar file yang akan disentuh sebelum implementasi.
+
+**Gerbang selesai:** skema, role, endpoint, dan jalur akses yang akan dilindungi sudah teridentifikasi. Tidak ada perubahan kode sebelum baseline ini jelas.
+
+## Tahap 2 — Definisi empat divisi pemroses
+
+1. Tetapkan empat nilai divisi sesuai nama resmi yang disepakati:
+   - Kepegawaian
+   - Hukum
+   - Kerja Sama
+   - Ortala
+2. Periksa apakah master referensi yang sesuai sudah tersedia dan dapat digunakan tanpa mengubah arti tabel existing.
+3. Jika belum tersedia, tentukan penyimpanan referensi paling sederhana yang konsisten dengan struktur aplikasi dan database.
+4. Pastikan master unit pemohon tetap memiliki fungsi existing dan tidak dipakai sebagai pengganti divisi pemroses.
+
+**Gerbang selesai:** empat divisi memiliki identitas yang konsisten dan tidak tercampur dengan unit asal pemohon.
+
+## Tahap 3 — Atribut divisi pada akun pengguna
+
+1. Rancang migration kompatibel untuk menyimpan divisi petugas.
+2. Nilai awal akun lama harus nullable/tidak ditetapkan; jangan menebak divisi dari nama atau unit pemohon.
+3. Perbarui model pengguna sesuai pola Laravel yang sudah digunakan.
+4. Tambahkan pilihan divisi pada form tambah/edit pengguna di area admin.
+5. Validasi bahwa hanya empat divisi yang dapat ditetapkan.
+6. Pastikan admin tetap dapat mengelola seluruh divisi.
+7. Pastikan akun petugas tanpa divisi tidak memperoleh akses pemrosesan lintas divisi.
+
+**Gerbang selesai:** admin dapat menetapkan dan mengubah divisi petugas, dan data akun lama tetap aman.
+
+## Tahap 4 — Unit tujuan pada pengajuan
+
+1. Rancang migration kompatibel untuk menambahkan unit tujuan pada pengajuan.
+2. Biarkan data pengajuan lama yang belum memiliki unit tujuan tetap null sampai ditetapkan secara sah.
+3. Tambahkan pilihan empat divisi pada form pengajuan.
+4. Isi nilai awal dari divisi akun pengguna yang sedang mengajukan, jika tersedia.
+5. Jika akun tidak memiliki divisi, jangan memilihkan divisi secara otomatis; pemohon harus memilih unit tujuan.
+6. Izinkan pemohon memilih divisi tujuan lain dari empat pilihan.
+7. Validasi nilai unit tujuan di backend, bukan hanya melalui dropdown.
+8. Simpan unit tujuan terpisah dari `unit_pemohon`.
+
+**Gerbang selesai:** pengajuan baru menyimpan unit pemohon dan unit tujuan secara terpisah serta valid.
+
+## Tahap 5 — Pembatasan akses backend
+
+1. Buat satu aturan otorisasi yang konsisten untuk menentukan apakah pengguna boleh mengakses pengajuan.
+2. Admin dapat mengakses lintas divisi.
+3. Petugas hanya dapat mengakses pengajuan dengan unit tujuan yang sama dengan divisi akunnya.
+4. Pengajuan dengan unit tujuan null tidak ditampilkan kepada petugas divisi sampai admin menetapkan tujuannya.
+5. Terapkan aturan pada query daftar pengajuan.
+6. Terapkan ulang pemeriksaan pada endpoint detail; jangan mengandalkan filter daftar.
+7. Terapkan pada semua tindakan pemrosesan dan perubahan status.
+8. Terapkan pada endpoint dokumen, preview, dan unduhan.
+9. Terapkan pada riwayat dan endpoint terkait.
+10. Pastikan permintaan langsung melalui URL atau request buatan tidak dapat melewati pembatasan.
+
+**Gerbang selesai:** uji akses lintas divisi ditolak di backend pada seluruh jalur yang relevan, sedangkan admin tetap dapat mengakses.
+
+## Tahap 6 — Penanganan data lama
+
+1. Buat daftar pengajuan lama yang unit tujuannya belum terisi.
+2. Sediakan cara bagi admin untuk meninjau dan menetapkan unit tujuan.
+3. Jangan mengisi otomatis berdasarkan `unit_pemohon`, jenis dokumen, atau tebakan lainnya tanpa pemetaan resmi yang telah diverifikasi.
+4. Pastikan pengajuan lama yang sudah selesai tidak berubah alur atau kepemilikannya secara tidak sengaja.
+5. Catat hasil penetapan data lama sesuai fasilitas audit yang sudah tersedia.
+
+**Gerbang selesai:** data aktif lama dapat ditetapkan oleh admin tanpa mengubah makna data asal.
+
+## Tahap 7 — Validasi kesesuaian enam SOP
+
+1. Periksa SOP 07 Pustakawan dan SOP 10 Penerjemah pada Unit Kepegawaian.
+2. Periksa SOP 01 Telaah SK Dirjen pada Unit Hukum.
+3. Periksa SOP 01 Telaah MoU/PKS pada Unit Kerja Sama.
+4. Periksa SOP 09 Ortaker PTKIN dan SOP 17 SKM pada Unit Ortala.
+5. Bandingkan pelaksana, urutan, keputusan, keluaran, dan titik digital dengan workflow existing.
+6. Ubah workflow hanya pada gap minimum yang terbukti dan disetujui.
+7. Jangan membangun workflow engine atau editor SOP.
+8. Jangan membuat aktivitas offline atau aktivitas platform eksternal menjadi status/riwayat PENDIS yang seolah-olah terjadi di aplikasi.
+9. Sembilan jenis pengajuan baru hanya ditambahkan sebagai master jenis; jangan membuat workflow baru tanpa dasar SOP yang termasuk ruang lingkup.
+
+**Gerbang selesai:** ada matriks kesesuaian SOP dan keputusan eksplisit untuk setiap gap; tidak ada perluasan ruang lingkup.
+
+## Tahap 8 — Pengujian regresi dan keamanan
+
+Lakukan pengujian setidaknya untuk skenario berikut:
+
+- Admin melihat dan mengelola pengajuan lintas empat divisi.
+- Petugas Kepegawaian hanya melihat dan memproses pengajuan tujuan Kepegawaian.
+- Petugas Hukum hanya melihat dan memproses pengajuan tujuan Hukum.
+- Petugas Kerja Sama hanya melihat dan memproses pengajuan tujuan Kerja Sama.
+- Petugas Ortala hanya melihat dan memproses pengajuan tujuan Ortala.
+- Petugas tanpa divisi tidak mendapat akses pemrosesan lintas divisi.
+- Pemohon dengan divisi terisi mendapat default unit tujuan yang benar.
+- Pemohon dapat mengganti unit tujuan ke salah satu dari empat divisi.
+- Pemohon tanpa divisi wajib memilih unit tujuan.
+- Nilai unit tujuan di luar empat pilihan ditolak backend.
+- Akses langsung ke detail, tindakan, dokumen, unduhan, dan riwayat milik divisi lain ditolak.
+- Pengajuan lama dengan unit tujuan null hanya dapat ditangani admin sampai ditetapkan.
+- Workflow existing dan notifikasi yang tidak termasuk perubahan tetap berfungsi.
+- Tidak ada perubahan pada staging.
+
+Catat lingkungan dan hasil pengujian secara jujur. Jangan menyatakan lulus untuk pengujian yang tidak dapat dijalankan.
+
+## Tahap 9 — Review, commit, dan checkpoint
+
+1. Tinjau diff untuk memastikan tidak ada perubahan di luar ruang lingkup.
+2. Periksa konsistensi nama kolom, validasi, query, otorisasi, dan relasi.
+3. Jalankan pemeriksaan sintaks dan test yang tersedia.
+4. Perbarui `checkpoint.md` dengan waktu WIB aktual, file yang berubah, commit, pengujian yang benar-benar dilakukan, dan pekerjaan tersisa.
+5. Commit perubahan secara terkelompok dengan pesan yang menjelaskan maksudnya.
+6. Pastikan branch kerja berasal dari `main` terbaru dan tidak membawa perubahan staging atau eksperimen yang tidak disetujui.
+7. Ajukan dan tinjau merge ke `main` sesuai mekanisme repository.
+
+**Kriteria akhir:** pembatasan akses empat divisi berjalan di backend, data lama aman, workflow existing tetap terjaga, kesesuaian enam SOP terdokumentasi, dan seluruh perubahan serta hasil pengujian tercatat.
