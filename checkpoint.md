@@ -1,8 +1,8 @@
 # Checkpoint PENDIS
 
-## 10 Desember 2026 — Keputusan teknis pembatasan akses divisi
+## 10 Desember 2026 — Keputusan teknis dan urutan pelaksanaan
 
-- Keputusan teknis disetujui untuk melanjutkan aplikasi dari `main` dengan perubahan minimum.
+- Keputusan teknis pembatasan akses empat divisi disetujui dan didokumentasikan.
 - Empat divisi pemroses dan enam SOP tetap menjadi batas pekerjaan.
 - Unit pemohon, divisi akun pengguna, dan unit tujuan pengajuan dipisahkan.
 - Unit tujuan default mengikuti divisi akun pemohon, tetapi tetap dapat dipilih ulang.
@@ -12,5 +12,6 @@
 - Digitalisasi dibatasi pada aktivitas yang memang memerlukan interaksi di PENDIS sesuai SOP.
 - Staging tidak disentuh.
 - Dokumen keputusan: `docs/KEPUTUSAN-TEKNIS-PEMBATASAN-AKSES-DIVISI.md`.
-- Status: keputusan dicatat; implementasi kode dan pengujian belum dilakukan.
-- Waktu pencatatan: 10 Desember 2026, 21:24 WIB.
+- Urutan kerja: `docs/URUTAN-PELAKSANAAN-KERJA-PENDIS.md`.
+- Status: dokumentasi keputusan dan rencana kerja; implementasi kode dan pengujian belum dilakukan.
+- Waktu pencatatan awal: 10 Desember 2026, 21:24 WIB.
