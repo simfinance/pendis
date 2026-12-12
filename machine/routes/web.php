@@ -54,15 +54,6 @@ $router->group(['prefix' => 'users',  'as' => 'users.'], function () use ($route
 });
 
 // Unit Kerja
-$router->group(['prefix' => 'unit-kerja',  'as' => 'unit-kerja.'], function () use ($router){
-
-    Route::post("data", "UnitController@data")->name('data');
-    Route::post("submit", "UnitController@submit")->name('submit');
-    Route::post("detail", "UnitController@detail")->name('detail');
-    Route::post("destroy", "UnitController@destroy")->name('destroy');
-
-});
-
 // Master Layanan
 $router->group(['prefix' => 'master-layanan',  'as' => 'master-layanan.'], function () use ($router){
 
