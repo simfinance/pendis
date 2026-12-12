@@ -132,6 +132,45 @@
         </div>
     </div>
 </div>
+<div class="modal fade" id="modal-edit-user-access">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Atur Role dan Divisi</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="edit-user-id">
+
+                <div class="form-group">
+                    <label for="edit-role-id">Role</label>
+                    <select id="edit-role-id" class="form-control" required>
+                        @foreach($menuGroups as $menuGroup)
+                            <option value="{{ $menuGroup->id }}">{{ $menuGroup->nama }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-id-divisi">Divisi</label>
+                    <select id="edit-id-divisi" class="form-control">
+                        <option value="">-- Tidak ditetapkan --</option>
+                        @foreach($divisions as $division)
+                            <option value="{{ $division->id }}">{{ $division->nama_divisi }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-success" onclick="saveUserAccess()">Simpan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 @endsection
 
 @section('footer')
@@ -191,6 +230,54 @@
                 $('#loader-users').hide()
 
             });
+        }
+
+        function editUserAccess(userId, roleId, divisionId)
+        {
+            $('#edit-user-id').val(userId)
+            $('#edit-role-id').val(roleId)
+            $('#edit-id-divisi').val(divisionId || '')
+
+            $('#modal-edit-user-access').modal('show')
+        }
+
+        function saveUserAccess()
+        {
+            var user_id = $('#edit-user-id').val()
+            var role_id = $('#edit-role-id').val()
+            var id_divisi = $('#edit-id-divisi').val()
+
+            $.post('{{ route('users.update-access') }}', {
+                user_id,
+                role_id,
+                id_divisi,
+                _token: '{{csrf_token()}}'
+            }, function(e) {
+                if (e.status == "success")
+                {
+                    Toast.fire({
+                        icon: 'success',
+                        title: e.message
+                    })
+
+                    $('#modal-edit-user-access').modal('hide')
+                    loadDataUsers()
+                }
+                else
+                {
+                    Toast.fire({
+                        icon: 'error',
+                        title: e.message
+                    })
+                }
+            }).fail(function(xhr) {
+                Toast.fire({
+                    icon: 'error',
+                    title: xhr.responseJSON && xhr.responseJSON.message
+                        ? xhr.responseJSON.message
+                        : 'Gagal memperbarui role dan divisi.'
+                })
+            })
         }
 
         function suspendUser(username)
