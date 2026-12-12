@@ -375,9 +375,9 @@ class WorkflowController extends Controller
             |--------------------------------------------------------------------------
             */
             $request->validate([
-                'jenis_layanan'       => 'required',
-                'service_type_id'     => 'required',
-                'submission_type'     => 'required',
+                'jenis_layanan'       => 'required|integer|exists:master_layanan,id',
+                'service_type_id'     => 'required|integer|exists:master_jenis_dokumen,id',
+                'submission_type'     => 'required|integer|exists:master_jenis_pengajuan,id',
                 'title'               => 'required|string|max:255',
                 'partner_name'        => 'nullable|string|max:255',
                 'partner_email'       => 'required',
