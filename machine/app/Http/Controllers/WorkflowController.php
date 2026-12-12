@@ -353,6 +353,7 @@ class WorkflowController extends Controller
     public function downloadDocument($id)
     {
         $submission = Submission::findOrFail($id);
+        $this->ensureSubmissionAccess($submission);
 
         if (!$submission->dokumen_awal) {
             abort(404);
