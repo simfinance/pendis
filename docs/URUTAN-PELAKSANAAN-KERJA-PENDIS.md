@@ -132,3 +132,16 @@ Catat lingkungan dan hasil pengujian secara jujur. Jangan menyatakan lulus untuk
 7. Ajukan dan tinjau merge ke `main` sesuai mekanisme repository.
 
 **Kriteria akhir:** pembatasan akses empat divisi berjalan di backend, data lama aman, workflow existing tetap terjaga, kesesuaian enam SOP terdokumentasi, dan seluruh perubahan serta hasil pengujian tercatat.
+
+
+## Tahap 6 — Pemetaan dan implementasi enam SOP secara statis
+
+1. Gunakan `docs/PEMETAAN-ENAM-SOP-WORKFLOW.md` sebagai peta sumber enam SOP.
+2. Pertahankan workflow existing empat tahap untuk pengajuan lama/non-SOP.
+3. Rancang enam alur statis secara eksplisit berdasarkan urutan dan aktor pada masing-masing SOP; jangan membuat workflow engine/editor generik.
+4. Sebelum implementasi cabang, pastikan rute pengembalian Ortaker dan MoU/PKS serta pemetaan akun/role aktor telah ditetapkan. Jangan mengisi keputusan yang belum ada dengan asumsi.
+5. Rancang pencatatan langkah, status aktif, riwayat, dokumen, dan output secara minimum dan kompatibel dengan skema database aktual. Perubahan database tetap berupa SQL langsung, bukan Laravel migration.
+6. Jangan merekam aktivitas eksternal/manual sebagai event internal PENDIS. Catat hanya checkpoint digital yang benar-benar dilakukan aplikasi.
+7. Setelah setiap task selesai, tambahkan skenario uji baru ke `docs/CHECKLIST-PENGUJIAN-PENDIS.md`. Jangan menjalankan pengujian sampai seluruh implementasi selesai.
+
+**Gerbang selesai:** keenam alur statis sesuai SOP, aktor dan cabang telah diputuskan, workflow lama tetap utuh, dan seluruh skenario uji sudah tercatat untuk pelaksanaan di tahap akhir.
