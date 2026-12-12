@@ -63,6 +63,16 @@ $router->group(['prefix' => 'master-divisi', 'as' => 'master-divisi.'], function
 
 });
 
+// Master Tipe Pengajuan
+$router->group(['prefix' => 'master-tipe-pengajuan', 'as' => 'master-tipe-pengajuan.'], function () use ($router){
+
+    Route::post("data", "MasterTipePengajuanController@data")->name('data');
+    Route::post("submit", "MasterTipePengajuanController@submit")->name('submit');
+    Route::post("detail", "MasterTipePengajuanController@detail")->name('detail');
+    Route::post("destroy", "MasterTipePengajuanController@destroy")->name('destroy');
+
+});
+
 // Master Role Akses
 $router->group(['prefix' => 'master-role-akses', 'as' => 'master-role-akses.'], function () use ($router){
 
