@@ -2955,13 +2955,13 @@
                 const $select =
                     $(this);
 
-                const unitId =
+                const divisiId =
                     $select.val();
 
-                const unitName =
+                const divisiName =
                     $select
                         .find(':selected')
-                        .data('unit-name') || '';
+                        .data('divisi-name') || '';
 
                 /*
                 |--------------------------------------------------------------------------
@@ -3009,10 +3009,10 @@
                     data: {
 
                         divisi_id:
-                            unitId,
+                            divisiId,
 
                         divisi_name:
-                            unitName
+                            divisiName
 
                     },
 
