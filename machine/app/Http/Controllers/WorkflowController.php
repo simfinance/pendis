@@ -158,15 +158,15 @@ class WorkflowController extends Controller
             $query->where('submissions.created_by', Auth::id());
         }
 
-        if ($request->filled('status')) {
+        if ($request->filled('status') && $request->status !== 'none') {
             $query->where('submissions.submission_state', $request->status);
         }
 
-        if ($request->filled('divisi_pemohon_id')) {
+        if ($request->filled('divisi_pemohon_id') && $request->divisi_pemohon_id !== 'none') {
             $query->where('submissions.divisi_pemohon_id', $request->divisi_pemohon_id);
         }
 
-        if ($request->filled('jenis_dokumen')) {
+        if ($request->filled('jenis_dokumen') && $request->jenis_dokumen !== 'none') {
             $query->where('submissions.jenis_dokumen', $request->jenis_dokumen);
         }
 
