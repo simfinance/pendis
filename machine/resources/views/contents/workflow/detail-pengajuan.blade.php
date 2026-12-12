@@ -186,17 +186,17 @@
                                 </div>
 
 
-                                {{-- Unit Pemohon --}}
+                                {{-- Divisi Pemohon --}}
                                 <div class="col-md-4">
 
                                     <div class="form-group">
 
                                         <label class="text-muted">
-                                            Unit Pemohon
+                                            Divisi Pemohon
                                         </label>
 
                                         <div>
-                                            {{ $submission->nama_unit_kerja ?? $submission->unit_pemohon }}
+                                            {{ $submission->nama_divisi_pemohon ?? $submission->unit_pemohon }}
                                         </div>
 
                                     </div>
