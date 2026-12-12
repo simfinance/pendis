@@ -948,6 +948,9 @@ scratch. This page gets rid of all links and provides the needed markup only.
                     case 'PENGAJUAN_BARU':
                         return 'fa-file-signature';
 
+                    case 'WORKFLOW_ASSIGNMENT':
+                        return 'fa-clipboard-check';
+
                     case 'VERIFIKASI_OKH':
                         return 'fa-check-circle';
 

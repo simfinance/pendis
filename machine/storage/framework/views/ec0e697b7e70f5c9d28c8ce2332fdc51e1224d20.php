@@ -1,1241 +1,1001 @@
 
 
+<?php $__env->startSection('header'); ?>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<?php $__env->stopSection(); ?>
 
 <?php $__env->startSection('content'); ?>
 
 <style>
     /* =========================================================
-       PENDIS CONNECT - FUTURISTIC DASHBOARD
+       PENDIS CONNECT - SMART HI-TECH DASHBOARD (LIGHT)
        ========================================================= */
 
-    .pc-dashboard {
-
-        --pc-green: #006a37;
-        --pc-green-dark: #004d29;
-        --pc-green-light: #00a65a;
+    .pc-dashboard
+    {
+        --pc-ink: #06241c;
+        --pc-text: #12372d;
+        --pc-mute: #5a7a6e;
+        --pc-green: #047857;
+        --pc-teal: #0e7490;
         --pc-cyan: #06b6d4;
-        --pc-blue: #2563eb;
-        --pc-purple: #7c3aed;
-        --pc-orange: #f59e0b;
-        --pc-red: #ef4444;
-        --pc-gray: #64748b;
-
+        --pc-line: rgba(14, 116, 144, .16);
+        --pc-mono: 'JetBrains Mono', ui-monospace, monospace;
+        position: relative;
         min-height: calc(100vh - 57px);
-
-        background:
-            radial-gradient(circle at 10% 10%, rgba(0, 106, 55, .10), transparent 25%),
-            radial-gradient(circle at 90% 15%, rgba(6, 182, 212, .08), transparent 25%),
-            radial-gradient(circle at 50% 100%, rgba(124, 58, 237, .05), transparent 30%),
-            #f5f8f7;
-
-        font-size: 15px;
+        font-family: 'Space Grotesk', system-ui, sans-serif;
+        font-size: 13px;
+        color: var(--pc-text);
+        -webkit-font-smoothing: antialiased;
         overflow: hidden;
     }
 
-    .pc-grid-bg {
+    .content-wrapper.pc-dashboard
+    {
+        background:
+            radial-gradient(800px 380px at 95% 0%, rgba(6, 182, 212, .16), transparent 65%),
+            radial-gradient(700px 380px at 0% 15%, rgba(52, 211, 153, .16), transparent 65%),
+            #eef6f5 !important;
+    }
 
+    .pc-grid-bg
+    {
         position: absolute;
-        inset: 0;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
         pointer-events: none;
-        opacity: .35;
-
         background-image:
-            linear-gradient(rgba(0,106,55,.035) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(0,106,55,.035) 1px, transparent 1px);
-
-        background-size: 32px 32px;
+            linear-gradient(rgba(14, 116, 144, .065) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(14, 116, 144, .065) 1px, transparent 1px);
+        background-size: 28px 28px;
     }
 
     .pc-dashboard .content-header,
-    .pc-dashboard .content {
-
+    .pc-dashboard .content
+    {
         position: relative;
         z-index: 2;
     }
 
     /* HEADER */
 
-    .pc-page-title {
-
+    .pc-page-title
+    {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 11px;
     }
 
-    .pc-page-icon {
-
-        width: 46px;
-        height: 46px;
-        border-radius: 14px;
-
+    .pc-page-icon
+    {
         display: flex;
         align-items: center;
         justify-content: center;
-
-        background: linear-gradient(135deg, #004d29, #00a65a);
-
+        width: 38px;
+        height: 38px;
         color: #fff;
-
-        box-shadow:
-            0 8px 25px rgba(0,106,55,.25),
-            0 0 0 5px rgba(0,106,55,.05);
-
-        font-size: 20px;
+        background: linear-gradient(135deg, #047857, #0e7490);
+        border-radius: 11px;
+        box-shadow: 0 0 0 4px rgba(6, 182, 212, .14);
+        font-size: 15px;
     }
 
-    .pc-page-title h1 {
-
+    .pc-page-title h1
+    {
         margin: 0;
-        font-size: 28px !important;
-        font-weight: 800;
-        letter-spacing: -.4px;
+        color: var(--pc-ink);
+        font-size: 20px !important;
+        font-weight: 600;
+        letter-spacing: -.2px;
     }
 
-    .pc-page-subtitle {
-
-        color: #64748b;
-        font-size: 14px;
-        margin-top: 2px;
+    .pc-page-subtitle
+    {
+        color: var(--pc-mute);
+        font-family: var(--pc-mono);
+        font-size: 10.5px;
     }
 
-    .pc-dashboard .breadcrumb {
-
-        font-size: 14px;
+    .pc-dashboard .breadcrumb
+    {
         background: transparent;
+        font-size: 12px;
+    }
+
+    .pc-dashboard .breadcrumb a
+    {
+        color: var(--pc-teal);
     }
 
     /* HERO */
 
-    .pc-hero {
-
+    .pc-hero
+    {
         position: relative;
         overflow: hidden;
-
-        min-height: 185px;
-        border-radius: 24px;
-        padding: 30px;
-
-        color: #fff;
-
-        background:
-            radial-gradient(circle at 90% 10%, rgba(0,255,153,.18), transparent 25%),
-            linear-gradient(135deg, #003d21 0%, #006a37 48%, #008746 100%);
-
-        box-shadow:
-            0 18px 45px rgba(0, 106, 55, .18),
-            inset 0 1px 0 rgba(255,255,255,.12);
+        padding: 20px 22px;
+        background: linear-gradient(120deg, #fff 0%, #effcf7 55%, #e4f8fd 100%);
+        border: 1px solid rgba(6, 182, 212, .35);
+        border-radius: 18px;
+        box-shadow: 0 0 0 4px rgba(6, 182, 212, .07), 0 22px 44px -30px rgba(6, 36, 28, .55);
     }
 
-    .pc-hero:before {
-
-        content: "";
+    .pc-hero::before
+    {
+        content: '';
         position: absolute;
-        inset: 0;
-        opacity: .15;
-
-        background-image:
-            linear-gradient(rgba(255,255,255,.2) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,.2) 1px, transparent 1px);
-
-        background-size: 25px 25px;
-
-        mask-image: linear-gradient(to right, black, transparent);
+        top: 0;
+        left: 0;
+        width: 35%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #06b6d4, #34d399, transparent);
+        animation: pc-scan 3.5s linear infinite;
     }
 
-    .pc-hero:after {
+    @keyframes  pc-scan
+    {
+        from
+        {
+            transform: translateX(-100%);
+        }
 
-        content: "";
-        position: absolute;
-
-        width: 300px;
-        height: 300px;
-
-        right: -100px;
-        top: -150px;
-
-        border-radius: 50%;
-
-        border: 1px solid rgba(255,255,255,.14);
-
-        box-shadow:
-            0 0 0 35px rgba(255,255,255,.025),
-            0 0 0 70px rgba(255,255,255,.02);
+        to
+        {
+            transform: translateX(300%);
+        }
     }
 
-    .pc-hero-content {
-
+    .pc-hero-content
+    {
         position: relative;
         z-index: 3;
     }
 
-    .pc-status-chip {
-
+    .pc-status-chip
+    {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-
-        padding: 7px 12px;
+        gap: 7px;
+        padding: 4px 10px;
+        color: var(--pc-green);
+        background: #fff;
+        border: 1px solid rgba(4, 120, 87, .25);
         border-radius: 999px;
-
-        background: rgba(255,255,255,.10);
-        border: 1px solid rgba(255,255,255,.16);
-
-        backdrop-filter: blur(10px);
-
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: .5px;
+        font-family: var(--pc-mono);
+        font-size: 10px;
     }
 
-    .pc-status-dot {
-
-        width: 8px;
-        height: 8px;
-
+    .pc-status-dot
+    {
+        width: 7px;
+        height: 7px;
+        background: #10b981;
         border-radius: 50%;
-
-        background: #4ade80;
-
-        box-shadow: 0 0 12px #4ade80;
+        animation: pc-pulse 1.6s ease-out infinite;
     }
 
-    .pc-hero-title {
+    @keyframes  pc-pulse
+    {
+        from
+        {
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, .55);
+        }
 
-        margin: 15px 0 5px;
-
-        font-size: 25px;
-        font-weight: 800;
+        to
+        {
+            box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+        }
     }
 
-    .pc-hero-text {
+    .pc-clock
+    {
+        display: inline-block;
+        margin-left: 8px;
+        color: var(--pc-teal);
+        font-family: var(--pc-mono);
+        font-size: 10.5px;
+    }
 
+    .pc-hero-title
+    {
+        margin: 11px 0 3px;
+        color: var(--pc-ink);
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .pc-hero-text
+    {
+        max-width: 640px;
         margin: 0;
-        max-width: 700px;
-
-        color: rgba(255,255,255,.78);
-
-        font-size: 16px;
-        line-height: 1.7;
+        color: var(--pc-mute);
+        line-height: 1.65;
     }
 
-    .pc-hero-orb {
-
+    .pc-hero-orb
+    {
         position: absolute;
-
         right: 40px;
-        bottom: -90px;
-
-        width: 230px;
-        height: 230px;
-
+        bottom: -95px;
+        width: 210px;
+        height: 210px;
+        border: 1px dashed rgba(14, 116, 144, .35);
         border-radius: 50%;
+        box-shadow: 0 0 0 22px rgba(6, 182, 212, .06), 0 0 0 46px rgba(52, 211, 153, .05);
+    }
 
-        border: 1px solid rgba(255,255,255,.12);
+    .pc-insight
+    {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 13px;
+    }
 
-        box-shadow:
-            0 0 0 20px rgba(255,255,255,.025),
-            0 0 0 40px rgba(255,255,255,.018),
-            0 0 50px rgba(0,255,153,.12);
+    .pc-insight-item
+    {
+        padding: 6px 11px;
+        background: #fff;
+        border: 1px solid var(--pc-line);
+        border-radius: 9px;
+        font-size: 11.5px;
+    }
+
+    .pc-insight-item i
+    {
+        margin-right: 6px;
+        color: var(--pc-teal);
+    }
+
+    .pc-insight-item strong
+    {
+        color: var(--pc-ink);
+        font-weight: 600;
     }
 
     /* SECTION TITLE */
 
-    .pc-section-header {
-
+    .pc-section-header
+    {
         display: flex;
         align-items: center;
         justify-content: space-between;
-
-        margin: 28px 0 15px;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 22px 0 11px;
     }
 
-    .pc-section-title {
-
+    .pc-section-title
+    {
         display: flex;
         align-items: center;
-        gap: 10px;
-
-        font-size: 18px;
-        font-weight: 800;
-
-        color: #0f172a;
+        gap: 8px;
+        color: var(--pc-ink);
+        font-size: 14.5px;
+        font-weight: 600;
     }
 
-    .pc-section-title i {
-
-        color: var(--pc-green);
+    .pc-section-title i
+    {
+        color: var(--pc-teal);
     }
 
-    .pc-section-caption {
+    .pc-section-caption
+    {
+        color: var(--pc-mute);
+        font-size: 11.5px;
+    }
 
-        font-size: 13px;
-        color: #64748b;
+    /* PANEL */
+
+    .pc-kpi,
+    .pc-speed-card,
+    .pc-report-card,
+    .pc-workflow-card,
+    .pc-table-card,
+    .pc-info-card,
+    .pc-filter-card
+    {
+        background: rgba(255, 255, 255, .94);
+        border: 1px solid var(--pc-line);
+        border-radius: 14px;
+        box-shadow: 0 16px 34px -28px rgba(6, 36, 28, .55);
     }
 
     /* KPI */
 
-    .pc-kpi {
-
+    .pc-kpi
+    {
+        --tone: #0e7490;
+        --tone-soft: #e0f5fa;
         position: relative;
         overflow: hidden;
-
-        min-height: 145px;
-        padding: 21px;
-
-        border: 1px solid rgba(15,23,42,.06);
-        border-radius: 20px;
-
-        background: rgba(255,255,255,.82);
-
-        backdrop-filter: blur(15px);
-
-        box-shadow: 0 10px 30px rgba(15,23,42,.06);
-
-        transition: .25s ease;
+        height: 100%;
+        padding: 15px 16px;
+        transition: transform .2s, box-shadow .2s, border-color .2s;
     }
 
-    .pc-kpi:hover {
-
-        transform: translateY(-4px);
-
-        box-shadow:
-            0 18px 40px rgba(15,23,42,.10);
-    }
-
-    .pc-kpi:after {
-
-        content: "";
-
+    .pc-kpi::after
+    {
+        content: '';
         position: absolute;
-
-        width: 90px;
-        height: 90px;
-
-        right: -35px;
-        bottom: -40px;
-
-        border-radius: 50%;
-
-        background: rgba(0,106,55,.04);
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 2px;
+        background: linear-gradient(90deg, var(--tone), transparent);
     }
 
-    .pc-kpi-icon {
+    .pc-kpi:hover
+    {
+        transform: translateY(-3px);
+        border-color: var(--tone);
+        box-shadow: 0 0 0 3px var(--tone-soft), 0 18px 32px -24px rgba(6, 36, 28, .5);
+    }
 
-        width: 46px;
-        height: 46px;
+    .pc-kpi-blue
+    {
+        --tone: #0e7490;
+        --tone-soft: #e0f5fa;
+    }
 
-        border-radius: 14px;
+    .pc-kpi-orange
+    {
+        --tone: #b45309;
+        --tone-soft: #fef3c7;
+    }
 
+    .pc-kpi-green
+    {
+        --tone: #047857;
+        --tone-soft: #d1fae5;
+    }
+
+    .pc-kpi-red
+    {
+        --tone: #b91c1c;
+        --tone-soft: #fee2e2;
+    }
+
+    .pc-kpi-icon
+    {
+        position: absolute;
+        top: 14px;
+        right: 14px;
         display: flex;
         align-items: center;
         justify-content: center;
-
-        font-size: 19px;
-
-        margin-bottom: 12px;
+        width: 34px;
+        height: 34px;
+        color: var(--tone);
+        background: var(--tone-soft);
+        border-radius: 10px;
     }
 
-    .pc-kpi-green .pc-kpi-icon {
-
-        color: #047857;
-        background: #d1fae5;
+    .pc-kpi-label
+    {
+        padding-right: 42px;
+        color: var(--pc-mute);
+        font-size: 12px !important;
+        font-weight: 500;
     }
 
-    .pc-kpi-blue .pc-kpi-icon {
-
-        color: #1d4ed8;
-        background: #dbeafe;
+    .pc-kpi-value
+    {
+        margin-top: 5px;
+        color: var(--pc-ink);
+        font-family: var(--pc-mono);
+        font-size: 24px !important;
+        font-weight: 500;
+        line-height: 1.2;
     }
 
-    .pc-kpi-orange .pc-kpi-icon {
-
-        color: #f59e0b;
-        background: #ede9fe;
+    .pc-meter
+    {
+        overflow: hidden;
+        height: 4px;
+        margin-top: 9px;
+        background: #e6efed;
+        border-radius: 99px;
     }
 
-    .pc-kpi-label {
-
-        font-size: 14px !important;
-        font-weight: 700;
-        color: #64748b;
+    .pc-meter span
+    {
+        display: block;
+        width: 0;
+        height: 100%;
+        background: var(--tone, #0e7490);
+        border-radius: 99px;
+        transition: width .7s ease;
     }
 
-    .pc-kpi-value {
-
-        font-size: 31px !important;
-        font-weight: 800;
-        color: #0f172a;
-
-        line-height: 1.1;
-
-        margin-top: 4px;
+    .pc-meter-text
+    {
+        margin-top: 5px;
+        color: var(--pc-mute);
+        font-size: 10.5px;
     }
 
-    /* =========================================================
-       SPEEDOMETER
-       ========================================================= */
+    /* SPEEDOMETER */
 
-    .pc-speed-card {
-
+    .pc-speed-card
+    {
         position: relative;
         overflow: hidden;
-
         height: 100%;
-        min-height: 330px;
-
-        border-radius: 24px;
-
-        background:
-            radial-gradient(circle at 50% 60%, rgba(0,166,90,.10), transparent 35%),
-            linear-gradient(145deg, #071b13, #0a2920 60%, #062016);
-
-        color: #fff;
-
-        border: 1px solid rgba(0,166,90,.22);
-
-        box-shadow:
-            0 18px 45px rgba(0,55,35,.16),
-            inset 0 1px 0 rgba(255,255,255,.05);
+        min-height: 310px;
     }
 
-    .pc-speed-card:before {
-
-        content: "";
-
-        position: absolute;
-        inset: 0;
-
-        opacity: .08;
-
-        background-image:
-            linear-gradient(rgba(255,255,255,.25) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,.25) 1px, transparent 1px);
-
-        background-size: 24px 24px;
-    }
-
-    .pc-speed-header {
-
-        position: relative;
-        z-index: 2;
-
-        padding: 20px 22px 0;
-
+    .pc-speed-header
+    {
         display: flex;
         align-items: center;
         justify-content: space-between;
+        padding: 15px 18px 0;
     }
 
-    .pc-speed-title {
-
-        font-size: 16px;
-        font-weight: 800;
+    .pc-speed-title,
+    .pc-report-title,
+    .pc-filter-title
+    {
+        color: var(--pc-ink);
+        font-size: 13.5px;
+        font-weight: 600;
     }
 
-    .pc-speed-subtitle {
-
-        font-size: 12px;
-        color: rgba(255,255,255,.50);
-
-        margin-top: 3px;
+    .pc-speed-subtitle,
+    .pc-report-subtitle
+    {
+        margin-top: 2px;
+        color: var(--pc-mute);
+        font-size: 11px;
     }
 
-    .pc-live {
-
-        padding: 5px 9px;
-
-        border-radius: 8px;
-
-        color: #86efac;
-
-        background: rgba(34,197,94,.10);
-
-        border: 1px solid rgba(34,197,94,.18);
-
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 1px;
+    .pc-live
+    {
+        padding: 3px 8px;
+        color: var(--pc-teal);
+        background: #e0f5fa;
+        border-radius: 6px;
+        font-family: var(--pc-mono);
+        font-size: 9.5px;
     }
 
-    .pc-gauge {
-
+    .pc-gauge
+    {
         position: relative;
-
+        overflow: hidden;
         width: 250px;
         height: 145px;
-
-        margin: 35px auto 0;
-
-        overflow: hidden;
+        margin: 26px auto 0;
     }
 
-    .pc-gauge-svg {
-
+    .pc-gauge-svg
+    {
         position: absolute;
-
-        left: 0;
         top: 0;
-
+        left: 0;
         width: 250px;
         height: 145px;
-
         overflow: visible;
     }
 
-    .pc-gauge-track {
-
+    .pc-gauge-track
+    {
         fill: none;
-
-        stroke: rgba(255,255,255,.08);
-
-        stroke-width: 18;
-
-        stroke-linecap: butt;
+        stroke: #e3eeec;
+        stroke-width: 15;
     }
 
-    .pc-gauge-progress {
-
+    .pc-gauge-progress
+    {
         fill: none;
-
         stroke: url(#speedGaugeGradient);
-
-        stroke-width: 18;
-
-        stroke-linecap: butt;
-
-        stroke-dashoffset: 0;
-
+        stroke-width: 15;
         transition: stroke-dasharray .6s ease;
     }
 
-    .pc-gauge-inner {
-
-        position: absolute;
-
-        left: 50%;
-        bottom: -6px;
-
-        transform: translateX(-50%);
-
-        width: 185px;
-        height: 95px;
-
-        border-radius: 185px 185px 0 0;
-
-        background: #071b13;
-
-        border-top: 1px solid rgba(255,255,255,.04);
-
-        z-index: 2;
+    .pc-gauge-inner
+    {
+        display: none;
     }
 
-    .pc-gauge-center {
-
+    .pc-gauge-center
+    {
         position: absolute;
-
+        bottom: 7px;
         left: 50%;
-        bottom: 5px;
-
-        transform: translateX(-50%);
-
-        text-align: center;
-
         z-index: 3;
-
         width: 160px;
-    }
-
-    .pc-gauge-value {
-
-        font-size: 42px;
-
-        line-height: 1;
-
-        font-weight: 900;
-
-        letter-spacing: -2px;
-
-        color: #ecfdf5;
-
-        text-shadow:
-            0 0 20px rgba(74,222,128,.25);
-    }
-
-    .pc-gauge-percent {
-
-        font-size: 19px;
-
-        color: #4ade80;
-
-        margin-left: 2px;
-    }
-
-    .pc-gauge-label {
-
-        margin-top: 6px;
-
-        font-size: 11px;
-
-        color: rgba(255,255,255,.48);
-
-        text-transform: uppercase;
-
-        letter-spacing: 1.5px;
-    }
-
-    .pc-gauge-status {
-
-        position: relative;
-
-        z-index: 4;
-
         text-align: center;
-
-        margin-top: 4px;
-
-        font-size: 13px;
-
-        font-weight: 700;
-
-        color: #86efac;
+        transform: translateX(-50%);
     }
 
-    .pc-speed-footer {
+    .pc-gauge-value
+    {
+        color: var(--pc-ink);
+        font-family: var(--pc-mono);
+        font-size: 29px;
+        font-weight: 500;
+        line-height: 1;
+    }
 
+    .pc-gauge-percent
+    {
+        color: var(--pc-teal);
+        font-size: 15px;
+    }
+
+    .pc-gauge-label
+    {
+        margin-top: 5px;
+        color: var(--pc-mute);
+        font-size: 10.5px;
+    }
+
+    .pc-gauge-status
+    {
+        margin-top: 4px;
+        color: var(--pc-green);
+        font-size: 12px;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    .pc-speed-footer
+    {
         position: absolute;
-        z-index: 4;
-
-        bottom: 18px;
-
-        left: 22px;
-        right: 22px;
-
+        right: 18px;
+        bottom: 14px;
+        left: 18px;
         display: flex;
-
         justify-content: space-between;
-
-        color: rgba(255,255,255,.50);
-
+        padding-top: 10px;
+        color: var(--pc-mute);
+        border-top: 1px dashed var(--pc-line);
         font-size: 11px;
     }
 
     /* REPORT */
 
-    .pc-report-card {
-
-        height: 100%;
-
-        border-radius: 24px;
-
-        background: rgba(255,255,255,.86);
-
-        border: 1px solid rgba(15,23,42,.06);
-
-        box-shadow: 0 15px 40px rgba(15,23,42,.06);
-
+    .pc-report-card
+    {
         overflow: hidden;
+        height: 100%;
     }
 
-    .pc-report-header {
-
-        padding: 20px 22px;
-
-        border-bottom: 1px solid #eef2f7;
+    .pc-report-header
+    {
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--pc-line);
     }
 
-    .pc-report-title {
-
-        font-size: 17px;
-
-        font-weight: 800;
-
-        color: #0f172a;
-    }
-
-    .pc-report-subtitle {
-
-        font-size: 13px;
-
-        color: #64748b;
-
-        margin-top: 3px;
-    }
-
-    .pc-report-row {
-
+    .pc-report-row
+    {
         display: flex;
-
         align-items: center;
-
         justify-content: space-between;
-
-        padding: 15px 22px;
-
-        border-bottom: 1px solid #f1f5f9;
+        flex-wrap: wrap;
+        padding: 10px 18px;
+        border-bottom: 1px solid #edf4f3;
     }
 
-    .pc-report-row:last-child {
-
+    .pc-report-row:last-child
+    {
         border-bottom: 0;
     }
 
-    .pc-report-left {
-
-        display: flex;
-
-        align-items: center;
-
-        gap: 12px;
+    .pc-report-row .pc-meter
+    {
+        flex-basis: 100%;
+        margin-top: 7px;
     }
 
-    .pc-report-icon {
+    .pc-report-row .pc-meter span
+    {
+        background: linear-gradient(90deg, #059669, #06b6d4);
+    }
 
-        width: 38px;
-        height: 38px;
-
-        border-radius: 11px;
-
+    .pc-report-left
+    {
         display: flex;
+        align-items: center;
+        gap: 10px;
+    }
 
+    .pc-report-icon
+    {
+        display: flex;
         align-items: center;
         justify-content: center;
-
-        background: #ecfdf5;
-
-        color: #047857;
-    }
-
-    .pc-report-name {
-
-        font-size: 14px;
-
-        font-weight: 700;
-
-        color: #334155;
-    }
-
-    .pc-report-description {
-
+        width: 30px;
+        height: 30px;
+        color: var(--pc-teal);
+        background: #e0f5fa;
+        border-radius: 8px;
         font-size: 11px;
-
-        color: #94a3b8;
-
-        margin-top: 2px;
     }
 
-    .pc-report-number {
+    .pc-report-name
+    {
+        color: var(--pc-ink);
+        font-size: 12.5px;
+        font-weight: 600;
+    }
 
-        font-size: 20px;
+    .pc-report-description
+    {
+        color: var(--pc-mute);
+        font-size: 10.5px;
+    }
 
-        font-weight: 800;
-
-        color: #0f172a;
+    .pc-report-number
+    {
+        color: var(--pc-ink);
+        font-family: var(--pc-mono);
+        font-size: 15px;
+        font-weight: 500;
     }
 
     /* WORKFLOW */
 
-    .pc-workflow-card {
-
-        border-radius: 24px;
-
-        background: rgba(255,255,255,.86);
-
-        border: 1px solid rgba(15,23,42,.06);
-
-        box-shadow: 0 15px 40px rgba(15,23,42,.06);
-
-        padding: 25px 20px 28px;
-
-        overflow: hidden;
+    .pc-workflow-card
+    {
+        overflow-x: auto;
+        padding: 18px 12px;
     }
 
-    .pc-workflow {
-
-        position: relative;
-
+    .pc-workflow
+    {
         display: flex;
-
-        justify-content: space-between;
-
-        margin-top: 28px;
+        counter-reset: pc-step;
     }
 
-    /*
-     * Sekarang workflow hanya 5 tahap.
-     */
-    .pc-workflow-line {
-
-        position: absolute;
-
-        left: 10%;
-        right: 10%;
-
-        top: 24px;
-
-        height: 3px;
-
-        border-radius: 99px;
-
-        background:
-            linear-gradient(
-                90deg,
-                #22c55e,
-                #06b6d4,
-                #7c3aed,
-                #f59e0b,
-                #22c55e
-            );
-
-        opacity: .28;
+    .pc-workflow-line
+    {
+        display: none;
     }
 
-    .pc-workflow-item {
-
+    .pc-workflow-item
+    {
         position: relative;
-
-        z-index: 2;
-
-        width: 20%;
-
+        flex: 1 0 135px;
+        padding: 0 6px;
         text-align: center;
+        counter-increment: pc-step;
     }
 
-    .pc-workflow-node {
+    .pc-workflow-item::after
+    {
+        content: '';
+        position: absolute;
+        top: 19px;
+        left: calc(50% + 27px);
+        width: calc(100% - 54px);
+        height: 2px;
+        background: linear-gradient(90deg, #059669, #06b6d4);
+        opacity: .45;
+    }
 
-        width: 50px;
-        height: 50px;
+    .pc-workflow-item:last-child::after
+    {
+        display: none;
+    }
 
-        margin: 0 auto 11px;
-
-        border-radius: 16px;
-
+    .pc-workflow-node
+    {
         display: flex;
-
         align-items: center;
         justify-content: center;
-
-        color: #fff;
-
-        border: 4px solid #f8fafc;
-
-        box-shadow:
-            0 7px 20px rgba(15,23,42,.12);
-
-        font-size: 17px;
+        width: 40px;
+        height: 40px;
+        margin: 0 auto 8px;
+        color: var(--pc-teal);
+        background: #fff;
+        border: 2px solid #06b6d4;
+        border-radius: 12px;
+        box-shadow: 0 0 0 4px rgba(6, 182, 212, .12);
     }
 
-    .pc-node-blue {
-
-        background: #2563eb;
+    .pc-workflow-node i
+    {
+        display: none;
     }
 
-    .pc-node-purple {
-
-        background: #7c3aed;
+    .pc-workflow-node::before
+    {
+        content: counter(pc-step, decimal-leading-zero);
+        font-family: var(--pc-mono);
+        font-size: 12px;
     }
 
-    .pc-node-cyan {
-
-        background: #0891b2;
+    .pc-workflow-title
+    {
+        min-height: 32px;
+        color: var(--pc-ink);
+        font-size: 11.5px !important;
+        font-weight: 600;
     }
 
-    .pc-node-green {
-
-        background: #16a34a;
-    }
-
-    .pc-node-emerald {
-
-        background: #059669;
-    }
-
-    .pc-workflow-title {
-
-        font-size: 13px !important;
-
-        font-weight: 700;
-
-        color: #334155;
-
-        min-height: 34px;
-    }
-
-    .pc-workflow-count {
-
+    .pc-workflow-count
+    {
         display: inline-block;
-
-        margin-top: 5px;
-
         min-width: 32px;
-
-        padding: 3px 8px;
-
+        padding: 2px 9px;
+        color: var(--pc-teal);
+        background: #e0f5fa;
         border-radius: 999px;
+        font-family: var(--pc-mono);
+        font-size: 11.5px !important;
+    }
 
-        background: #f1f5f9;
+    .pc-workflow-item.is-peak .pc-workflow-node
+    {
+        color: #b45309;
+        border-color: #f59e0b;
+        box-shadow: 0 0 0 4px rgba(245, 158, 11, .18), 0 0 18px rgba(245, 158, 11, .4);
+    }
 
-        color: #475569;
-
-        font-size: 12px !important;
-
-        font-weight: 800;
+    .pc-workflow-item.is-peak .pc-workflow-count
+    {
+        color: #92400e;
+        background: #fef3c7;
     }
 
     /* TABLE */
 
-    .pc-table-card {
-
-        border-radius: 24px;
-
-        background: rgba(255,255,255,.88);
-
-        border: 1px solid rgba(15,23,42,.06);
-
-        box-shadow: 0 15px 40px rgba(15,23,42,.06);
-
+    .pc-table-card
+    {
         overflow: hidden;
     }
 
-    .pc-table-card .table {
-
+    .pc-table-card .table
+    {
         margin-bottom: 0;
     }
 
-    .pc-table-card .table thead th {
-
+    .pc-table-card .table thead th
+    {
+        padding: 10px 14px;
+        color: #3d6558;
+        background: #e5f4f1;
         border-top: 0;
-
-        border-bottom: 1px solid #e8edf2;
-
-        background: #f8fafc;
-
-        color: #64748b;
-
-        font-size: 12px !important;
-
-        text-transform: uppercase;
-
-        letter-spacing: .5px;
-
-        padding: 14px 18px;
-    }
-
-    .pc-table-card .table td {
-
-        vertical-align: middle;
-
-        border-top: 1px solid #f1f5f9;
-
-        padding: 15px 18px;
-
-        font-size: 14px !important;
-
-        color: #334155;
-    }
-
-    .pc-code {
-
-        display: inline-flex;
-
-        padding: 5px 9px;
-
-        border-radius: 8px;
-
-        background: #f1f5f9;
-
-        color: #475569;
-
-        font-size: 12px;
-
-        font-weight: 800;
-
-        font-family: monospace;
-    }
-
-    .pc-title {
-
-        font-weight: 700;
-
-        color: #1e293b;
-    }
-
-    .pc-status {
-
-        display: inline-flex;
-
-        align-items: center;
-
-        padding: 6px 10px;
-
-        border-radius: 999px;
-
-        font-size: 11px;
-
-        font-weight: 800;
-
+        border-bottom: 1px solid var(--pc-line);
+        font-family: var(--pc-mono);
+        font-size: 10.5px !important;
+        font-weight: 500;
         white-space: nowrap;
     }
 
-    .pc-detail-btn {
-
-        display: inline-flex;
-
-        align-items: center;
-
-        gap: 5px;
-
-        padding: 7px 10px;
-
-        border-radius: 9px;
-
-        color: #047857;
-
-        background: #ecfdf5;
-
-        font-size: 12px;
-
-        font-weight: 700;
-
-        text-decoration: none !important;
-
-        transition: .2s;
+    .pc-table-card .table td
+    {
+        padding: 11px 14px;
+        color: var(--pc-text);
+        border-top: 1px solid #edf4f3;
+        font-size: 12.5px !important;
+        vertical-align: middle;
     }
 
-    .pc-detail-btn:hover {
+    .pc-table-card .table tbody tr:hover td
+    {
+        background: rgba(6, 182, 212, .06);
+    }
 
-        background: #d1fae5;
+    .pc-code
+    {
+        display: inline-block;
+        padding: 3px 8px;
+        color: var(--pc-teal);
+        background: #eef8fa;
+        border: 1px solid var(--pc-line);
+        border-radius: 6px;
+        font-family: var(--pc-mono);
+        font-size: 11px;
+        white-space: nowrap;
+    }
 
-        color: #065f46;
+    .pc-title
+    {
+        color: var(--pc-ink);
+        font-weight: 600;
+    }
+
+    .pc-status
+    {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 11px !important;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .pc-dashboard a.pc-detail-btn
+    {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 10px;
+        color: #fff !important;
+        background: linear-gradient(135deg, #047857, #0e7490);
+        border-radius: 8px;
+        font-size: 11.5px;
+        font-weight: 600;
+        text-decoration: none !important;
+        white-space: nowrap;
+    }
+
+    .pc-dashboard a.pc-detail-btn:hover
+    {
+        box-shadow: 0 0 0 3px rgba(6, 182, 212, .25);
+    }
+
+    .pc-search
+    {
+        position: relative;
+        width: 250px;
+        max-width: 100%;
+    }
+
+    .pc-search i
+    {
+        position: absolute;
+        top: 50%;
+        left: 11px;
+        color: var(--pc-mute);
+        font-size: 11px;
+        transform: translateY(-50%);
+    }
+
+    .pc-search input
+    {
+        width: 100%;
+        height: 32px;
+        padding: 5px 10px 5px 30px;
+        color: var(--pc-ink);
+        background: #fff;
+        border: 1px solid rgba(14, 116, 144, .3);
+        border-radius: 9px;
+        font-family: inherit;
+        font-size: 12px;
+    }
+
+    .pc-search input:focus,
+    .pc-filter-control select:focus
+    {
+        border-color: var(--pc-cyan);
+        outline: 0;
+        box-shadow: 0 0 0 3px rgba(6, 182, 212, .18);
     }
 
     /* INFO CARDS */
 
-    .pc-info-card {
-
+    .pc-info-card
+    {
         height: 100%;
-
-        position: relative;
-
-        overflow: hidden;
-
-        border-radius: 20px;
-
-        padding: 20px;
-
-        background: #fff;
-
-        border: 1px solid #e8edf2;
-
-        transition: .25s;
+        padding: 15px 16px;
+        transition: transform .2s, border-color .2s;
     }
 
-    .pc-info-card:hover {
-
+    .pc-info-card:hover
+    {
         transform: translateY(-3px);
-
-        box-shadow: 0 15px 30px rgba(15,23,42,.07);
+        border-color: var(--pc-cyan);
     }
 
-    .pc-info-icon {
-
-        width: 43px;
-        height: 43px;
-
-        border-radius: 13px;
-
+    .pc-info-icon
+    {
         display: flex;
-
         align-items: center;
         justify-content: center;
-
-        margin-bottom: 13px;
+        width: 34px;
+        height: 34px;
+        margin-bottom: 9px;
+        border-radius: 10px;
     }
 
-    .pc-info-title {
-
-        font-size: 15px;
-
-        font-weight: 800;
-
-        color: #1e293b;
-    }
-
-    .pc-info-text {
-
-        margin-top: 5px;
-
-        color: #64748b;
-
+    .pc-info-title
+    {
+        color: var(--pc-ink);
         font-size: 13px;
+        font-weight: 600;
+    }
 
+    .pc-info-text
+    {
+        margin-top: 3px;
+        color: var(--pc-mute);
+        font-size: 12px;
         line-height: 1.6;
     }
 
     /* EMPTY */
 
-    .pc-empty {
-
-        padding: 35px 20px !important;
-
+    .pc-empty
+    {
+        padding: 30px 20px !important;
+        color: var(--pc-mute) !important;
         text-align: center;
-
-        color: #94a3b8;
     }
 
-    .pc-empty i {
-
-        font-size: 30px;
-
+    .pc-empty i
+    {
         margin-bottom: 8px;
+        font-size: 24px;
     }
 
     /* FILTER */
 
-    .pc-filter-card {
-
-        position: relative;
-
-        padding: 20px 22px;
-
-        background: rgba(255,255,255,.9);
-
-        border: 1px solid rgba(15,23,42,.07);
-
-        border-radius: 18px;
-
-        box-shadow: 0 10px 30px rgba(15,23,42,.05);
+    .pc-filter-card
+    {
+        padding: 13px 18px;
     }
 
-    .pc-filter-title {
-
-        color: #0f172a;
-
-        font-size: 15px;
-
-        font-weight: 800;
-    }
-
-    .pc-filter-control {
-
+    .pc-filter-control
+    {
         width: 100%;
-
         max-width: 340px;
     }
 
-    .pc-filter-control select {
-
-        min-height: 44px;
-
-        border: 1px solid #dce5e1;
-
-        border-radius: 11px;
-
-        font-weight: 600;
-
-        color: #334155;
-
-        box-shadow: none;
+    .pc-filter-control select
+    {
+        min-height: 36px;
+        color: var(--pc-ink);
+        border: 1px solid rgba(14, 116, 144, .3);
+        border-radius: 9px;
+        font-size: 12.5px;
+        font-weight: 500;
     }
 
-    .pc-filter-control select:focus {
-
-        border-color: #008746;
-
-        box-shadow: 0 0 0 3px rgba(0,135,70,.10);
-    }
-
-    .pc-filter-loading {
-
-        margin-top: 12px;
-
-        color: #047857;
-
-        font-size: 13px;
-
-        font-weight: 600;
+    .pc-filter-loading
+    {
+        margin-top: 10px;
+        color: var(--pc-teal);
+        font-size: 12px;
     }
 
     /* RESPONSIVE */
 
-    @media (max-width: 991px) {
-
-        .pc-workflow {
-
-            overflow-x: auto;
-
-            justify-content: flex-start;
-
-            min-width: 850px;
-
-            padding-bottom: 8px;
+    @media (max-width: 767px)
+    {
+        .pc-hero
+        {
+            padding: 16px;
         }
 
-        .pc-workflow-card {
-
-            overflow-x: auto;
-        }
-
-        .pc-workflow-line {
-
-            left: 10%;
-            right: 10%;
-        }
-
-        .pc-workflow-item {
-
-            min-width: 170px;
-        }
-
-        .pc-hero-orb {
-
-            opacity: .4;
-        }
-    }
-
-    @media (max-width: 767px) {
-
-        .pc-page-title h1 {
-
-            font-size: 23px !important;
-        }
-
-        .pc-hero {
-
-            padding: 23px;
-        }
-
-        .pc-hero-title {
-
-            font-size: 21px;
-        }
-
-        .pc-hero-text {
-
-            font-size: 14px;
-        }
-
-        .pc-hero-orb {
-
+        .pc-hero-orb
+        {
             display: none;
         }
 
-        .pc-kpi-value {
-
-            font-size: 27px !important;
+        .pc-clock
+        {
+            display: block;
+            margin: 7px 0 0;
         }
 
-        .pc-filter-control {
-
+        .pc-filter-control
+        {
             max-width: 100%;
+        }
+
+        .pc-search
+        {
+            width: 100%;
         }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-
-        .pc-kpi,
-        .pc-info-card,
-        .pc-detail-btn {
-
+    @media (prefers-reduced-motion: reduce)
+    {
+        .pc-dashboard *,
+        .pc-dashboard *::before,
+        .pc-dashboard *::after
+        {
+            animation: none !important;
             transition: none !important;
         }
     }
@@ -1330,6 +1090,8 @@
 
                     </div>
 
+                    <span class="pc-clock" id="pcClock"></span>
+
                     <div class="pc-hero-title">
 
                         Selamat datang,
@@ -1344,9 +1106,22 @@
                         Pantau seluruh proses pengajuan dokumen kerja sama
                         melalui satu pusat kendali. Dashboard ini menyajikan
                         kondisi pengajuan, progres workflow, serta indikator
-                        efektivitas penyelesaian secara ringkas dan real-time.
+                        efektivitas penyelesaian secara ringkas.
 
                     </p>
+
+                    <div class="pc-insight">
+                        <div class="pc-insight-item">
+                            <i class="fas fa-hourglass-half"></i>
+                            Antrean terbanyak:
+                            <strong id="insightPeak">-</strong>
+                        </div>
+                        <div class="pc-insight-item">
+                            <i class="fas fa-times-circle"></i>
+                            Tingkat penolakan:
+                            <strong id="insightReject">-</strong>
+                        </div>
+                    </div>
 
                 </div>
 
@@ -1367,13 +1142,13 @@
 
                             <i class="fas fa-filter mr-2"></i>
 
-                            Filter Unit Kerja
+                            Filter Divisi
 
                         </div>
 
                         <small class="text-muted">
 
-                            Pilih unit kerja untuk melihat data pengajuan
+                            Pilih divisi untuk melihat data pengajuan
 
                         </small>
 
@@ -1381,24 +1156,24 @@
 
                     <div class="pc-filter-control">
 
-                        <select id="filterUnitKerja" class="form-control">
+                        <select id="filterDivisi" class="form-control">
 
                             <option value="">
 
-                                Semua Unit Kerja
+                                Semua Divisi
 
                             </option>
 
-                            <?php $__currentLoopData = $unit_kerja; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $unit): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                            <?php $__currentLoopData = $divisi; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $unit): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 
                                 <option
                                     value="<?php echo e($unit->id); ?>"
-                                    data-unit-name="<?php echo e($unit->nama_unit_kerja); ?>"
-                                    <?php echo e(isset($selectedUnitKerjaId) && (string) $selectedUnitKerjaId === (string) $unit->id ? 'selected' : ''); ?>
+                                    data-divisi-name="<?php echo e($unit->nama_divisi); ?>"
+                                    <?php echo e(isset($selectedDivisiId) && (string) $selectedDivisiId === (string) $unit->id ? 'selected' : ''); ?>
 
                                 >
 
-                                    <?php echo e($unit->nama_unit_kerja); ?>
+                                    <?php echo e($unit->nama_divisi); ?>
 
 
                                 </option>
@@ -1426,7 +1201,7 @@
 
             <div class="row">
 
-                <div class="col-lg-4 col-md-6 mb-3">
+                <div class="col-lg-3 col-md-6 mb-3">
 
                     <div class="pc-kpi pc-kpi-blue">
 
@@ -1453,12 +1228,20 @@
 
                         </div>
 
+                        <div class="pc-meter">
+                            <span id="meterTotal"></span>
+                        </div>
+
+                        <div class="pc-meter-text">
+                            Seluruh pengajuan sesuai filter
+                        </div>
+
                     </div>
 
                 </div>
 
 
-                <div class="col-lg-4 col-md-6 mb-3">
+                <div class="col-lg-3 col-md-6 mb-3">
 
                     <div class="pc-kpi pc-kpi-orange">
 
@@ -1485,12 +1268,21 @@
 
                         </div>
 
+                        <div class="pc-meter">
+                            <span id="meterProses"></span>
+                        </div>
+
+                        <div class="pc-meter-text">
+                            <span id="shareProses">0%</span>
+                            dari total pengajuan
+                        </div>
+
                     </div>
 
                 </div>
 
 
-                <div class="col-lg-4 col-md-12 mb-3">
+                <div class="col-lg-3 col-md-6 mb-3">
 
                     <div class="pc-kpi pc-kpi-green">
 
@@ -1515,6 +1307,55 @@
 
                             </span>
 
+                        </div>
+
+                        <div class="pc-meter">
+                            <span id="meterSelesai"></span>
+                        </div>
+
+                        <div class="pc-meter-text">
+                            <span id="shareSelesai">0%</span>
+                            dari total pengajuan
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-3">
+
+                    <div class="pc-kpi pc-kpi-red">
+
+                        <div class="pc-kpi-icon">
+
+                            <i class="fas fa-times-circle"></i>
+
+                        </div>
+
+                        <div class="pc-kpi-label">
+
+                            Ditolak
+
+                        </div>
+
+                        <div class="pc-kpi-value">
+
+                            <span id="totalDitolakValue">
+
+                                <?php echo e(isset($total_ditolak) ? $total_ditolak : 0); ?>
+
+
+                            </span>
+
+                        </div>
+
+                        <div class="pc-meter">
+                            <span id="meterDitolak"></span>
+                        </div>
+
+                        <div class="pc-meter-text">
+                            <span id="shareDitolak">0%</span>
+                            dari total pengajuan
                         </div>
 
                     </div>
@@ -1787,392 +1628,101 @@
                 
 
                 <div class="col-lg-7 mb-4">
-
                     <div class="pc-report-card">
-
                         <div class="pc-report-header">
-
                             <div class="pc-report-title">
-
                                 Ringkasan Laporan Proses
-
                             </div>
 
                             <div class="pc-report-subtitle">
-
-                                Distribusi pengajuan berdasarkan kondisi workflow
-
+                                Distribusi pengajuan berdasarkan tahapan konfigurasi workflow
                             </div>
-
                         </div>
 
+                        <div id="reportWorkflowSteps">
+                            <?php $__empty_1 = true; $__currentLoopData = $workflow_steps; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $step): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+                                <div class="pc-report-row">
+                                    <div class="pc-report-left">
+                                        <div class="pc-report-icon">
+                                            <i class="fas fa-stream"></i>
+                                        </div>
 
-                        <div class="pc-report-row">
+                                        <div>
+                                            <div class="pc-report-name">
+                                                <?php echo e($step->nama_tahapan); ?>
 
-                            <div class="pc-report-left">
+                                            </div>
 
-                                <div class="pc-report-icon">
-
-                                    <i class="fas fa-paper-plane"></i>
-
-                                </div>
-
-                                <div>
-
-                                    <div class="pc-report-name">
-
-                                        Pengajuan Baru
-
+                                            <div class="pc-report-description">
+                                                Pengajuan pada tahap ini
+                                            </div>
+                                        </div>
                                     </div>
 
+                                    <div class="pc-report-number">
+                                        <span id="reportWorkflowStepValue-<?php echo e($step->id); ?>">
+                                            <?php echo e($step->jumlah); ?>
+
+                                        </span>
+                                    </div>
+                                </div>
+                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+                                <div class="pc-report-row">
                                     <div class="pc-report-description">
-
-                                        Menunggu proses verifikasi
-
+                                        Belum ada tahapan workflow yang dikonfigurasi.
                                     </div>
-
                                 </div>
-
-                            </div>
-
-                            <div class="pc-report-number">
-
-                                <span id="reportPengajuanBaruValue">
-
-                                    <?php echo e(isset($workflow_pengajuan_baru) ? $workflow_pengajuan_baru : 0); ?>
-
-
-                                </span>
-
-                            </div>
-
+                            <?php endif; ?>
                         </div>
-
-
-                        <div class="pc-report-row">
-
-                            <div class="pc-report-left">
-
-                                <div
-                                    class="pc-report-icon"
-                                    style="background:#ede9fe;color:#6d28d9;"
-                                >
-
-                                    <i class="fas fa-user-check"></i>
-
-                                </div>
-
-                                <div>
-
-                                    <div class="pc-report-name">
-
-                                        Verifikasi OKH
-
-                                    </div>
-
-                                    <div class="pc-report-description">
-
-                                        Pengajuan dalam tahap verifikasi
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                            <div class="pc-report-number">
-
-                                <span id="reportVerifikasiOkhValue">
-
-                                    <?php echo e(isset($workflow_verifikasi_okh) ? $workflow_verifikasi_okh : 0); ?>
-
-
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="pc-report-row">
-
-                            <div class="pc-report-left">
-
-                                <div
-                                    class="pc-report-icon"
-                                    style="background:#cffafe;color:#0e7490;"
-                                >
-
-                                    <i class="fas fa-search"></i>
-
-                                </div>
-
-                                <div>
-
-                                    <div class="pc-report-name">
-
-                                        Reviu Substansi
-
-                                    </div>
-
-                                    <div class="pc-report-description">
-
-                                        Sedang dalam proses reviu
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                            <div class="pc-report-number">
-
-                                <span id="reportReviewValue">
-
-                                    <?php echo e(isset($workflow_review) ? $workflow_review : 0); ?>
-
-
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="pc-report-row">
-
-                            <div class="pc-report-left">
-
-                                <div
-                                    class="pc-report-icon"
-                                    style="background:#dcfce7;color:#15803d;"
-                                >
-
-                                    <i class="fas fa-stamp"></i>
-
-                                </div>
-
-                                <div>
-
-                                    <div class="pc-report-name">
-
-                                        Persetujuan
-
-                                    </div>
-
-                                    <div class="pc-report-description">
-
-                                        Menunggu proses persetujuan
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                            <div class="pc-report-number">
-
-                                <span id="reportPersetujuanValue">
-
-                                    <?php echo e(isset($workflow_persetujuan) ? $workflow_persetujuan : 0); ?>
-
-
-                                </span>
-
-                            </div>
-
-                        </div>
-
                     </div>
-
                 </div>
-
             </div>
-
 
             
 
             <div class="pc-section-header">
-
                 <div>
-
                     <div class="pc-section-title">
-
                         <i class="fas fa-project-diagram"></i>
-
                         Workflow Command Center
-
                     </div>
 
                     <div class="pc-section-caption">
-
-                        Posisi pengajuan pada setiap tahapan proses
-
+                        Posisi pengajuan pada tahapan yang telah dikonfigurasi
                     </div>
-
                 </div>
-
             </div>
 
-
             <div class="pc-workflow-card mb-4">
-
-                <div class="pc-workflow">
-
+                <div class="pc-workflow" id="workflowStepsContainer">
                     <div class="pc-workflow-line"></div>
 
+                    <?php $__empty_1 = true; $__currentLoopData = $workflow_steps; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $step): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+                        <div class="pc-workflow-item">
+                            <div class="pc-workflow-node pc-node-blue">
+                                <i class="fas fa-stream"></i>
+                            </div>
 
-                    
+                            <div class="pc-workflow-title">
+                                <?php echo e($step->nama_tahapan); ?>
 
-                    <div class="pc-workflow-item">
+                            </div>
 
-                        <div class="pc-workflow-node pc-node-blue">
+                            <span class="pc-workflow-count">
+                                <span id="workflowStepValue-<?php echo e($step->id); ?>">
+                                    <?php echo e($step->jumlah); ?>
 
-                            <i class="fas fa-paper-plane"></i>
-
-                        </div>
-
-                        <div class="pc-workflow-title">
-
-                            Pengajuan Baru
-
-                        </div>
-
-                        <span class="pc-workflow-count">
-
-                            <span id="workflowPengajuanBaruValue">
-
-                                <?php echo e(isset($workflow_pengajuan_baru) ? $workflow_pengajuan_baru : 0); ?>
-
-
+                                </span>
                             </span>
-
-                        </span>
-
-                    </div>
-
-
-                    
-
-                    <div class="pc-workflow-item">
-
-                        <div class="pc-workflow-node pc-node-purple">
-
-                            <i class="fas fa-user-check"></i>
-
                         </div>
-
-                        <div class="pc-workflow-title">
-
-                            Verifikasi OKH
-
+                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+                        <div class="pc-workflow-item">
+                            <div class="pc-workflow-title">
+                                Belum ada tahapan workflow.
+                            </div>
                         </div>
-
-                        <span class="pc-workflow-count">
-
-                            <span id="workflowVerifikasiOkhValue">
-
-                                <?php echo e(isset($workflow_verifikasi_okh) ? $workflow_verifikasi_okh : 0); ?>
-
-
-                            </span>
-
-                        </span>
-
-                    </div>
-
-
-                    
-
-                    <div class="pc-workflow-item">
-
-                        <div class="pc-workflow-node pc-node-cyan">
-
-                            <i class="fas fa-search"></i>
-
-                        </div>
-
-                        <div class="pc-workflow-title">
-
-                            Reviu Substansi
-
-                        </div>
-
-                        <span class="pc-workflow-count">
-
-                            <span id="workflowReviewValue">
-
-                                <?php echo e(isset($workflow_review) ? $workflow_review : 0); ?>
-
-
-                            </span>
-
-                        </span>
-
-                    </div>
-
-
-                    
-
-                    <div class="pc-workflow-item">
-
-                        <div class="pc-workflow-node pc-node-green">
-
-                            <i class="fas fa-stamp"></i>
-
-                        </div>
-
-                        <div class="pc-workflow-title">
-
-                            Persetujuan
-
-                        </div>
-
-                        <span class="pc-workflow-count">
-
-                            <span id="workflowPersetujuanValue">
-
-                                <?php echo e(isset($workflow_persetujuan) ? $workflow_persetujuan : 0); ?>
-
-
-                            </span>
-
-                        </span>
-
-                    </div>
-
-
-                    
-
-                    <div class="pc-workflow-item d-none">
-
-                        <div class="pc-workflow-node pc-node-emerald">
-
-                            <i class="fas fa-check-double"></i>
-
-                        </div>
-
-                        <div class="pc-workflow-title">
-
-                            Selesai
-
-                        </div>
-
-                        <span class="pc-workflow-count">
-
-                            <span id="workflowSelesaiValue">
-
-                                <?php echo e(isset($workflow_selesai) ? $workflow_selesai : 0); ?>
-
-
-                            </span>
-
-                        </span>
-
-                    </div>
-
+                    <?php endif; ?>
                 </div>
-
             </div>
 
 
@@ -2192,10 +1742,15 @@
 
                     <div class="pc-section-caption">
 
-                        Aktivitas pengajuan terbaru yang tercatat dalam sistem
+                        Aktivitas terbaru beserta pemohon, unit kerja, jenis pengajuan, dan status proses
 
                     </div>
 
+                </div>
+
+                <div class="pc-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchPengajuan" placeholder="Cari di daftar terbaru..." autocomplete="off" aria-label="Cari pengajuan terbaru">
                 </div>
 
             </div>
@@ -2215,35 +1770,21 @@
 
                             <tr>
 
-                                <th class="text-center" style="width:130px;">
+                                <th class="text-center">Kode</th>
 
-                                    Kode
+                                <th>Judul Pengajuan</th>
 
-                                </th>
+                                <th>Pemohon / Divisi</th>
 
-                                <th class="text-center">
+                                <th>Tipe Pengajuan</th>
 
-                                    Judul Pengajuan
+                                <th>Jenis Dokumen</th>
 
-                                </th>
+                                <th class="text-center">Status</th>
 
-                                <th class="text-center">
+                                <th class="text-center">Tanggal</th>
 
-                                    Jenis Dokumen
-
-                                </th>
-
-                                <th class="text-center">
-
-                                    Status
-
-                                </th>
-
-                                <th class="text-center" style="width:120px;">
-
-                                    Aksi
-
-                                </th>
+                                <th class="text-center">Aksi</th>
 
                             </tr>
 
@@ -2252,111 +1793,110 @@
 
                         <tbody id="pengajuanTerbaruBody">
 
-                            <?php if(isset($pengajuan_terbaru) && count($pengajuan_terbaru) > 0): ?>
-
-                                <?php $__currentLoopData = $pengajuan_terbaru; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $submission): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-
-                                    <?php
-
-                                        $submissionId = isset($submission->id)
-                                            ? $submission->id
-                                            : null;
-
-                                    ?>
-
-                                    <tr>
-
-                                        <td class="text-center">
-
-                                            <span class="pc-code">
-
-                                                <?php echo e($submission->code ?? '-'); ?>
-
-
-                                            </span>
-
-                                        </td>
-
-                                        <td>
-
-                                            <div class="pc-title">
-
-                                                <?php echo e($submission->judul ?? $submission->title ?? '-'); ?>
-
-
-                                            </div>
-
-                                        </td>
-
-                                        <td class="text-center">
-
-                                            <?php echo e($submission->nama_dokumen
-                                                ?? '-'); ?>
-
-
-                                        </td>
-
-                                        <td class="text-center">
-
-                                            <span
-                                                class="pc-status"
-                                                style="
-                                                    color: <?php echo e($submission->color ?? '#64748b'); ?>;
-                                                    background-color: <?php echo e($submission->color ?? '#64748b'); ?>20;
-                                                    padding: 4px 10px;
-                                                    border-radius: 12px;
-                                                    font-size: 12px;
-                                                    font-weight: 600;
-                                                "
-                                            >
-
-                                                <?php echo e($submission->nama_status ?: 'Belum ditentukan'); ?>
-
-
-                                            </span>
-
-                                        </td>
-
-                                        <td class="text-center"
-                                        >
-
-                                            <?php if($submissionId): ?>
-
-                                                <a
-                                                    href="<?php echo e(route('workflow.detail-pengajuan', ['id' => $submissionId])); ?>"
-                                                    class="pc-detail-btn"
-                                                >
-
-                                                    <i class="fas fa-eye"></i>
-
-                                                    Detail
-
-                                                </a>
-
-                                            <?php else: ?>
-
-                                                <span class="text-muted">
-
-                                                    -
-
-                                                </span>
-
-                                            <?php endif; ?>
-
-                                        </td>
-
-                                    </tr>
-
-                                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-
-                            <?php else: ?>
+                            <?php $__empty_1 = true; $__currentLoopData = $pengajuan_terbaru; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $submission): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
 
                                 <tr>
 
-                                    <td
-                                        colspan="5"
-                                        class="pc-empty"
-                                    >
+                                    <td class="text-center">
+
+                                        <span class="pc-code">
+
+                                            <?php echo e($submission->code ?? '-'); ?>
+
+
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="pc-title">
+
+                                            <?php echo e($submission->judul ?? $submission->title ?? '-'); ?>
+
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="pc-title">
+
+                                            <?php echo e($submission->nama_pemohon ?? '-'); ?>
+
+
+                                        </div>
+
+                                        <small class="text-muted">
+
+                                            <?php echo e($submission->nama_divisi ?? 'Divisi tidak tersedia'); ?>
+
+
+                                        </small>
+
+                                    </td>
+
+                                    <td>
+
+                                        <?php echo e($submission->nama_pengajuan ?? '-'); ?>
+
+
+                                    </td>
+
+                                    <td>
+
+                                        <?php echo e($submission->nama_dokumen ?? '-'); ?>
+
+
+                                    </td>
+
+                                    <td class="text-center">
+
+                                        <span
+                                            class="pc-status"
+                                            style="
+                                                color: <?php echo e($submission->color ?? '#64748b'); ?>;
+                                                background-color: <?php echo e($submission->color ?? '#64748b'); ?>20;
+                                            "
+                                        >
+
+                                            <?php echo e($submission->nama_status ?: 'Belum ditentukan'); ?>
+
+
+                                        </span>
+
+                                    </td>
+
+                                    <td class="text-center">
+
+                                        <?php echo e($submission->created_at_label ?? '-'); ?>
+
+
+                                    </td>
+
+                                    <td class="text-center">
+
+                                        <a
+                                            href="<?php echo e(route('workflow.detail-pengajuan', ['id' => $submission->id])); ?>"
+                                            class="pc-detail-btn"
+                                        >
+
+                                            <i class="fas fa-eye"></i>
+
+                                            Detail
+
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+
+                                <tr>
+
+                                    <td colspan="8" class="pc-empty">
 
                                         <i class="fas fa-inbox d-block"></i>
 
@@ -2658,25 +2198,18 @@
 
         function renderPengajuanTerbaru(items) {
 
-            const $tbody =
-                $('#pengajuanTerbaruBody');
+            const $tbody = $('#pengajuanTerbaruBody');
 
             if (!$tbody.length) {
 
                 return;
             }
 
-            if (
-                !Array.isArray(items) ||
-                items.length === 0
-            ) {
+            if (!Array.isArray(items) || items.length === 0) {
 
                 $tbody.html(`
                     <tr>
-                        <td
-                            colspan="5"
-                            class="pc-empty"
-                        >
+                        <td colspan="8" class="pc-empty">
                             <i class="fas fa-inbox d-block"></i>
                             Belum terdapat data pengajuan.
                         </td>
@@ -2686,110 +2219,56 @@
                 return;
             }
 
-            const detailUrlTemplate =
-                $('#pengajuanTerbaruContainer')
-                    .attr('data-detail-url') || '';
+            const detailUrlTemplate = $('#pengajuanTerbaruContainer')
+                .attr('data-detail-url') || '';
 
             let rows = '';
 
-            $.each(
-                items,
-                function (index, submission) {
+            $.each(items, function (index, submission) {
 
-                console.log(submission)
+                const submissionId = submission.id || '';
+                const code = submission.code || '-';
+                const judul = submission.judul || submission.title || '-';
+                const pemohon = submission.nama_pemohon || '-';
+                const divisi = submission.nama_divisi || 'Divisi tidak tersedia';
+                const tipePengajuan = submission.nama_pengajuan || '-';
+                const jenisDokumen = submission.nama_dokumen || '-';
+                const tanggal = submission.created_at_label || '-';
 
-                    const submissionId =
-                        submission.id || '';
+                let detailUrl = '';
 
-                    const code =
-                        submission.code || '-';
+                if (submissionId && detailUrlTemplate) {
 
-                    const judul =
-                        submission.judul ||
-                        submission.title ||
-                        '-';
-
-                    const jenisDokumen =
-                        submission.nama_dokumen ||
-                        '-';
-
-                    let detailUrl = '';
-
-                    if (
-                        submissionId &&
-                        detailUrlTemplate
-                    ) {
-
-                        detailUrl =
-                            detailUrlTemplate.replace(
-                                '__ID__',
-                                encodeURIComponent(
-                                    submissionId
-                                )
-                            );
-                    }
-
-                    rows += `
-                        <tr>
-
-                            <td class="text-center">
-
-                                <span class="pc-code">
-
-                                    ${escapeHtml(code)}
-
-                                </span>
-
-                            </td>
-
-                            <td>
-
-                                <div class="pc-title">
-
-                                    ${escapeHtml(judul)}
-
-                                </div>
-
-                            </td>
-
-                            <td class="text-center">
-
-                                ${escapeHtml(jenisDokumen)}
-
-                            </td>
-
-                            <td class="text-center">
-
-                                ${statusBadge(submission)}
-
-                            </td>
-
-                            <td class="text-center">
-
-                                ${
-                                    detailUrl
-                                    ? `
-                                        <a
-                                            href="${detailUrl}"
-                                            class="pc-detail-btn"
-                                        >
-                                            <i class="fas fa-eye"></i>
-                                            Detail
-                                        </a>
-                                    `
-                                    : `
-                                        <span class="text-muted">
-                                            -
-                                        </span>
-                                    `
-                                }
-
-                            </td>
-
-                        </tr>
-                    `;
+                    detailUrl = detailUrlTemplate.replace(
+                        '__ID__',
+                        encodeURIComponent(submissionId)
+                    );
                 }
-            );
+
+                rows += `
+                    <tr>
+                        <td class="text-center">
+                            <span class="pc-code">${escapeHtml(code)}</span>
+                        </td>
+                        <td>
+                            <div class="pc-title">${escapeHtml(judul)}</div>
+                        </td>
+                        <td>
+                            <div class="pc-title">${escapeHtml(pemohon)}</div>
+                            <small class="text-muted">${escapeHtml(divisi)}</small>
+                        </td>
+                        <td>${escapeHtml(tipePengajuan)}</td>
+                        <td>${escapeHtml(jenisDokumen)}</td>
+                        <td class="text-center">${statusBadge(submission)}</td>
+                        <td class="text-center">${escapeHtml(tanggal)}</td>
+                        <td class="text-center">
+                            ${detailUrl
+                                ? `<a href="${detailUrl}" class="pc-detail-btn"><i class="fas fa-eye"></i> Detail</a>`
+                                : '<span class="text-muted">-</span>'}
+                        </td>
+                    </tr>
+                `;
+            });
 
             $tbody.html(rows);
         }
@@ -2800,7 +2279,66 @@
         |--------------------------------------------------------------------------
         */
 
-        function updateDashboard(response) {
+                    /*
+            |--------------------------------------------------------------------------
+            | Dynamic Workflow Steps
+            |--------------------------------------------------------------------------
+            */
+
+            function renderWorkflowSteps(steps)
+            {
+                let reportRows = '';
+                let workflowItems = '<div class="pc-workflow-line"></div>';
+
+                if (!Array.isArray(steps) || steps.length === 0)
+                {
+                    reportRows = '<div class="pc-report-row"><div class="pc-report-description">Belum ada tahapan workflow yang dikonfigurasi.</div></div>';
+                    workflowItems += '<div class="pc-workflow-item"><div class="pc-workflow-title">Belum ada tahapan workflow.</div></div>';
+                }
+                else
+                {
+                    $.each(steps, function (index, step)
+                    {
+                        const stepName = escapeHtml(step.nama_tahapan || 'Tahapan');
+                        const stepCount = numberValue(step.jumlah);
+                        const stepId = encodeURIComponent(step.id);
+
+                        reportRows += `
+                            <div class="pc-report-row">
+                                <div class="pc-report-left">
+                                    <div class="pc-report-icon">
+                                        <i class="fas fa-stream"></i>
+                                    </div>
+                                    <div>
+                                        <div class="pc-report-name">${stepName}</div>
+                                        <div class="pc-report-description">Pengajuan pada tahap ini</div>
+                                    </div>
+                                </div>
+                                <div class="pc-report-number">
+                                    <span id="reportWorkflowStepValue-${stepId}">${stepCount}</span>
+                                </div>
+                            </div>
+                        `;
+
+                        workflowItems += `
+                            <div class="pc-workflow-item">
+                                <div class="pc-workflow-node pc-node-blue">
+                                    <i class="fas fa-stream"></i>
+                                </div>
+                                <div class="pc-workflow-title">${stepName}</div>
+                                <span class="pc-workflow-count">
+                                    <span id="workflowStepValue-${stepId}">${stepCount}</span>
+                                </span>
+                            </div>
+                        `;
+                    });
+                }
+
+                $('#reportWorkflowSteps').html(reportRows);
+                $('#workflowStepsContainer').html(workflowItems);
+            }
+
+function updateDashboard(response) {
 
             if (
                 !response ||
@@ -2850,80 +2388,10 @@
             $('#totalSelesaiValue')
                 .text(totalSelesai);
 
-            /*
-            |--------------------------------------------------------------------------
-            | Report
-            |--------------------------------------------------------------------------
-            */
+            $('#totalDitolakValue')
+                .text(numberValue(summary.total_ditolak));
 
-            $('#reportPengajuanBaruValue')
-                .text(
-                    numberValue(
-                        workflow.pengajuan_baru
-                    )
-                );
-
-            $('#reportVerifikasiOkhValue')
-                .text(
-                    numberValue(
-                        workflow.verifikasi_okh
-                    )
-                );
-
-            $('#reportReviewValue')
-                .text(
-                    numberValue(
-                        workflow.review
-                    )
-                );
-
-            $('#reportPersetujuanValue')
-                .text(
-                    numberValue(
-                        workflow.persetujuan
-                    )
-                );
-
-            /*
-            |--------------------------------------------------------------------------
-            | Workflow
-            |--------------------------------------------------------------------------
-            */
-
-            $('#workflowPengajuanBaruValue')
-                .text(
-                    numberValue(
-                        workflow.pengajuan_baru
-                    )
-                );
-
-            $('#workflowVerifikasiOkhValue')
-                .text(
-                    numberValue(
-                        workflow.verifikasi_okh
-                    )
-                );
-
-            $('#workflowReviewValue')
-                .text(
-                    numberValue(
-                        workflow.review
-                    )
-                );
-
-            $('#workflowPersetujuanValue')
-                .text(
-                    numberValue(
-                        workflow.persetujuan
-                    )
-                );
-
-            $('#workflowSelesaiValue')
-                .text(
-                    numberValue(
-                        workflow.selesai
-                    )
-                );
+            renderWorkflowSteps(workflow.steps || []);
 
             /*
             |--------------------------------------------------------------------------
@@ -2945,28 +2413,146 @@
             renderPengajuanTerbaru(
                 response.pengajuan_terbaru || []
             );
+
+            refreshInsights();
+            filterPengajuan();
         }
 
         /*
         |--------------------------------------------------------------------------
-        | FILTER UNIT KERJA
+        | Ringkasan Pintar
         |--------------------------------------------------------------------------
         */
 
-        $('#filterUnitKerja').on(
+        function percentOf(value, total)
+        {
+            return total > 0
+                ? Math.min(100, Math.round((value / total) * 100))
+                : 0;
+        }
+
+        function refreshInsights()
+        {
+            const total = numberValue($.trim($('#totalPengajuanValue').text()));
+
+            $('#meterTotal').css('width', (total > 0 ? 100 : 0) + '%');
+
+            $.each(['Proses', 'Selesai', 'Ditolak'], function (index, key)
+            {
+                const value = numberValue($.trim($('#total' + key + 'Value').text()));
+                const share = percentOf(value, total);
+
+                $('#share' + key).text(share + '%');
+                $('#meter' + key).css('width', share + '%');
+            });
+
+            const rejected = numberValue($.trim($('#totalDitolakValue').text()));
+
+            $('#insightReject').text(total > 0 ? percentOf(rejected, total) + '%' : 'Belum ada data');
+
+            const $rows = $('#reportWorkflowSteps .pc-report-row').has('.pc-report-number');
+            let sum = 0;
+            let peak = 0;
+            let peakIndex = -1;
+
+            $rows.each(function (index)
+            {
+                const count = numberValue($.trim($(this).find('.pc-report-number').text()));
+
+                sum += count;
+
+                if (count > peak)
+                {
+                    peak = count;
+                    peakIndex = index;
+                }
+            });
+
+            $rows.each(function ()
+            {
+                const count = numberValue($.trim($(this).find('.pc-report-number').text()));
+
+                $(this).find('.pc-meter').remove();
+                $(this).append('<div class="pc-meter"><span style="width: ' + percentOf(count, sum) + '%"></span></div>');
+            });
+
+            $('#workflowStepsContainer .pc-workflow-item').removeClass('is-peak');
+
+            if (peakIndex < 0)
+            {
+                $('#insightPeak').text('Tidak ada antrean');
+
+                return;
+            }
+
+            $('#workflowStepsContainer .pc-workflow-item').eq(peakIndex).addClass('is-peak');
+            $('#insightPeak').text($.trim($rows.eq(peakIndex).find('.pc-report-name').text()) + ' (' + peak + ')');
+        }
+
+        function filterPengajuan()
+        {
+            const keyword = $.trim($('#searchPengajuan').val()).toLowerCase();
+            const $rows = $('#pengajuanTerbaruBody tr').not('.pc-search-empty');
+            let shown = 0;
+
+            $('#pengajuanTerbaruBody .pc-search-empty').remove();
+
+            $rows.each(function ()
+            {
+                const match = $(this).text().toLowerCase().indexOf(keyword) > -1;
+
+                $(this).toggle(match);
+
+                if (match)
+                {
+                    shown++;
+                }
+            });
+
+            if (shown === 0)
+            {
+                $('#pengajuanTerbaruBody').append('<tr class="pc-search-empty"><td colspan="8" class="pc-empty">Tidak ada yang cocok dengan pencarian.</td></tr>');
+            }
+        }
+
+        function updateClock()
+        {
+            $('#pcClock').text(new Date().toLocaleString('id-ID', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            }));
+        }
+
+        $('#searchPengajuan').on('input', filterPengajuan);
+
+        refreshInsights();
+        updateClock();
+        setInterval(updateClock, 30000);
+
+        /*
+        |--------------------------------------------------------------------------
+        | FILTER DIVISI
+        |--------------------------------------------------------------------------
+        */
+
+        $('#filterDivisi').on(
             'change',
             function () {
 
                 const $select =
                     $(this);
 
-                const unitId =
+                const divisiId =
                     $select.val();
 
-                const unitName =
+                const divisiName =
                     $select
                         .find(':selected')
-                        .data('unit-name') || '';
+                        .data('divisi-name') || '';
 
                 /*
                 |--------------------------------------------------------------------------
@@ -3013,11 +2599,11 @@
 
                     data: {
 
-                        unit_kerja_id:
-                            unitId,
+                        divisi_id:
+                            divisiId,
 
-                        unit_kerja_name:
-                            unitName
+                        divisi_name:
+                            divisiName
 
                     },
 
