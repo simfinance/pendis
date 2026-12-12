@@ -38,7 +38,7 @@ Dokumen ini merupakan urutan kerja implementasi berdasarkan keputusan teknis pad
 
 ## Tahap 3 — Atribut divisi pada akun pengguna
 
-1. Rancang migration kompatibel untuk menyimpan divisi petugas.
+1. Rancang skrip SQL kompatibel untuk menyimpan divisi petugas. Jangan gunakan Laravel migration.
 2. Nilai awal akun lama harus nullable/tidak ditetapkan; jangan menebak divisi dari nama atau unit pemohon.
 3. Perbarui model pengguna sesuai pola Laravel yang sudah digunakan.
 4. Tambahkan pilihan divisi pada form tambah/edit pengguna di area admin.
