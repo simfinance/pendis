@@ -899,11 +899,11 @@
                                         </div>
 
                                         <div class="info-label">
-                                            Unit Pemohon
+                                            Divisi Pemohon
                                         </div>
 
                                         <div class="info-value">
-                                            {{ $submission->nama_unit_kerja ?: '-' }}
+                                            {{ $submission->nama_divisi_pemohon ?: '-' }}
                                         </div>
                                     </div>
                                 </div>
