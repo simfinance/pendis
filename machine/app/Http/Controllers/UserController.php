@@ -1,11 +1,11 @@
 <?php
 
-namespace App\\Http\\Controllers;
+namespace App\Http\Controllers;
 
 use Auth;
-use App\\User;
-use Illuminate\\Http\\Request;
-use Illuminate\\Support\\Facades\\DB;
+use App\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class UserController extends Controller
 {
@@ -79,10 +79,10 @@ class UserController extends Controller
                     <button type="button" class="btn btn-success dropdown-toggle" data-toggle="dropdown" aria-expanded="false"></button>
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item" href="javascript:void(0)" onclick="editUserAccess(' . $user->id . ', ' . (int) $user->role_id . ', ' . (int) $user->id_divisi . ')">Atur Role/Divisi</a></li>
-                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="suspendUser(\\'' . $user->user . '\\')">Suspend User</a></li>
-                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="changePassword(\\'' . $user->user . '\\')">Reset Password</a></li>
+                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="suspendUser(\'' . $user->user . '\')">Suspend User</a></li>
+                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="changePassword(\'' . $user->user . '\')">Reset Password</a></li>
                         <li class="dropdown-divider"></li>
-                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="removeUser(\\'' . $user->user . '\\')">Hapus User</a></li>
+                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="removeUser(\'' . $user->user . '\')">Hapus User</a></li>
                     </ul>
                 </div>
             </div>';
@@ -116,7 +116,7 @@ class UserController extends Controller
                 'message' => 'Update Password Berhasil',
                 'title' => 'Proses Sukses'
             ]);
-        } catch (\\Throwable $th) {
+        } catch (\Throwable $th) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Gagal memperbarui password user.',
@@ -170,7 +170,7 @@ class UserController extends Controller
                 'message' => 'User Berhasil Ditambahkan',
                 'title' => 'Proses Sukses'
             ]);
-        } catch (\\Throwable $th) {
+        } catch (\Throwable $th) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Gagal menambahkan user dan hak aksesnya.',
@@ -236,13 +236,13 @@ class UserController extends Controller
                 'message' => 'Role dan divisi user berhasil diperbarui.',
                 'title' => 'Proses Sukses'
             ]);
-        } catch (\\Symfony\\Component\\HttpKernel\\Exception\\HttpException $th) {
+        } catch (\Symfony\Component\HttpKernel\Exception\HttpException $th) {
             return response()->json([
                 'status' => 'error',
                 'message' => $th->getMessage(),
                 'title' => 'Validasi Gagal'
             ], $th->getStatusCode());
-        } catch (\\Throwable $th) {
+        } catch (\Throwable $th) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Gagal memperbarui role dan divisi user.',
@@ -288,13 +288,13 @@ class UserController extends Controller
                 'message' => 'User dan relasi aksesnya berhasil dihapus.',
                 'title' => 'Proses Sukses'
             ]);
-        } catch (\\Symfony\\Component\\HttpKernel\\Exception\\HttpException $th) {
+        } catch (\Symfony\Component\HttpKernel\Exception\HttpException $th) {
             return response()->json([
                 'status' => 'error',
                 'message' => $th->getMessage(),
                 'title' => 'Validasi Gagal'
             ], $th->getStatusCode());
-        } catch (\\Throwable $th) {
+        } catch (\Throwable $th) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Gagal menghapus user dan relasi aksesnya.',
