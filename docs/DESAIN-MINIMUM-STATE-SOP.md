@@ -103,3 +103,13 @@ PENDIS menggunakan model ticketing sederhana:
 Dengan keputusan ini, kolom `sop_required_role_id` dan service `SopWorkflowAuthorization` yang sempat disiapkan tidak menjadi kebutuhan desain final dan tidak boleh dipakai sebagai guard per langkah. Jangan mengeksekusi SQL untuk menambah kolom tersebut hanya berdasarkan rancangan lama. Struktur state yang benar-benar diperlukan akan ditentukan secara minimal saat implementasi ticketing, setelah diperiksa terhadap schema yang berlaku.
 
 Pemetaan jenis layanan/dokumen ke enam SOP tetap harus akurat sebelum tiket diarahkan ke salah satu alur; jangan menebak pemetaan.
+
+
+## 10. Penyederhanaan state ticketing
+
+Desain final hanya memerlukan identitas alur SOP (`sop_code`) dan posisi eskalasi saat ini (`sop_step`) pada tiket, apabila keduanya memang belum tersedia pada database yang akan digunakan.
+
+- Tidak menyimpan `sop_required_role_id`; hak menangani tiket ditentukan oleh user aktif dan divisi tujuan.
+- Tidak ada service otorisasi role per langkah.
+- Riwayat tindakan tetap menggunakan tabel `history` existing.
+- Sebelum SQL dijalankan, periksa schema aktif. Jangan menambah kolom yang ternyata sudah tersedia.
