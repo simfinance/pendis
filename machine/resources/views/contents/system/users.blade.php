@@ -116,7 +116,21 @@
                             <div class="form-group row">
                                 <label for="add-password" class="col-sm-12 col-form-label">Password</label>
                                 <div class="col-sm-12">
-                                    <input type="password" id="add-password" class="form-control" required>
+                                    <div class="input-group">
+                                        <input type="password" id="add-password" class="form-control" required>
+                                        <div class="input-group-append">
+                                            <button
+                                                type="button"
+                                                class="btn btn-outline-secondary"
+                                                id="toggle-add-password"
+                                                onclick="togglePasswordVisibility()"
+                                                aria-label="Tampilkan password"
+                                                title="Tampilkan password"
+                                            >
+                                                <i class="fas fa-eye" id="add-password-icon"></i>
+                                            </button>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="form-group row">
@@ -291,6 +305,31 @@
             }
 
             return response.message || fallbackMessage
+        }
+
+        function togglePasswordVisibility()
+        {
+            var passwordInput = $('#add-password')
+            var passwordIcon = $('#add-password-icon')
+            var isPasswordHidden = passwordInput.attr('type') === 'password'
+
+            passwordInput.attr(
+                'type',
+                isPasswordHidden ? 'text' : 'password'
+            )
+
+            passwordIcon.toggleClass('fa-eye', !isPasswordHidden)
+            passwordIcon.toggleClass('fa-eye-slash', isPasswordHidden)
+
+            $('#toggle-add-password')
+                .attr(
+                    'aria-label',
+                    isPasswordHidden ? 'Sembunyikan password' : 'Tampilkan password'
+                )
+                .attr(
+                    'title',
+                    isPasswordHidden ? 'Sembunyikan password' : 'Tampilkan password'
+                )
         }
 
         function toggleDivisionField(roleSelector, divisionSelector, wrapperSelector)
