@@ -62,13 +62,18 @@ class WorkflowController extends Controller
             ->orderBy('nama_pengajuan')
             ->get();
 
+        // Kompatibilitas untuk view lama yang masih membaca variabel $status.
+        // Status proses saat ini tetap menggunakan submission_state dan workflow_config_steps.
+        $status = collect();
+
         return view('contents.workflow.pengajuan', compact(
             'title',
             'divisi',
             'jenis_dokumen',
             'jenis_pengajuan',
             'jenis_layanan',
-            'workflowConfigMap'
+            'workflowConfigMap',
+            'status'
         ));
     }
 
