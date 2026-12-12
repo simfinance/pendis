@@ -107,7 +107,7 @@ class WorkflowController extends Controller
             'master_jenis_dokumen.nama_dokumen',
             'master_jenis_dokumen.nama_dokumen as nama_dokumen',
             'master_jenis_pengajuan.nama_pengajuan',
-            DB::raw('COALESCE(master_divisi.nama_divisi, CONCAT(submissions.unit_pemohon, ' (data lama)')) AS nama_divisi_pemohon')
+            DB::raw("COALESCE(master_divisi.nama_divisi, CONCAT(submissions.unit_pemohon, ' (data lama)')) AS nama_divisi_pemohon")
         )
             ->leftJoin(
                 'master_jenis_dokumen',
