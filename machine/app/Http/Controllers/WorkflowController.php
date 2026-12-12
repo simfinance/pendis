@@ -173,6 +173,8 @@ class WorkflowController extends Controller
             abort(404);
         }
 
+        $this->authorizeDivisionAccess($submission);
+
         $histories  = History::where(['id_submission' => $id])->orderBy('created_at', 'desc')->get();
 
         return view('contents.workflow.proses-verifikasi-okh', [
@@ -214,6 +216,8 @@ class WorkflowController extends Controller
         if (!$submission) {
             abort(404);
         }
+
+        $this->authorizeDivisionAccess($submission);
 
         $histories          = History::where(['id_submission' => $id])->orderBy('created_at', 'desc')->get();
         $data_verifikasi    = VerifikasiOkh::where(['id_submission' => $id, 'status' => 1])->first();
@@ -258,6 +262,8 @@ class WorkflowController extends Controller
         if (!$submission) {
             abort(404);
         }
+
+        $this->authorizeDivisionAccess($submission);
 
         $histories              = History::where(['id_submission' => $id])->orderBy('created_at', 'desc')->get();
         $data_verifikasi        = VerifikasiOkh::where(['id_submission' => $id, 'status' => 1])->first();
@@ -304,6 +310,8 @@ class WorkflowController extends Controller
         if (!$submission) {
             abort(404);
         }
+
+        $this->authorizeDivisionAccess($submission);
 
         $histories              = History::where(['id_submission' => $id])->orderBy('created_at', 'desc')->get();
         $data_verifikasi        = VerifikasiOkh::where(['id_submission' => $id, 'status' => 1])->first();
@@ -1016,6 +1024,7 @@ class WorkflowController extends Controller
             ]);
 
             $submission = Submission::findOrFail($id);
+            $this->authorizeDivisionAccess($submission);
 
             /*
             * Hanya pengajuan yang sudah diverifikasi
@@ -1129,6 +1138,7 @@ class WorkflowController extends Controller
             ]);
 
             $submission = Submission::findOrFail($id);
+            $this->authorizeDivisionAccess($submission);
 
             /*
             * Hanya pengajuan yang sudah direviu
@@ -1215,6 +1225,7 @@ class WorkflowController extends Controller
             ]);
 
             $submission = Submission::findOrFail($id);
+            $this->authorizeDivisionAccess($submission);
 
             /*
             * Hanya pengajuan yang sudah diproses legal drafting
@@ -1325,6 +1336,7 @@ class WorkflowController extends Controller
     public function downloadDocument($id)
     {
         $submission = Submission::findOrFail($id);
+            $this->authorizeDivisionAccess($submission);
 
         if (!$submission->dokumen_awal) {
             abort(404);
