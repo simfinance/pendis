@@ -254,6 +254,45 @@
             });
         }
 
+        function getAjaxErrorMessage(xhr, fallbackMessage)
+        {
+            var response = xhr.responseJSON || {}
+            var errors = response.errors || {}
+            var fieldLabels = {
+                username: 'Username',
+                nama: 'Nama',
+                email: 'Email',
+                password: 'Password',
+                role_id: 'Role',
+                id_divisi: 'Divisi',
+                user_id: 'User'
+            }
+
+            var messages = []
+
+            Object.keys(errors).forEach(function(field) {
+                var fieldLabel = fieldLabels[field] || field
+
+                errors[field].forEach(function(message) {
+                    message = message
+                        .replace(/The password must be at least (\\d+) characters?/i, 'Password minimal $1 karakter.')
+                        .replace(/The (.+) field is required\\./i, '$1 wajib diisi.')
+                        .replace(/The email must be a valid email address\\./i, 'Format email tidak valid.')
+                        .replace(/The username has already been taken\\./i, 'Username sudah digunakan.')
+                        .replace(/The email has already been taken\\./i, 'Email sudah digunakan.')
+
+                    messages.push(fieldLabel + ': ' + message)
+                })
+            })
+
+            if (messages.length > 0)
+            {
+                return messages.join(' | ')
+            }
+
+            return response.message || fallbackMessage
+        }
+
         function toggleDivisionField(roleSelector, divisionSelector, wrapperSelector)
         {
             var isSuperadmin = parseInt($(roleSelector).val(), 10) === 1
@@ -328,9 +367,10 @@
             }).fail(function(xhr) {
                 Toast.fire({
                     icon: 'error',
-                    title: xhr.responseJSON && xhr.responseJSON.message
-                        ? xhr.responseJSON.message
-                        : 'Gagal memperbarui role dan divisi.'
+                    title: getAjaxErrorMessage(
+                        xhr,
+                        'Gagal memperbarui role dan divisi.'
+                    )
                 })
             })
         }
@@ -459,9 +499,10 @@
             }).fail(function(xhr) {
                 Toast.fire({
                     icon: 'error',
-                    title: xhr.responseJSON && xhr.responseJSON.message
-                        ? xhr.responseJSON.message
-                        : 'Gagal menambahkan user.'
+                    title: getAjaxErrorMessage(
+                        xhr,
+                        'Gagal menambahkan user.'
+                    )
                 })
             }).always(function() {
                 $('#loader-form-users').hide()
