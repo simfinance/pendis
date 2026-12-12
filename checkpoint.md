@@ -120,5 +120,8 @@
 - SQL tetap belum dieksekusi; penetapan pengajuan lama baru dapat digunakan setelah skrip SQL diterapkan pada database.
 - Waktu pencatatan: **12 Desember 2026, 08:07:49 WIB**.
 
-- Pemeriksaan ulang setelah fitur penetapan pengajuan lama: branch `feature/division-access-sql` berada **29 commit ahead dan 0 commit behind** terhadap `main`. Tidak ada file staging dalam daftar perubahan.
+- Pemeriksaan ulang setelah fitur penetapan pengajuan lama: branch `feature/division-access-sql` berada **30 commit ahead dan 0 commit behind** terhadap `main`. Tidak ada file staging dalam daftar perubahan.
 - Waktu pemeriksaan ulang: **12 Desember 2026, 08:08:08 WIB**.
+
+- Perbandingan final setelah pembaruan checkpoint: **30 commit ahead, 0 commit behind** terhadap `main`; perubahan terbatas pada `machine/`, dokumen keputusan/urutan kerja, dan `checkpoint.md`. Folder staging tidak tersentuh.
+- Waktu pencatatan: **12 Desember 2026, 08:08:21 WIB**.
