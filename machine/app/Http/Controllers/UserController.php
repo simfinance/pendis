@@ -38,6 +38,7 @@ class UserController extends Controller
                 <div class="btn-group">
                     <button type="button" class="btn btn-success dropdown-toggle" data-toggle="dropdown" aria-expanded="false"></button>
                     <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="editUserAccess(' . $user->id . ', ' . (int) $user->role_id . ', ' . (int) $user->id_divisi . ')">Atur Role/Divisi</a></li>
                         <li><a class="dropdown-item" href="javascript:void(0)" onclick="suspendUser(\'' . $user->user . '\')">Suspend User</a></li>
                         <li><a class="dropdown-item" href="javascript:void(0)" onclick="changePassword(\'' . $user->user . '\')">Reset Password</a></li>
                         <li class="dropdown-divider"></li>
