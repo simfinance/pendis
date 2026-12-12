@@ -207,3 +207,16 @@
 - Checklist ditambah DB-010/DB-011, ACT-007, dan SOP-012. Seluruh skenario tetap **Belum diuji**.
 - Tidak ada SQL yang dieksekusi, tidak ada pengujian yang dijalankan, tidak ada perubahan staging, dan tidak ada merge feature ke `main`.
 - Waktu pencatatan: **12 Desember 2026, 09:16:28 WIB**.
+
+
+## 12 Desember 2026 — Ketentuan final pengembalian dan pengajuan ulang enam SOP
+
+- User mengonfirmasi bahwa setiap pengajuan yang dikembalikan harus kembali kepada pemohon. Pemohon memperbaiki sesuai catatan, kemudian mengajukan ulang.
+- Setiap pengajuan ulang memulai proses dari langkah 1 SOP, bukan melanjutkan dari langkah terakhir dan bukan kembali ke langkah sebelumnya.
+- Keputusan berlaku untuk seluruh enam SOP, termasuk pengembalian karena dokumen/berkas tidak lengkap, draft tidak disetujui, atau hasil verifikasi tidak memenuhi syarat.
+- Riwayat pengembalian, catatan, dokumen, dan tindakan putaran sebelumnya tetap disimpan. Pengajuan ulang dicatat sebagai tindakan baru pada submission yang sama.
+- Desain teknis: saat pengajuan ulang submission SOP, reset `sop_step = 1` dan tetapkan kembali penanggung jawab langkah 1 sesuai lane SOP. Reset state dan assignment harus atomik. Aturan ini hanya untuk submission dengan `sop_code`; pengajuan non-SOP tetap menggunakan workflow existing.
+- Dokumen diperbarui: `docs/PEMETAAN-ENAM-SOP-WORKFLOW.md`, `docs/DESAIN-MINIMUM-STATE-SOP.md`, dan `docs/CHECKLIST-PENGUJIAN-PENDIS.md`. Checklist ditambah SOP-013 s.d. SOP-016; seluruhnya Belum diuji.
+- Belum mengubah controller workflow existing karena implementasi enam alur SOP belum diaktifkan dan pemetaan layanan/jenis dokumen serta penugasan aktor langkah pertama masih perlu dipastikan. Mengubah endpoint legacy saat ini berisiko mengubah perilaku pengajuan non-SOP yang telah disepakati tetap dipertahankan.
+- Tidak menjalankan pengujian, tidak mengeksekusi SQL, tidak mengubah staging, dan tidak mengubah branch `main`.
+- Waktu pencatatan: **12 Desember 2026, 09:24:10 WIB**.
