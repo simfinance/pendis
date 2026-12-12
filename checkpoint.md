@@ -13,7 +13,6 @@
 - Staging tidak disentuh.
 - Dokumen keputusan: `docs/KEPUTUSAN-TEKNIS-PEMBATASAN-AKSES-DIVISI.md`.
 - Urutan kerja: `docs/URUTAN-PELAKSANAAN-KERJA-PENDIS.md`.
-- Status saat keputusan dicatat: dokumentasi keputusan dan rencana kerja; implementasi kode dan pengujian belum dilakukan.
 - Waktu pencatatan awal: 10 Desember 2026, 21:24 WIB.
 
 ## 12 Desember 2026 — Tahap 1: Baseline dan pemeriksaan teknis
@@ -22,25 +21,44 @@
 - Branch sumber: `main`.
 - Commit dasar yang diperiksa: `181720b54a46823887f02ee52446f5b4d120a591`.
 - Ruang kerja aplikasi: `machine/`; staging tidak diubah.
-- Pemeriksaan meliputi struktur Laravel, composer, routes, middleware, controller, model, view, migration, serta snapshot SQL database yang tersedia.
+- Pemeriksaan meliputi struktur Laravel, composer, routes, middleware, controller, model, view, migration, serta snapshot SQL yang tersedia.
 - Ditemukan Laravel 7.x dan struktur migration yang belum merepresentasikan skema khusus aplikasi.
 - Ditemukan bahwa `master_unit_kerja` berisi unit pemohon, bukan empat divisi pemroses.
 - Ditemukan bahwa belum ada atribut divisi pada model/akun pengguna dan belum ada unit tujuan pada submission/form.
 - Ditemukan bahwa middleware `auth` belum membatasi akses berdasarkan role/divisi pada endpoint workflow, detail, proses, dokumen, dan riwayat.
-- Jalur tambahan yang perlu diperhitungkan: tracking publik dan detail notifikasi yang mengambil submission.
+- Jalur tambahan yang diperiksa: tracking publik dan detail notifikasi yang mengambil submission.
 - Dicatat risiko role default akun baru (`role_id = 1`, Admin pada komentar skema) dan belum terlihatnya pemeriksaan `is_active` pada method login.
 - Dicatat ketidakkonsistenan status Legal Drafting dan Approval Pimpinan untuk diverifikasi terhadap enam SOP sebelum perubahan workflow.
-- Daftar file utama yang menjadi titik pemeriksaan implementasi dicatat pada laporan baseline.
 - Laporan lengkap: `docs/BASELINE-PEMERIKSAAN-TEKNIS-PENDIS.md`.
-- Pengujian runtime/integrasi belum dilakukan. Database aktif tidak terhubung; skema yang dibaca berasal dari snapshot SQL bertanggal 9 Desember 2026. Kecocokan snapshot dengan database produksi belum dapat dipastikan.
-- Perubahan kode, migration, dan data: **tidak ada**.
-- Waktu penyelesaian pemeriksaan dan pencatatan checkpoint: **12 Desember 2026, 07:23:03 WIB**.
-- Commit laporan baseline: `31023379bd8465f87a00c28894bcff99c7737abb`.
+- Waktu penyelesaian pemeriksaan baseline: **12 Desember 2026, 07:23:03 WIB**.
+- Commit laporan baseline dan checkpoint awal: `59829a0ec1258a05e78e0ce2d775944726325a44`.
 
-### Gerbang sebelum Tahap 2
+## 12 Desember 2026 — Klarifikasi database dan keputusan akses
 
-1. Verifikasi skema dan konfigurasi database aktif.
-2. Konfirmasi apakah tracking publik memang harus tetap menampilkan data lintas divisi.
-3. Pastikan mekanisme penetapan role akun baru agar akun petugas tidak otomatis menjadi Admin.
-4. Setelah ketiga hal tersebut jelas, lanjutkan definisi master empat divisi dan atribut divisi pengguna.
+- User mengonfirmasi tracking publik **tetap menampilkan data lintas divisi**. Pembatasan divisi tidak diterapkan pada endpoint tracking publik; endpoint internal detail, proses, dokumen, dan riwayat tetap harus menerapkan otorisasi sesuai keputusan teknis.
+- User mengonfirmasi form pembuatan user baru harus memiliki pilihan role.
+- Sumber pilihan role adalah tabel `menu_group`, bukan daftar role hardcoded di aplikasi.
+- Pada snapshot SQL yang tersedia, tabel `menu_group` berisi lima role: Superadmin, Operator Unit, Verifikator, Reviewer, dan Pimpinan. Daftar aktual tetap perlu dibaca dari database aktif ketika koneksi tersedia.
+- Pilihan role disimpan ke atribut `users.role_id` sesuai ID role yang dipilih; pembuatan akun wajib mengirim role secara eksplisit dan tidak mengandalkan default database.
+- Sumber database yang tersedia dalam Project adalah `pent6488_pendisconnect.sql`, dump phpMyAdmin bertanggal 09 Desember 2026. File ini adalah snapshot SQL, bukan koneksi database aktif.
+- File teks instalasi yang disertakan memperlihatkan `composer install` gagal pada `artisan package:discover` dengan error autentikasi MariaDB: server meminta metode autentikasi yang tidak dikenali client. File `.env` atau kredensial koneksi database aktif tidak tersedia dalam Project, sehingga koneksi dan pemeriksaan langsung database aktif belum dapat dilakukan.
+- Untuk menjaga keamanan repository, yang disalin ke GitHub hanya referensi DDL/schema tanpa baris INSERT, data akun, password hash, nilai kredensial SMTP, atau auto-increment counter. Ini bukan backup database dan tidak dapat menggantikan export database aktif.
+- Referensi skema: `machine/database/schema_reference_2026-12-09.sql`.
+- Commit referensi skema: `4caf454d15969f710ea607156bb9f2b9d7768dc5`.
+- Keputusan tracking publik dan role dari `menu_group` dicatat sebagai input resmi untuk tahap implementasi berikutnya.
+- Waktu pencatatan klarifikasi: **12 Desember 2026, 07:37:43 WIB**.
+- Perubahan kode aplikasi dan database aktif: **belum dilakukan**.
 
+### Syarat sebelum menyatakan database aktif sudah diverifikasi
+
+1. Diperlukan export schema terbaru dari database aktif melalui phpMyAdmin atau dump DDL tanpa data sensitif.
+2. Jika ingin koneksi langsung, konfigurasi harus diperbaiki pada lingkungan project pengguna; jangan menaruh file `.env`, password, atau kredensial database di GitHub.
+3. Setelah schema aktif diterima, bandingkan dengan referensi DDL yang ada sebelum membuat migration.
+
+### Ketentuan implementasi yang sudah diklarifikasi
+
+1. Tracking publik tetap lintas divisi.
+2. Role dropdown user baru dibaca dinamis dari `menu_group`.
+3. Role terpilih disimpan eksplisit pada `users.role_id`.
+4. Empat divisi pemroses tetap dipisahkan dari `menu_group` dan dari `master_unit_kerja` (unit pemohon).
+5. Staging tidak disentuh.
