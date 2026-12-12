@@ -62,3 +62,14 @@
 3. Role terpilih disimpan eksplisit pada `users.role_id`.
 4. Empat divisi pemroses tetap dipisahkan dari `menu_group` dan dari `master_unit_kerja` (unit pemohon).
 5. Staging tidak disentuh.
+
+## 12 Desember 2026 — Penegasan sumber database
+
+- User menegaskan bahwa `pent6488_pendisconnect.sql` adalah export dari database aktif yang digunakan source project, termasuk data dummy; user secara eksplisit mengizinkan data export tersebut disimpan di repository.
+- Koreksi catatan sebelumnya: file ini diperlakukan sebagai snapshot database aplikasi yang menjadi acuan struktur sekaligus data pada waktu export, bukan sekadar contoh skema.
+- Salinan utuh export disimpan di `machine/database/exports/pent6488_pendisconnect_2026-12-09.sql`; file referensi DDL `machine/database/schema_reference_2026-12-09.sql` tetap dipertahankan sebagai bahan baca struktur yang lebih ringkas.
+- Metadata export: phpMyAdmin 5.2.3, MariaDB 10.11.20, dibuat 09 Desember 2026 pukul 19:52; berisi 18 tabel.
+- Batas verifikasi: ini adalah export database aktif pada saat dibuat, bukan koneksi live ke database saat ini; perubahan setelah waktu export perlu dibandingkan dengan export berikutnya.
+- User mengonfirmasi data dalam dump masih dummy dan mengizinkan penyimpanannya di GitHub.
+- Waktu pencatatan: **12 Desember 2026, 08:00:36 WIB**.
+- Commit export database: `d308741ffaf9c4dc7dfb662897e64e1468569c31`.
