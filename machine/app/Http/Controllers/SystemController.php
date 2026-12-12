@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\JenisDokumen;
 use App\MasterLayanan;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
 class SystemController extends Controller
@@ -15,9 +16,14 @@ class SystemController extends Controller
 
     public function viewUsers()
     {
+        abort_unless((int) auth()->user()->role_id === 1, 403);
+
         $title  = "Users";
 
-        return view('contents.system.users', compact('title'));
+        $menuGroups = DB::table('menu_group')->orderBy('nama')->get();
+        $divisions = DB::table('master_divisi')->orderBy('id')->get();
+
+        return view('contents.system.users', compact('title', 'menuGroups', 'divisions'));
     }
 
     public function viewMenu()
