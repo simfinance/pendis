@@ -388,14 +388,14 @@
 
                                     <div>
 
-                                        <a href="{{ route('workflow.document', $submission->id) }}"
+                                        <a href="{{ route('workflow.document', ['id' => $submission->id]) }}"
                                         target="_blank"
                                         class="btn btn-sm btn-danger">
                                             <i class="fas fa-eye mr-1"></i>
                                             Lihat Dokumen
                                         </a>
 
-                                        <a href="{{ route('workflow.document-download', $submission->id) }}"
+                                        <a href="{{ route('workflow.document-download', ['id' => $submission->id]) }}"
                                             class="btn btn-sm btn-success">
                                                 <i class="fas fa-download mr-1"></i>
                                                 Download
