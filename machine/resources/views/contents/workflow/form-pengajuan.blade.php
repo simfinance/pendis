@@ -829,9 +829,7 @@
 
             allowClear: true,
 
-            dropdownParent: $('#modal-form-pengajuan'),
-
-            placeholder: '-- Pilih Divisi Pemohon --'
+            dropdownParent: $('#modal-form-pengajuan')
 
         });
 
@@ -879,6 +877,10 @@
             theme: 'bootstrap4',
 
             width: '100%',
+
+            placeholder: '-- Pilih Divisi Pemohon --',
+
+            allowClear: true,
 
             dropdownParent: $('#modal-form-pengajuan')
 
