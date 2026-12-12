@@ -275,8 +275,8 @@
 
                 errors[field].forEach(function(message) {
                     message = message
-                        .replace(/The password must be at least (\d+) characters?/i, 'Password minimal $1 karakter.')
-                        .replace(/The (.+) field is required\./i, '$1 wajib diisi.')
+                        .replace(/The password must be at least (\d+) characters?/i, 'minimal $1 karakter.')
+                        .replace(/The (.+) field is required\./i, 'wajib diisi.')
                         .replace(/The email must be a valid email address\./i, 'Format email tidak valid.')
                         .replace(/The username has already been taken\./i, 'Username sudah digunakan.')
                         .replace(/The email has already been taken\./i, 'Email sudah digunakan.')
