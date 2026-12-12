@@ -155,7 +155,24 @@ SOP menyebut pelibatan unit kerja terkait dan Biro HKLN pada langkah 5. PENDIS t
 
 Platform SKM yang telah dipublikasikan adalah platform eksternal dan bukan bagian yang dibangun ulang di PENDIS. PENDIS hanya mencatat/menyimpan keluaran yang relevan pada checkpoint digital, misalnya data/draft/laporan hasil yang diunggah oleh petugas. Aktivitas pengolahan di platform eksternal tidak boleh direkayasa menjadi status proses internal PENDIS.
 
-## 4. Implikasi terhadap implementasi
+## 4. Pemeriksaan master layanan pada export database 09 Desember 2026
+
+Export database memuat master berikut yang dapat menjadi petunjuk penelusuran layanan, tetapi tidak cukup untuk menetapkan semua pemetaan SOP secara otomatis:
+
+| ID layanan | Nama layanan pada export | Catatan pemeriksaan |
+|---|---|---|
+| 5 | Layanan Sekretariat Pustakawan dan Penerjemah | Kandidat layanan untuk dua SOP Kepegawaian; jenis dokumen aktif yang terlihat pada export adalah Proposal dan Rancangan Surat Keputusan. Export tidak memisahkan Pustakawan dan Penerjemah pada master layanan. |
+| 6 | Layanan Perubahan Ortaket PTKIN | Kandidat paling jelas untuk SOP Ortaker PTKIN. |
+| 7 | Layanan Penyusunan/Telaah Surat Keputusan | Kandidat untuk SOP Telaah SK Dirjen; tetap perlu pencocokan dengan konfigurasi form dan pemilik proses. |
+| 9 | Layanan Kerja Sama | Kandidat untuk SOP MoU/PKS, tetapi jenis dokumen aktif MoU/PKS pada export masih terhubung ke layanan ID 1 yang berstatus dihapus. Perlu pemeriksaan data aplikasi aktif sebelum mengubah relasi. |
+| 8 | Layanan Kerja Sama Pelayanan Hukum Ortala | Nama layanan tidak cukup menjelaskan apakah terkait SOP SKM atau proses lain. Tidak dipetakan otomatis. |
+| 10 | Layanan Hukum pada Katalog Layanan | Nama layanan tidak cukup untuk menetapkan SOP tertentu. Tidak dipetakan otomatis. |
+
+Pada export, master jenis pengajuan hanya berisi dua pilihan lama: "Telaah dan Penyusunan" dan "Permohonan Surat Pengantar". Sembilan jenis pengajuan tambahan merupakan pilihan master yang berdiri sendiri. Tidak ada bukti pada export bahwa sembilan jenis tersebut harus dipasangkan satu per satu ke enam SOP.
+
+**Batas implementasi:** jangan mengubah relasi `master_jenis_dokumen`, `master_layanan`, atau data submission lama hanya berdasarkan dugaan nama layanan. SOP yang tepat harus dipilih berdasarkan kombinasi jenis layanan/dokumen yang telah disetujui pemilik proses, bukan dari sembilan jenis pengajuan tambahan.
+
+## 5. Implikasi terhadap implementasi
 
 1. Enam SOP memerlukan enam alur statis yang jelas. Jangan menggunakan satu alur generik empat tahap sebagai pengganti urutan SOP.
 2. Workflow lama empat tahap dipertahankan untuk pengajuan existing/non-SOP agar tidak merusak proses yang sudah berjalan.
@@ -166,7 +183,7 @@ Platform SKM yang telah dipublikasikan adalah platform eksternal dan bukan bagia
 7. Cabang kembali harus mengarah ke langkah yang ditentukan SOP. Jika PDF hanya mengatakan "tahap sebelumnya" tanpa target yang dapat ditentukan secara pasti, tandai sebagai keputusan yang perlu konfirmasi pemilik proses.
 8. Durasi pada SOP adalah mutu baku yang dicantumkan dokumen; jangan otomatis mengubahnya menjadi SLA sistem atau notifikasi tenggat sebelum ada keputusan bisnis.
 
-## 5. Keputusan teknis implementasi minimum
+## 6. Keputusan teknis implementasi minimum
 
 1. `menu_group` tetap menjadi sumber role/hak akses aplikasi. Nama role di tabel tersebut tidak dipakai sebagai pengganti jabatan/lane pada SOP.
 2. Aktor SOP ditetapkan per pengajuan kepada satu akun pengguna tertentu yang berada pada divisi pemroses pengajuan. Penugasan ini mengikuti lane langkah SOP, bukan pemetaan role aplikasi secara otomatis.
@@ -178,14 +195,14 @@ Platform SKM yang telah dipublikasikan adalah platform eksternal dan bukan bagia
 
 Desain ini dipilih untuk menjaga biaya dan pemeliharaan tetap rendah. Tidak ada pengembangan yang tidak diperlukan untuk menjalankan enam SOP.
 
-## 6. Keputusan yang perlu dikonfirmasi sebelum implementasi cabang
+## 7. Keputusan yang perlu dikonfirmasi sebelum implementasi cabang
 
 - Ortaker PTKIN: ke mana usulan yang tidak memenuhi syarat dikembalikan pada langkah 5?
 - MoU/PKS: pada langkah 6, apakah "tahap sebelumnya" berarti kembali ke langkah 5 (Pelaksana/Fungsional) sebagaimana interpretasi flowchart?
 - Apakah persetujuan/paraf/pengesahan yang dilakukan pimpinan tetap dilakukan di luar PENDIS dan dokumen hasilnya diunggah, atau ada titik persetujuan yang secara eksplisit dilakukan dalam PENDIS?
 - Untuk SOP yang melibatkan Direktur/Direktur Jenderal, akun dan role aktual mana yang mewakili aktor tersebut? Jangan menyimpulkan hanya dari label role yang ada pada snapshot.
 
-## 7. Sumber
+## 8. Sumber
 
 Enam PDF sumber berada di `SOP OKH.zip`:
 - `SOP Kepegawaian 2026 PDF/07. SOP Mutasi Jabatan Fungsional Pustakawan.pdf`
