@@ -23,6 +23,8 @@ Dokumen induk untuk seluruh pengujian perubahan PENDIS. Pengujian ditunda sampai
 - [ ] DB-007 — Pastikan data lama tidak otomatis dipetakan dari `unit_pemohon` ke divisi tujuan. **Belum diuji**
 - [ ] DB-008 — Jalankan skrip `2026-12-12_master_jenis_pengajuan.sql` dan pastikan sembilan pilihan tambahan muncul aktif tanpa menghapus dua pilihan lama. **Belum diuji**
 - [ ] DB-009 — Jalankan ulang skrip jenis pengajuan dan pastikan tidak membuat duplikasi nama. **Belum diuji**
+- [ ] DB-010 — Jalankan skrip `2026-12-12_sop_minimum_state.sql` setelah skrip divisi; pastikan tiga kolom SOP dan indeks terbentuk tanpa mengubah data lama. **Belum diuji**
+- [ ] DB-011 — Jalankan ulang skrip state SOP dan pastikan tidak gagal/menambah kolom atau indeks duplikat pada MariaDB versi target. **Belum diuji**
 
 ## B. Manajemen user, role, dan divisi
 
@@ -71,6 +73,7 @@ Dokumen induk untuk seluruh pengujian perubahan PENDIS. Pengujian ditunda sampai
 - [ ] SOP-009 — Titik persetujuan, paraf, pengesahan, dan tanda tangan tidak diasumsikan digital jika SOP/keputusan bisnis belum menetapkannya. **Belum diuji**
 - [ ] SOP-010 — Langkah manual atau eksternal tidak dicatat sebagai status PENDIS palsu; dokumen hasilnya dapat dilampirkan pada titik digital berikutnya jika diperlukan. **Belum diuji**
 - [ ] SOP-011 — Jenis pengajuan tambahan tidak otomatis menghasilkan SOP/workflow baru tanpa dasar SOP yang masuk ruang lingkup. **Belum diuji**
+- [ ] SOP-012 — Pengajuan non-SOP dan data lama dengan `sop_code` NULL tetap menggunakan workflow existing tanpa perubahan. **Belum diuji**
 
 ## F. Regresi workflow existing
 
@@ -97,6 +100,7 @@ Dokumen induk untuk seluruh pengujian perubahan PENDIS. Pengujian ditunda sampai
 - [ ] ACT-004 — Pengguna yang bukan penanggung jawab langkah aktif tidak dapat menjalankan aksi langkah tersebut. **Belum diuji**
 - [ ] ACT-005 — Perpindahan langkah mencatat pelaku dan aktivitas digital melalui tabel `history` existing tanpa membuat riwayat palsu untuk aktivitas offline/eksternal. **Belum diuji**
 - [ ] ACT-006 — Persetujuan/paraf/pengesahan eksternal hanya dicatat melalui dokumen hasil yang diunggah; aplikasi tidak mengklaim menyediakan tanda tangan elektronik. **Belum diuji**
+- [ ] ACT-007 — Penanggung jawab langkah aktif dapat berganti secara atomik saat langkah SOP berpindah; pengguna yang tidak ditugaskan tidak dapat mengambil alih tindakan. **Belum diuji**
 
 ## Riwayat Penambahan Checklist
 
@@ -127,3 +131,12 @@ Task yang selesai: menetapkan desain penugasan aktor SOP yang sederhana, tanpa r
 Task yang selesai: menyiapkan skrip SQL langsung untuk sembilan jenis pengajuan tambahan sebagai pilihan master, tanpa pemetaan workflow otomatis.
 - Tambahkan cakupan pengujian DB-008 dan DB-009.
 - SQL belum dieksekusi; semua skenario berstatus Belum diuji.
+
+
+### 12 Desember 2026 — Desain penyimpanan minimum enam SOP
+
+Task yang selesai: pemeriksaan struktur `submissions` dan `history` pada schema reference 09 Desember 2026, penetapan tiga kolom nullable untuk SOP statis, dan penyiapan SQL langsung.
+- Tambahkan skenario DB-010 dan DB-011 untuk struktur, kompatibilitas data lama, dan idempotensi SQL.
+- Tambahkan ACT-007 untuk konsistensi penanggung jawab saat perpindahan langkah.
+- Tambahkan SOP-012 untuk regresi pengajuan non-SOP/legacy.
+- SQL belum dieksekusi; semua skenario tetap Belum diuji.
