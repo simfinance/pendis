@@ -73,3 +73,16 @@
 - User mengonfirmasi data dalam dump masih dummy dan mengizinkan penyimpanannya di GitHub.
 - Waktu pencatatan: **12 Desember 2026, 08:00:36 WIB**.
 - Commit export database: `d308741ffaf9c4dc7dfb662897e64e1468569c31`.
+
+## 12 Desember 2026 — Tahap 2–4: Implementasi awal divisi dan manajemen role
+
+- Branch kerja dibuat dari `main`: `feature/division-access-sql`.
+- Instruksi database dikoreksi sesuai arahan user: **Laravel migration tidak digunakan**. Perubahan struktur disiapkan sebagai skrip SQL yang dieksekusi langsung pada MariaDB.
+- Skrip SQL: `machine/database/sql/2026-12-12_division_access.sql`. Skrip membuat master empat divisi dan menambahkan `users.id_divisi`, `submissions.id_divisi_tujuan), beserta indeks. Data pengajuan lama tetap NULL; tidak ada penetapan divisi otomatis.
+- Model User dan Submission diperbarui agar menerima atribut divisi dan unit tujuan.
+- Form manajemen user membaca daftar role langsung dari `menu_group`; role dan divisi dapat dipilih ketika membuat user. Tersedia juga endpoint dan modal admin untuk mengubah role/divisi akun yang sudah ada.
+- Validasi backend memastikan role berasal dari `menu_group`; akun selain Superadmin (ID 1 sesuai snapshot) wajib memiliki divisi. Pembuatan user menyimpan `role_id` eksplisit.
+- Form pengajuan menambahkan pilihan Divisi Tujuan, default mengikuti divisi akun jika tersedia. Unit Pemohon tetap terpisah.
+- WorkflowController mulai menerapkan pemeriksaan kepemilikan divisi pada daftar, detail, pemrosesan, perubahan status, dan endpoint dokumen internal. Queue internal dibatasi pada divisi akun; tracking publik tidak diubah.
+- Perubahan ini belum dinyatakan selesai: pemeriksaan sintaks, pengujian endpoint, review seluruh jalur akses, dan validasi form masih perlu dilakukan. Skrip SQL belum dieksekusi pada database produksi.
+- Waktu pencatatan: **12 Desember 2026, 08:00:36 WIB**.
