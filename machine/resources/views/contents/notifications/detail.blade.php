@@ -329,17 +329,17 @@
                                     @endif
 
 
-                                    @if(isset($submission->unit_pemohon))
+                                    @if(isset($submission->nama_divisi_pemohon) || isset($submission->unit_pemohon))
 
                                         <div class="col-md-6 mb-3">
 
                                             <div class="info-label">
-                                                Unit Pemohon
+                                                Divisi Pemohon
                                             </div>
 
                                             <div class="info-value">
 
-                                                {{ $submission->unit_pemohon ?: '-' }}
+                                                {{ $submission->nama_divisi_pemohon ?? $submission->unit_pemohon ?? '-' }}
 
                                             </div>
 
