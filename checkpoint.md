@@ -136,3 +136,21 @@
 - Keputusan yang belum boleh diasumsikan: target pengembalian Ortaker saat tidak memenuhi syarat; target cabang penolakan pemeriksaan MoU/PKS; pemetaan role menu_group aktual ke aktor SOP; serta apakah paraf/pengesahan dilakukan di PENDIS atau di luar sistem.
 - Pengujian ditunda sesuai instruksi. Checklist hanya berisi rencana skenario, belum ada hasil lulus/gagal.
 - Waktu pencatatan: **12 Desember 2026, 08:17:14 WIB**.
+
+
+## 12 Desember 2026 — Keputusan implementasi SOP hemat biaya
+
+- Arahan user: lanjut sesuai dokumen/keputusan teknis, dengan pendekatan proporsional untuk aplikasi beranggaran sekitar Rp2 juta; hindari kompleksitas yang tidak diperlukan.
+- Dipastikan pemisahan konsep: `menu_group` tetap untuk role/hak akses aplikasi. Jabatan/lane SOP bukan role aplikasi baru.
+- Aktor setiap langkah SOP ditetapkan kepada akun pengguna tertentu dalam divisi pemroses yang sesuai. Tidak dibuat role khusus Ketua Tim/Kasubtim/Sekretaris/Direktur, editor workflow, atau workflow engine dinamis.
+- Enam alur tetap statis dan eksplisit. Desain implementasi diarahkan menggunakan atribut minimum pada pengajuan dan tabel `history` existing bila memadai; tabel baru hanya dipertimbangkan jika skema aktual membuktikan perlu.
+- Persetujuan/paraf/pengesahan eksternal tidak dianggap sebagai tanda tangan elektronik PENDIS. Dokumen hasil diunggah pada checkpoint digital yang relevan. Aktivitas manual/eksternal tidak direkam sebagai aktivitas aplikasi palsu.
+- Dokumen diperbarui:
+  - `docs/PEMETAAN-ENAM-SOP-WORKFLOW.md`
+  - `docs/KEPUTUSAN-TEKNIS-PEMBATASAN-AKSES-DIVISI.md`
+  - `docs/URUTAN-PELAKSANAAN-KERJA-PENDIS.md`
+  - `docs/CHECKLIST-PENGUJIAN-PENDIS.md` (tambahan ACT-001 s.d. ACT-006).
+- Pekerjaan kode alur SOP belum dimulai pada task ini. Sebelum coding, pemetaan jenis layanan/pengajuan harus dipastikan dari data aktual agar enam SOP tidak terpicu oleh jenis pengajuan yang keliru. Export 09 Desember menunjukkan master layanan yang berpotensi terkait untuk Pustakawan/Penerjemah, Ortaker, dan Telaah SK; pemetaan MoU/PKS dan SKM tetap perlu dicocokkan secara hati-hati.
+- Tidak ada Laravel migration; setiap perubahan struktur tetap berupa SQL langsung. Tidak ada perubahan staging.
+- Pengujian tidak dijalankan sesuai instruksi. Semua skenario checklist tetap berstatus Belum diuji.
+- Waktu pencatatan: **12 Desember 2026, 08:21:01 WIB**.
