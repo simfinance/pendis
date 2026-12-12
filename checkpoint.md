@@ -86,3 +86,17 @@
 - WorkflowController mulai menerapkan pemeriksaan kepemilikan divisi pada daftar, detail, pemrosesan, perubahan status, dan endpoint dokumen internal. Queue internal dibatasi pada divisi akun; tracking publik tidak diubah.
 - Perubahan ini belum dinyatakan selesai: pemeriksaan sintaks, pengujian endpoint, review seluruh jalur akses, dan validasi form masih perlu dilakukan. Skrip SQL belum dieksekusi pada database produksi.
 - Waktu pencatatan: **12 Desember 2026, 08:00:36 WIB**.
+
+## 12 Desember 2026 — Pembaruan implementasi awal dan pemeriksaan statis
+
+- Seluruh perubahan dikerjakan pada branch `feature/division-access-sql`, dibuat dari `main`. Tidak ada perubahan pada staging.
+- Database tidak menggunakan Laravel migration. Berkas SQL langsung tersedia di `machine/database/sql/2026-12-12_division_access.sql`.
+- SQL menambahkan tabel master empat divisi, kolom `users.id_divisi`, kolom `submissions.id_divisi_tujuan`, dan indeks. Tidak ada data pengajuan lama yang diisi otomatis.
+- Form tambah user membaca role secara dinamis dari `menu_group`; role disimpan eksplisit ke `users.role_id`. Admin dapat mengubah role/divisi akun lama melalui modal manajemen user.
+- Form pengajuan memisahkan Unit Pemohon dan Divisi Tujuan. Default Divisi Tujuan mengikuti divisi akun, dan pilihan dipulihkan kembali setelah form di-reset.
+- Otorisasi divisi diterapkan di controller pada daftar antrean, daftar pengajuan internal, detail, perubahan status, empat aksi proses, preview/unduh dokumen, serta detail notifikasi internal. Tracking publik tidak diubah dan tetap lintas divisi.
+- Pemeriksaan statis dilakukan terhadap isi file dan jalur controller. Belum menjalankan PHP lint, PHPUnit, browser test, maupun uji database; tidak ada akses runtime aplikasi/database pada sesi ini.
+- Skrip SQL belum dieksekusi pada database. Lakukan backup database sebelum eksekusi.
+- Masih perlu: audit penuh seluruh endpoint dan file dokumen, penanganan admin untuk menetapkan divisi pengajuan lama yang masih aktif (unit tujuan NULL), pengujian regresi, serta pencocokan implementasi terhadap enam SOP.
+- Catatan penting: ID Superadmin diasumsikan 1 sesuai data export `menu_group`; pastikan data role tidak berubah sebelum deployment.
+- Waktu pembaruan: **12 Desember 2026, 08:06:27 WIB**.
