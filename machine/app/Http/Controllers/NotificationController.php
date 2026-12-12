@@ -71,7 +71,14 @@ class NotificationController extends Controller
         {
             $submission = Submission::select(
                     'submissions.*',
-                    DB::raw("master_divisi.nama_divisi AS nama_divisi_pemohon")
+                    DB::raw("master_divisi.nama_divisi AS nama_divisi_pemohon"),
+                    'workflow_config_steps.nama_tahapan'
+                )
+                ->leftJoin(
+                    'workflow_config_steps',
+                    'submissions.current_workflow_step_id',
+                    '=',
+                    'workflow_config_steps.id'
                 )
                 ->leftJoin(
                     'master_divisi',
