@@ -1386,7 +1386,7 @@
 
                     <div class="pc-filter-control">
 
-                        <select id="filterUnitKerja" class="form-control">
+                        <select id="filterDivisi" class="form-control">
 
                             <option value="">
 
@@ -1398,7 +1398,7 @@
 
                                 <option
                                     value="{{ $unit->id }}"
-                                    data-unit-name="{{ $unit->nama_divisi }}"
+                                    data-divisi-name="{{ $unit->nama_divisi }}"
                                     {{ isset($selectedDivisiId) && (string) $selectedDivisiId === (string) $unit->id ? 'selected' : '' }}
                                 >
 
@@ -2948,7 +2948,7 @@
         |--------------------------------------------------------------------------
         */
 
-        $('#filterUnitKerja').on(
+        $('#filterDivisi').on(
             'change',
             function () {
 
