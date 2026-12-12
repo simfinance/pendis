@@ -125,3 +125,14 @@
 
 - Perbandingan final setelah pembaruan checkpoint: **30 commit ahead, 0 commit behind** terhadap `main`; perubahan terbatas pada `machine/`, dokumen keputusan/urutan kerja, dan `checkpoint.md`. Folder staging tidak tersentuh.
 - Waktu pencatatan: **12 Desember 2026, 08:08:21 WIB**.
+
+## 12 Desember 2026 — Dokumen checklist pengujian dan pemetaan enam SOP
+
+- Dibuat `docs/CHECKLIST-PENGUJIAN-PENDIS.md` sebagai daftar induk pengujian. Semua skenario berstatus **Belum diuji**; tidak ada pengujian aplikasi yang dijalankan.
+- Checklist mengelompokkan pengujian database/SQL, manajemen user-role-divisi, divisi tujuan, pembatasan akses internal, enam SOP, regresi workflow existing, keamanan, dan UAT.
+- Aturan proyek ditambahkan: setiap task implementasi yang selesai wajib menambahkan butir skenario uji pada bagian Riwayat Penambahan Checklist. Pengujian baru dilaksanakan pada tahap akhir.
+- Dibuat `docs/PEMETAAN-ENAM-SOP-WORKFLOW.md` berdasarkan enam PDF dalam `SOP OKH.zip`. Pemetaan mencatat urutan kegiatan, pelaksana, durasi, output, cabang, dan gap terhadap workflow existing empat tahap.
+- Temuan utama: workflow existing Verifikasi OKH → Reviu Substansi → Legal Drafting → Approval Pimpinan tidak mewakili urutan enam SOP yang berisi 8–12 langkah. Workflow lama perlu dipertahankan untuk pengajuan existing/non-SOP; enam alur ruang lingkup memerlukan alur statis masing-masing, bukan engine generik.
+- Keputusan yang belum boleh diasumsikan: target pengembalian Ortaker saat tidak memenuhi syarat; target cabang penolakan pemeriksaan MoU/PKS; pemetaan role menu_group aktual ke aktor SOP; serta apakah paraf/pengesahan dilakukan di PENDIS atau di luar sistem.
+- Pengujian ditunda sesuai instruksi. Checklist hanya berisi rencana skenario, belum ada hasil lulus/gagal.
+- Waktu pencatatan: **12 Desember 2026, 08:17:14 WIB**.
