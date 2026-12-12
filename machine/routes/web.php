@@ -1,9 +1,9 @@
 <?php
 
-use App\MasterMenu;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\TrackingController;
-use App\Http\Controllers\SmtpConfigController;
+use App\\MasterMenu;
+use Illuminate\\Support\\Facades\\Route;
+use App\\Http\\Controllers\\TrackingController;
+use App\\Http\\Controllers\\SmtpConfigController;
 
 
 Route::view('/', 'landing-page')->name('landing-page');
@@ -53,7 +53,16 @@ $router->group(['prefix' => 'users',  'as' => 'users.'], function () use ($route
 
 });
 
-// Unit Kerja
+// Master Divisi
+$router->group(['prefix' => 'master-divisi', 'as' => 'master-divisi.'], function () use ($router){
+
+    Route::post("data", "MasterDivisiController@data")->name('data');
+    Route::post("submit", "MasterDivisiController@submit")->name('submit');
+    Route::post("detail", "MasterDivisiController@detail")->name('detail');
+    Route::post("destroy", "MasterDivisiController@destroy")->name('destroy');
+
+});
+
 // Master Layanan
 $router->group(['prefix' => 'master-layanan',  'as' => 'master-layanan.'], function () use ($router){
 
@@ -89,7 +98,7 @@ $router->group(['prefix' => 'workflow',  'as' => 'workflow.'], function () use (
 
     Route::get('/{id}/dokumen', "WorkflowController@document")->name('document');
     Route::get('/{id}/dokumen/download', "WorkflowController@downloadDocument")->name('document-download');
-    
+
 });
 
 // Menu
@@ -153,12 +162,12 @@ Route::middleware('auth')->group(function () {
 
 Route::get('getQR', function () {
 
-    \QrCode::size(500)
-    
+    \\QrCode::size(500)
+
     ->format('png')
-    
+
     ->generate('webnersolutions.com', storage_path('qrcode_'.strtotime(date("YmdHis")).'.png'));
-    
+
     return view('qr');
-    
+
     });
