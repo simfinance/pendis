@@ -7,9 +7,15 @@
 
     <style>
 
+        .content-wrapper {
+            min-height: calc(100vh - 57px);
+            padding-bottom: 35px;
+        }
+
         .notification-detail-wrapper {
             max-width: 1000px;
             margin: 0 auto;
+            padding-bottom: 20px;
         }
 
         .notification-detail-card {
@@ -144,6 +150,8 @@
 
 
 @section('content')
+
+<div class="content-wrapper">
 
 <div class="content-header">
 
@@ -423,6 +431,8 @@
     </div>
 
 </section>
+
+</div>
 
 @stop
 
