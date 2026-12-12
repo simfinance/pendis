@@ -43,6 +43,7 @@ $router->group(['prefix' => 'users',  'as' => 'users.'], function () use ($route
 
     Route::post("data", "UserController@data")->name('data');
     Route::post("submit", "UserController@submit")->name('submit');
+    Route::post("update-access", "UserController@updateAccess")->name('update-access');
     Route::post("destroy", "UserController@destroy")->name('destroy');
     Route::post("change-password", "UserController@changePassword")->name('change-password');
 
