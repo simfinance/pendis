@@ -34,40 +34,40 @@ class HomeController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | Master Unit Kerja
+        | Master Divisi
         |--------------------------------------------------------------------------
         */
-        $unit_kerja = DB::table('master_unit_kerja')
+        $divisi = DB::table('master_divisi')
             ->where('is_deleted', 0)
-            ->orderBy('nama_unit_kerja', 'asc')
+            ->orderBy('nama_divisi', 'asc')
             ->get();
 
         /*
         |--------------------------------------------------------------------------
-        | Filter Unit Kerja
+        | Filter Divisi
         |--------------------------------------------------------------------------
         |
-        | submissions.unit_pemohon bertipe VARCHAR.
+        | submissions.divisi_pemohon_id bertipe VARCHAR.
         |
         | Karena data lama dapat tersimpan sebagai nama unit maupun ID,
         | filter dibuat dapat mencocokkan keduanya.
         |
         */
-        $selectedUnitKerjaId = $request->input('unit_kerja_id');
-        $selectedUnitKerjaName = null;
+        $selectedDivisiId = $request->input('divisi_id');
+        $selectedDivisiName = null;
 
         if (
-            $selectedUnitKerjaId !== null &&
-            $selectedUnitKerjaId !== '' &&
-            $selectedUnitKerjaId !== 'all'
+            $selectedDivisiId !== null &&
+            $selectedDivisiId !== '' &&
+            $selectedDivisiId !== 'all'
         ) {
-            $selectedUnitKerja = DB::table('master_unit_kerja')
-                ->where('id', $selectedUnitKerjaId)
+            $selectedDivisi = DB::table('master_divisi')
+                ->where('id', $selectedDivisiId)
                 ->where('is_deleted', 0)
                 ->first();
 
-            if ($selectedUnitKerja) {
-                $selectedUnitKerjaName = $selectedUnitKerja->nama_unit_kerja;
+            if ($selectedDivisi) {
+                $selectedDivisiName = $selectedDivisi->nama_divisi;
             }
         }
 
@@ -80,32 +80,32 @@ class HomeController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | Terapkan Filter Unit Kerja
+        | Terapkan Filter Divisi
         |--------------------------------------------------------------------------
         */
         if (
-            $selectedUnitKerjaName !== null &&
-            $selectedUnitKerjaId !== null
+            $selectedDivisiName !== null &&
+            $selectedDivisiId !== null
         ) {
             $baseQuery->where(function ($query) use (
-                $selectedUnitKerjaId,
-                $selectedUnitKerjaName
+                $selectedDivisiId,
+                $selectedDivisiName
             ) {
                 /*
-                 * Cocokkan dengan nama unit kerja.
+                 * Cocokkan dengan nama divisi.
                  * TRIM + LOWER agar tidak sensitif terhadap spasi/huruf.
                  */
                 $query->whereRaw(
-                    'LOWER(TRIM(submissions.unit_pemohon)) = LOWER(TRIM(?))',
-                    [$selectedUnitKerjaName]
+                    'LOWER(TRIM(submissions.divisi_pemohon_id)) = LOWER(TRIM(?))',
+                    [$selectedDivisiName]
                 );
 
                 /*
-                 * Antisipasi jika unit_pemohon menyimpan ID unit kerja.
+                 * Antisipasi jika divisi_pemohon_id menyimpan ID divisi.
                  */
                 $query->orWhere(
-                    'submissions.unit_pemohon',
-                    (string) $selectedUnitKerjaId
+                    'submissions.divisi_pemohon_id',
+                    (string) $selectedDivisiId
                 );
             });
         }
@@ -205,8 +205,8 @@ class HomeController extends Controller
                 'success' => true,
 
                 'filter' => [
-                    'unit_kerja_id'   => $selectedUnitKerjaId,
-                    'unit_kerja_name' => $selectedUnitKerjaName,
+                    'divisi_id'   => $selectedDivisiId,
+                    'divisi_name' => $selectedDivisiName,
                 ],
 
                 'summary' => [
@@ -247,9 +247,9 @@ class HomeController extends Controller
                 'workflow_persetujuan',
                 'workflow_selesai',
                 'pengajuan_terbaru',
-                'unit_kerja',
-                'selectedUnitKerjaId',
-                'selectedUnitKerjaName'
+                'divisi',
+                'selectedDivisiId',
+                'selectedDivisiName'
             )
         );
     }
