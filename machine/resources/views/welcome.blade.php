@@ -1359,7 +1359,7 @@
 
 
             {{-- =================================================
-                 FILTER UNIT KERJA
+                 FILTER DIVISI
                  ================================================= --}}
 
             <div class="pc-filter-card mb-4">
@@ -1372,13 +1372,13 @@
 
                             <i class="fas fa-filter mr-2"></i>
 
-                            Filter Unit Kerja
+                            Filter Divisi
 
                         </div>
 
                         <small class="text-muted">
 
-                            Pilih unit kerja untuk melihat data pengajuan
+                            Pilih divisi untuk melihat data pengajuan
 
                         </small>
 
@@ -1386,23 +1386,23 @@
 
                     <div class="pc-filter-control">
 
-                        <select id="filterUnitKerja" class="form-control">
+                        <select id="filterDivisi" class="form-control">
 
                             <option value="">
 
-                                Semua Unit Kerja
+                                Semua Divisi
 
                             </option>
 
-                            @foreach ($unit_kerja as $unit)
+                            @foreach ($divisi as $unit)
 
                                 <option
                                     value="{{ $unit->id }}"
-                                    data-unit-name="{{ $unit->nama_unit_kerja }}"
-                                    {{ isset($selectedUnitKerjaId) && (string) $selectedUnitKerjaId === (string) $unit->id ? 'selected' : '' }}
+                                    data-divisi-name="{{ $unit->nama_divisi }}"
+                                    {{ isset($selectedDivisiId) && (string) $selectedDivisiId === (string) $unit->id ? 'selected' : '' }}
                                 >
 
-                                    {{ $unit->nama_unit_kerja }}
+                                    {{ $unit->nama_divisi }}
 
                                 </option>
 
@@ -1787,385 +1787,99 @@
                 {{-- REPORT --}}
 
                 <div class="col-lg-7 mb-4">
-
                     <div class="pc-report-card">
-
                         <div class="pc-report-header">
-
                             <div class="pc-report-title">
-
                                 Ringkasan Laporan Proses
-
                             </div>
 
                             <div class="pc-report-subtitle">
-
-                                Distribusi pengajuan berdasarkan kondisi workflow
-
+                                Distribusi pengajuan berdasarkan tahapan konfigurasi workflow
                             </div>
-
                         </div>
 
+                        <div id="reportWorkflowSteps">
+                            @forelse($workflow_steps as $step)
+                                <div class="pc-report-row">
+                                    <div class="pc-report-left">
+                                        <div class="pc-report-icon">
+                                            <i class="fas fa-stream"></i>
+                                        </div>
 
-                        <div class="pc-report-row">
+                                        <div>
+                                            <div class="pc-report-name">
+                                                {{ $step->nama_tahapan }}
+                                            </div>
 
-                            <div class="pc-report-left">
-
-                                <div class="pc-report-icon">
-
-                                    <i class="fas fa-paper-plane"></i>
-
-                                </div>
-
-                                <div>
-
-                                    <div class="pc-report-name">
-
-                                        Pengajuan Baru
-
+                                            <div class="pc-report-description">
+                                                Pengajuan pada tahap ini
+                                            </div>
+                                        </div>
                                     </div>
 
+                                    <div class="pc-report-number">
+                                        <span id="reportWorkflowStepValue-{{ $step->id }}">
+                                            {{ $step->jumlah }}
+                                        </span>
+                                    </div>
+                                </div>
+                            @empty
+                                <div class="pc-report-row">
                                     <div class="pc-report-description">
-
-                                        Menunggu proses verifikasi
-
+                                        Belum ada tahapan workflow yang dikonfigurasi.
                                     </div>
-
                                 </div>
-
-                            </div>
-
-                            <div class="pc-report-number">
-
-                                <span id="reportPengajuanBaruValue">
-
-                                    {{ isset($workflow_pengajuan_baru) ? $workflow_pengajuan_baru : 0 }}
-
-                                </span>
-
-                            </div>
-
+                            @endforelse
                         </div>
-
-
-                        <div class="pc-report-row">
-
-                            <div class="pc-report-left">
-
-                                <div
-                                    class="pc-report-icon"
-                                    style="background:#ede9fe;color:#6d28d9;"
-                                >
-
-                                    <i class="fas fa-user-check"></i>
-
-                                </div>
-
-                                <div>
-
-                                    <div class="pc-report-name">
-
-                                        Verifikasi OKH
-
-                                    </div>
-
-                                    <div class="pc-report-description">
-
-                                        Pengajuan dalam tahap verifikasi
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                            <div class="pc-report-number">
-
-                                <span id="reportVerifikasiOkhValue">
-
-                                    {{ isset($workflow_verifikasi_okh) ? $workflow_verifikasi_okh : 0 }}
-
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="pc-report-row">
-
-                            <div class="pc-report-left">
-
-                                <div
-                                    class="pc-report-icon"
-                                    style="background:#cffafe;color:#0e7490;"
-                                >
-
-                                    <i class="fas fa-search"></i>
-
-                                </div>
-
-                                <div>
-
-                                    <div class="pc-report-name">
-
-                                        Reviu Substansi
-
-                                    </div>
-
-                                    <div class="pc-report-description">
-
-                                        Sedang dalam proses reviu
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                            <div class="pc-report-number">
-
-                                <span id="reportReviewValue">
-
-                                    {{ isset($workflow_review) ? $workflow_review : 0 }}
-
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="pc-report-row">
-
-                            <div class="pc-report-left">
-
-                                <div
-                                    class="pc-report-icon"
-                                    style="background:#dcfce7;color:#15803d;"
-                                >
-
-                                    <i class="fas fa-stamp"></i>
-
-                                </div>
-
-                                <div>
-
-                                    <div class="pc-report-name">
-
-                                        Persetujuan
-
-                                    </div>
-
-                                    <div class="pc-report-description">
-
-                                        Menunggu proses persetujuan
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                            <div class="pc-report-number">
-
-                                <span id="reportPersetujuanValue">
-
-                                    {{ isset($workflow_persetujuan) ? $workflow_persetujuan : 0 }}
-
-                                </span>
-
-                            </div>
-
-                        </div>
-
                     </div>
-
                 </div>
-
             </div>
-
 
             {{-- =================================================
                  WORKFLOW COMMAND CENTER
                  ================================================= --}}
 
             <div class="pc-section-header">
-
                 <div>
-
                     <div class="pc-section-title">
-
                         <i class="fas fa-project-diagram"></i>
-
                         Workflow Command Center
-
                     </div>
 
                     <div class="pc-section-caption">
-
-                        Posisi pengajuan pada setiap tahapan proses
-
+                        Posisi pengajuan pada tahapan yang telah dikonfigurasi
                     </div>
-
                 </div>
-
             </div>
 
-
             <div class="pc-workflow-card mb-4">
-
-                <div class="pc-workflow">
-
+                <div class="pc-workflow" id="workflowStepsContainer">
                     <div class="pc-workflow-line"></div>
 
+                    @forelse($workflow_steps as $step)
+                        <div class="pc-workflow-item">
+                            <div class="pc-workflow-node pc-node-blue">
+                                <i class="fas fa-stream"></i>
+                            </div>
 
-                    {{-- 1 --}}
+                            <div class="pc-workflow-title">
+                                {{ $step->nama_tahapan }}
+                            </div>
 
-                    <div class="pc-workflow-item">
-
-                        <div class="pc-workflow-node pc-node-blue">
-
-                            <i class="fas fa-paper-plane"></i>
-
-                        </div>
-
-                        <div class="pc-workflow-title">
-
-                            Pengajuan Baru
-
-                        </div>
-
-                        <span class="pc-workflow-count">
-
-                            <span id="workflowPengajuanBaruValue">
-
-                                {{ isset($workflow_pengajuan_baru) ? $workflow_pengajuan_baru : 0 }}
-
+                            <span class="pc-workflow-count">
+                                <span id="workflowStepValue-{{ $step->id }}">
+                                    {{ $step->jumlah }}
+                                </span>
                             </span>
-
-                        </span>
-
-                    </div>
-
-
-                    {{-- 2 --}}
-
-                    <div class="pc-workflow-item">
-
-                        <div class="pc-workflow-node pc-node-purple">
-
-                            <i class="fas fa-user-check"></i>
-
                         </div>
-
-                        <div class="pc-workflow-title">
-
-                            Verifikasi OKH
-
+                    @empty
+                        <div class="pc-workflow-item">
+                            <div class="pc-workflow-title">
+                                Belum ada tahapan workflow.
+                            </div>
                         </div>
-
-                        <span class="pc-workflow-count">
-
-                            <span id="workflowVerifikasiOkhValue">
-
-                                {{ isset($workflow_verifikasi_okh) ? $workflow_verifikasi_okh : 0 }}
-
-                            </span>
-
-                        </span>
-
-                    </div>
-
-
-                    {{-- 3 --}}
-
-                    <div class="pc-workflow-item">
-
-                        <div class="pc-workflow-node pc-node-cyan">
-
-                            <i class="fas fa-search"></i>
-
-                        </div>
-
-                        <div class="pc-workflow-title">
-
-                            Reviu Substansi
-
-                        </div>
-
-                        <span class="pc-workflow-count">
-
-                            <span id="workflowReviewValue">
-
-                                {{ isset($workflow_review) ? $workflow_review : 0 }}
-
-                            </span>
-
-                        </span>
-
-                    </div>
-
-
-                    {{-- 4 --}}
-
-                    <div class="pc-workflow-item">
-
-                        <div class="pc-workflow-node pc-node-green">
-
-                            <i class="fas fa-stamp"></i>
-
-                        </div>
-
-                        <div class="pc-workflow-title">
-
-                            Persetujuan
-
-                        </div>
-
-                        <span class="pc-workflow-count">
-
-                            <span id="workflowPersetujuanValue">
-
-                                {{ isset($workflow_persetujuan) ? $workflow_persetujuan : 0 }}
-
-                            </span>
-
-                        </span>
-
-                    </div>
-
-
-                    {{-- 5 --}}
-
-                    <div class="pc-workflow-item d-none">
-
-                        <div class="pc-workflow-node pc-node-emerald">
-
-                            <i class="fas fa-check-double"></i>
-
-                        </div>
-
-                        <div class="pc-workflow-title">
-
-                            Selesai
-
-                        </div>
-
-                        <span class="pc-workflow-count">
-
-                            <span id="workflowSelesaiValue">
-
-                                {{ isset($workflow_selesai) ? $workflow_selesai : 0 }}
-
-                            </span>
-
-                        </span>
-
-                    </div>
-
+                    @endforelse
                 </div>
-
             </div>
 
 
@@ -2691,7 +2405,6 @@
                 items,
                 function (index, submission) {
 
-                console.log(submission)
 
                     const submissionId =
                         submission.id || '';
@@ -2795,7 +2508,66 @@
         |--------------------------------------------------------------------------
         */
 
-        function updateDashboard(response) {
+                    /*
+            |--------------------------------------------------------------------------
+            | Dynamic Workflow Steps
+            |--------------------------------------------------------------------------
+            */
+
+            function renderWorkflowSteps(steps)
+            {
+                let reportRows = '';
+                let workflowItems = '<div class="pc-workflow-line"></div>';
+
+                if (!Array.isArray(steps) || steps.length === 0)
+                {
+                    reportRows = '<div class="pc-report-row"><div class="pc-report-description">Belum ada tahapan workflow yang dikonfigurasi.</div></div>';
+                    workflowItems += '<div class="pc-workflow-item"><div class="pc-workflow-title">Belum ada tahapan workflow.</div></div>';
+                }
+                else
+                {
+                    $.each(steps, function (index, step)
+                    {
+                        const stepName = escapeHtml(step.nama_tahapan || 'Tahapan');
+                        const stepCount = numberValue(step.jumlah);
+                        const stepId = encodeURIComponent(step.id);
+
+                        reportRows += `
+                            <div class="pc-report-row">
+                                <div class="pc-report-left">
+                                    <div class="pc-report-icon">
+                                        <i class="fas fa-stream"></i>
+                                    </div>
+                                    <div>
+                                        <div class="pc-report-name">${stepName}</div>
+                                        <div class="pc-report-description">Pengajuan pada tahap ini</div>
+                                    </div>
+                                </div>
+                                <div class="pc-report-number">
+                                    <span id="reportWorkflowStepValue-${stepId}">${stepCount}</span>
+                                </div>
+                            </div>
+                        `;
+
+                        workflowItems += `
+                            <div class="pc-workflow-item">
+                                <div class="pc-workflow-node pc-node-blue">
+                                    <i class="fas fa-stream"></i>
+                                </div>
+                                <div class="pc-workflow-title">${stepName}</div>
+                                <span class="pc-workflow-count">
+                                    <span id="workflowStepValue-${stepId}">${stepCount}</span>
+                                </span>
+                            </div>
+                        `;
+                    });
+                }
+
+                $('#reportWorkflowSteps').html(reportRows);
+                $('#workflowStepsContainer').html(workflowItems);
+            }
+
+function updateDashboard(response) {
 
             if (
                 !response ||
@@ -2845,80 +2617,7 @@
             $('#totalSelesaiValue')
                 .text(totalSelesai);
 
-            /*
-            |--------------------------------------------------------------------------
-            | Report
-            |--------------------------------------------------------------------------
-            */
-
-            $('#reportPengajuanBaruValue')
-                .text(
-                    numberValue(
-                        workflow.pengajuan_baru
-                    )
-                );
-
-            $('#reportVerifikasiOkhValue')
-                .text(
-                    numberValue(
-                        workflow.verifikasi_okh
-                    )
-                );
-
-            $('#reportReviewValue')
-                .text(
-                    numberValue(
-                        workflow.review
-                    )
-                );
-
-            $('#reportPersetujuanValue')
-                .text(
-                    numberValue(
-                        workflow.persetujuan
-                    )
-                );
-
-            /*
-            |--------------------------------------------------------------------------
-            | Workflow
-            |--------------------------------------------------------------------------
-            */
-
-            $('#workflowPengajuanBaruValue')
-                .text(
-                    numberValue(
-                        workflow.pengajuan_baru
-                    )
-                );
-
-            $('#workflowVerifikasiOkhValue')
-                .text(
-                    numberValue(
-                        workflow.verifikasi_okh
-                    )
-                );
-
-            $('#workflowReviewValue')
-                .text(
-                    numberValue(
-                        workflow.review
-                    )
-                );
-
-            $('#workflowPersetujuanValue')
-                .text(
-                    numberValue(
-                        workflow.persetujuan
-                    )
-                );
-
-            $('#workflowSelesaiValue')
-                .text(
-                    numberValue(
-                        workflow.selesai
-                    )
-                );
+            renderWorkflowSteps(workflow.steps || []);
 
             /*
             |--------------------------------------------------------------------------
@@ -2944,24 +2643,24 @@
 
         /*
         |--------------------------------------------------------------------------
-        | FILTER UNIT KERJA
+        | FILTER DIVISI
         |--------------------------------------------------------------------------
         */
 
-        $('#filterUnitKerja').on(
+        $('#filterDivisi').on(
             'change',
             function () {
 
                 const $select =
                     $(this);
 
-                const unitId =
+                const divisiId =
                     $select.val();
 
-                const unitName =
+                const divisiName =
                     $select
                         .find(':selected')
-                        .data('unit-name') || '';
+                        .data('divisi-name') || '';
 
                 /*
                 |--------------------------------------------------------------------------
@@ -3008,11 +2707,11 @@
 
                     data: {
 
-                        unit_kerja_id:
-                            unitId,
+                        divisi_id:
+                            divisiId,
 
-                        unit_kerja_name:
-                            unitName
+                        divisi_name:
+                            divisiName
 
                     },
 

@@ -1,182 +1,160 @@
 <?php
 
-/* ================================================================
- | FILE 1
- | app/Http/Controllers/HomeController.php
- * ================================================================ */
-
 namespace App\Http\Controllers;
 
 use App\Submission;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class HomeController extends Controller
 {
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
     public function __construct()
     {
         $this->middleware('auth');
     }
 
-    /**
-     * Show the application dashboard.
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
     public function index(Request $request)
     {
         $title = 'Dashboard';
+        $user = Auth::user();
 
-        /*
-        |--------------------------------------------------------------------------
-        | Master Unit Kerja
-        |--------------------------------------------------------------------------
-        */
-        $unit_kerja = DB::table('master_unit_kerja')
-            ->where('is_deleted', 0)
-            ->orderBy('nama_unit_kerja', 'asc')
-            ->get();
+        $divisiQuery = DB::table('master_divisi')
+            ->orderBy('nama_divisi', 'asc');
 
-        /*
-        |--------------------------------------------------------------------------
-        | Filter Unit Kerja
-        |--------------------------------------------------------------------------
-        |
-        | submissions.unit_pemohon bertipe VARCHAR.
-        |
-        | Karena data lama dapat tersimpan sebagai nama unit maupun ID,
-        | filter dibuat dapat mencocokkan keduanya.
-        |
-        */
-        $selectedUnitKerjaId = $request->input('unit_kerja_id');
-        $selectedUnitKerjaName = null;
+        $selectedDivisiId = $request->input('divisi_id');
 
-        if (
-            $selectedUnitKerjaId !== null &&
-            $selectedUnitKerjaId !== '' &&
-            $selectedUnitKerjaId !== 'all'
-        ) {
-            $selectedUnitKerja = DB::table('master_unit_kerja')
-                ->where('id', $selectedUnitKerjaId)
-                ->where('is_deleted', 0)
-                ->first();
-
-            if ($selectedUnitKerja) {
-                $selectedUnitKerjaName = $selectedUnitKerja->nama_unit_kerja;
-            }
+        if ((int) $user->role_id !== 1)
+        {
+            $selectedDivisiId = $user->id_divisi;
+            $divisiQuery->where('id', $user->id_divisi);
+        }
+        elseif (
+            $selectedDivisiId === null ||
+            $selectedDivisiId === '' ||
+            $selectedDivisiId === 'all'
+        )
+        {
+            $selectedDivisiId = 'all';
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | Base Query
-        |--------------------------------------------------------------------------
-        */
+        $divisi = $divisiQuery->get();
+        $selectedDivisiName = null;
+
+        if ($selectedDivisiId !== null && $selectedDivisiId !== '' && $selectedDivisiId !== 'all')
+        {
+            $selectedDivisiName = DB::table('master_divisi')
+                ->where('id', $selectedDivisiId)
+                ->value('nama_divisi');
+        }
+
         $baseQuery = Submission::query();
 
-        /*
-        |--------------------------------------------------------------------------
-        | Terapkan Filter Unit Kerja
-        |--------------------------------------------------------------------------
-        */
-        if (
-            $selectedUnitKerjaName !== null &&
-            $selectedUnitKerjaId !== null
-        ) {
-            $baseQuery->where(function ($query) use (
-                $selectedUnitKerjaId,
-                $selectedUnitKerjaName
-            ) {
-                /*
-                 * Cocokkan dengan nama unit kerja.
-                 * TRIM + LOWER agar tidak sensitif terhadap spasi/huruf.
-                 */
-                $query->whereRaw(
-                    'LOWER(TRIM(submissions.unit_pemohon)) = LOWER(TRIM(?))',
-                    [$selectedUnitKerjaName]
-                );
-
-                /*
-                 * Antisipasi jika unit_pemohon menyimpan ID unit kerja.
-                 */
-                $query->orWhere(
-                    'submissions.unit_pemohon',
-                    (string) $selectedUnitKerjaId
-                );
-            });
+        if ((int) $user->role_id !== 1)
+        {
+            if (!empty($user->id_divisi))
+            {
+                $baseQuery->where('submissions.divisi_pemohon_id', $user->id_divisi);
+            }
+            else
+            {
+                $baseQuery->where('submissions.created_by', $user->id);
+            }
+        }
+        elseif ($selectedDivisiId !== 'all')
+        {
+            $baseQuery->where('submissions.divisi_pemohon_id', $selectedDivisiId);
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | Dashboard Summary
-        |--------------------------------------------------------------------------
-        */
+        $total_pengajuan = (clone $baseQuery)->count();
+
         $total_proses = (clone $baseQuery)
-            ->whereIn('status', [1, 2, 3])
+            ->where('submission_state', 'in_progress')
             ->count();
 
         $total_selesai = (clone $baseQuery)
-            ->where('status', '>', 3)
+            ->where('submission_state', 'completed')
             ->count();
 
-        $total_pengajuan = (clone $baseQuery)
-            ->where('status', '>', 0)
+        $total_ditolak = (clone $baseQuery)
+            ->where('submission_state', 'rejected')
             ->count();
 
-        /*
-        |--------------------------------------------------------------------------
-        | Workflow
-        |--------------------------------------------------------------------------
-        |
-        | Legal Drafting sengaja dihapus.
-        |--------------------------------------------------------------------------
-        */
-        $workflow_draft = (clone $baseQuery)
-            ->where('status', 0)
-            ->count();
+        $workflowStepsQuery = DB::table('workflow_config_steps')
+            ->join(
+                'workflow_configs',
+                'workflow_config_steps.workflow_config_id',
+                '=',
+                'workflow_configs.id'
+            )
+            ->leftJoin('submissions', function ($join) use ($selectedDivisiId, $user)
+            {
+                $join->on(
+                    'submissions.current_workflow_step_id',
+                    '=',
+                    'workflow_config_steps.id'
+                )
+                    ->where('submissions.submission_state', 'in_progress');
 
-        $workflow_pengajuan_baru = (clone $baseQuery)
-            ->where('status', 1)
-            ->count();
+                if ((int) $user->role_id !== 1 && !empty($user->id_divisi))
+                {
+                    $join->where('submissions.divisi_pemohon_id', $user->id_divisi);
+                }
+                elseif ((int) $user->role_id === 1 && $selectedDivisiId !== 'all')
+                {
+                    $join->where('submissions.divisi_pemohon_id', $selectedDivisiId);
+                }
+                elseif ((int) $user->role_id !== 1)
+                {
+                    $join->where('submissions.created_by', $user->id);
+                }
+            })
+            ->select(
+                'workflow_config_steps.id',
+                'workflow_config_steps.nama_tahapan',
+                'workflow_config_steps.urutan',
+                DB::raw('COUNT(submissions.id) AS jumlah')
+            )
+            ->groupBy(
+                'workflow_config_steps.id',
+                'workflow_config_steps.nama_tahapan',
+                'workflow_config_steps.urutan'
+            )
+            ->orderBy('workflow_config_steps.urutan');
 
-        $workflow_verifikasi_okh = (clone $baseQuery)
-            ->where('status', 2)
-            ->count();
+        if ((int) $user->role_id !== 1 && !empty($user->id_divisi))
+        {
+            $workflowStepsQuery->where('workflow_configs.division_id', $user->id_divisi);
+        }
+        elseif ((int) $user->role_id === 1 && $selectedDivisiId !== 'all')
+        {
+            $workflowStepsQuery->where('workflow_configs.division_id', $selectedDivisiId);
+        }
+        elseif ((int) $user->role_id !== 1)
+        {
+            $workflowStepsQuery->whereExists(function ($query) use ($user)
+            {
+                $query->select(DB::raw(1))
+                    ->from('submissions')
+                    ->whereColumn('submissions.workflow_config_id', 'workflow_configs.id')
+                    ->where('submissions.created_by', $user->id);
+            });
+        }
 
-        $workflow_review = (clone $baseQuery)
-            ->where('status', 3)
-            ->count();
+        $workflow_steps = $workflowStepsQuery->get();
 
-        $workflow_persetujuan = (clone $baseQuery)
-            ->where('status', 4)
-            ->count();
-
-        $workflow_selesai = (clone $baseQuery)
-            ->where('status', 4)
-            ->count();
-
-        /*
-        |--------------------------------------------------------------------------
-        | Pengajuan Terbaru
-        |--------------------------------------------------------------------------
-        */
         $pengajuan_terbaru = (clone $baseQuery)
             ->select(
                 'submissions.*',
-                'submissions.id as id',
-                'master_status.color as color',
-                'master_status.nama_status as nama_status',
-                'master_jenis_dokumen.nama_dokumen as nama_dokumen'
+                'master_jenis_dokumen.nama_dokumen',
+                DB::raw("COALESCE(workflow_config_steps.nama_tahapan, CASE WHEN submissions.submission_state = 'completed' THEN 'Selesai' WHEN submissions.submission_state = 'rejected' THEN 'Ditolak' ELSE 'Dalam Proses' END) AS nama_status"),
+                DB::raw("CASE WHEN submissions.submission_state = 'completed' THEN '#198754' WHEN submissions.submission_state = 'rejected' THEN '#dc3545' ELSE '#0c6b3f' END AS color")
             )
             ->leftJoin(
-                'master_status',
-                'submissions.status',
+                'workflow_config_steps',
+                'submissions.current_workflow_step_id',
                 '=',
-                'master_status.id'
+                'workflow_config_steps.id'
             )
             ->leftJoin(
                 'master_jenis_dokumen',
@@ -184,73 +162,42 @@ class HomeController extends Controller
                 '=',
                 'master_jenis_dokumen.id'
             )
-            ->where('submissions.status', '>', 0)
-            ->orderBy('submissions.created_at', 'desc')
+            ->orderByDesc('submissions.created_at')
             ->limit(10)
             ->get();
 
-        /*
-        |--------------------------------------------------------------------------
-        | AJAX
-        |--------------------------------------------------------------------------
-        |
-        | Tidak redirect.
-        | Tidak mengubah address bar.
-        | Response berupa JSON.
-        |--------------------------------------------------------------------------
-        */
-        if ($request->ajax()) {
-
+        if ($request->ajax())
+        {
             return response()->json([
                 'success' => true,
-
                 'filter' => [
-                    'unit_kerja_id'   => $selectedUnitKerjaId,
-                    'unit_kerja_name' => $selectedUnitKerjaName,
+                    'divisi_id' => $selectedDivisiId,
+                    'divisi_name' => $selectedDivisiName,
                 ],
-
                 'summary' => [
                     'total_pengajuan' => $total_pengajuan,
-                    'total_proses'    => $total_proses,
-                    'total_selesai'   => $total_selesai,
+                    'total_proses' => $total_proses,
+                    'total_selesai' => $total_selesai,
+                    'total_ditolak' => $total_ditolak,
                 ],
-
                 'workflow' => [
-                    'draft'          => $workflow_draft,
-                    'pengajuan_baru' => $workflow_pengajuan_baru,
-                    'verifikasi_okh' => $workflow_verifikasi_okh,
-                    'review'         => $workflow_review,
-                    'persetujuan'    => $workflow_persetujuan,
-                    'selesai'        => $workflow_selesai,
+                    'steps' => $workflow_steps,
                 ],
-
                 'pengajuan_terbaru' => $pengajuan_terbaru,
             ]);
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | Normal Page Load
-        |--------------------------------------------------------------------------
-        */
-        return view(
-            'welcome',
-            compact(
-                'title',
-                'total_pengajuan',
-                'total_proses',
-                'total_selesai',
-                'workflow_draft',
-                'workflow_pengajuan_baru',
-                'workflow_verifikasi_okh',
-                'workflow_review',
-                'workflow_persetujuan',
-                'workflow_selesai',
-                'pengajuan_terbaru',
-                'unit_kerja',
-                'selectedUnitKerjaId',
-                'selectedUnitKerjaName'
-            )
-        );
+        return view('welcome', compact(
+            'title',
+            'total_pengajuan',
+            'total_proses',
+            'total_selesai',
+            'total_ditolak',
+            'workflow_steps',
+            'pengajuan_terbaru',
+            'divisi',
+            'selectedDivisiId',
+            'selectedDivisiName'
+        ));
     }
 }

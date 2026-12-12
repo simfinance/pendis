@@ -54,15 +54,7 @@ class SystemController extends Controller
         $workflowConfig = null;
         $workflowSteps = [
             [
-                'nama' => 'Pengajuan',
-                'menu_group_id' => ''
-            ],
-            [
-                'nama' => 'Pengecekan Data',
-                'menu_group_id' => ''
-            ],
-            [
-                'nama' => 'Approval Pimpinan',
+                'nama' => '',
                 'menu_group_id' => ''
             ]
         ];
@@ -193,7 +185,22 @@ class SystemController extends Controller
 
             $now = now();
 
-            if ($config) {
+            if ($config)
+            {
+                $hasSubmissions = DB::table('submissions')
+                    ->where('workflow_config_id', $config->id)
+                    ->exists();
+
+                if ($hasSubmissions)
+                {
+                    DB::rollBack();
+
+                    return response()->json([
+                        'status' => 'error',
+                        'message' => 'Konfigurasi tidak dapat diubah karena sudah digunakan oleh pengajuan. Tahapan yang sudah dipakai dipertahankan agar riwayat pengajuan tidak berubah.'
+                    ], 422);
+                }
+
                 DB::table('workflow_configs')
                     ->where('id', $config->id)
                     ->update([

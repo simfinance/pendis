@@ -66,7 +66,7 @@
                                 </div>
 
                                 <div class="col-md-4 text-right">
-                                    <span class="px-3 py-2 font-weight-bolder" style="color:{{ getNamaStatus($submission->status, "color") }}; background-color: {{ getNamaStatus($submission->status, "color") }}20; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">{{ getNamaStatus($submission->status, "nama_status") }}</span>
+                                    <span class="px-3 py-2 font-weight-bolder" style="color:{{ $submission->submission_state === 'completed' ? '#198754' : ($submission->submission_state === 'rejected' ? '#dc3545' : '#0c6b3f') }}; background-color: {{ $submission->submission_state === 'completed' ? '#198754' : ($submission->submission_state === 'rejected' ? '#dc3545' : '#0c6b3f') }}20; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">{{ $submission->submission_state === 'completed' ? 'Selesai' : ($submission->submission_state === 'rejected' ? 'Ditolak' : ($currentStep->nama_tahapan ?? 'Dalam Proses')) }}</span>
 
                                 </div>
 
@@ -161,7 +161,7 @@
                                         </label>
 
                                         <div>
-                                            {{ $submission->nama_mitra ?: '-' }}
+                                            {{ $submission->nama_pemohon ?: '-' }}
                                         </div>
 
                                     </div>
@@ -178,7 +178,7 @@
                                         </label>
 
                                         <div>
-                                            {{ $submission->email_mitra ?: '-' }}
+                                            {{ $submission->email_pemohon ?: '-' }}
                                         </div>
 
                                     </div>
@@ -186,17 +186,17 @@
                                 </div>
 
 
-                                {{-- Unit Pemohon --}}
+                                {{-- Divisi Pemohon --}}
                                 <div class="col-md-4">
 
                                     <div class="form-group">
 
                                         <label class="text-muted">
-                                            Unit Pemohon
+                                            Divisi Pemohon
                                         </label>
 
                                         <div>
-                                            {{ $submission->nama_unit_kerja ?? $submission->unit_pemohon }}
+                                            {{ $submission->nama_divisi_pemohon ?? $submission->nama_divisi_pemohon }}
                                         </div>
 
                                     </div>
@@ -239,6 +239,116 @@
                 </div>
 
                 <div class="col-md-8">
+                    @if($canEditSubmission)
+                    <div class="card card-warning card-outline">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-edit mr-2"></i>
+                                Perbaiki Pengajuan
+                            </h3>
+                        </div>
+
+                        <div class="card-body">
+                            <form id="formResubmitPengajuan" enctype="multipart/form-data">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="edit_jenis_layanan">Jenis Layanan</label>
+                                            <select name="jenis_layanan" id="edit_jenis_layanan" class="form-control" required>
+                                                @foreach($jenis_layanan as $layanan)
+                                                    <option value="{{ $layanan->id }}" {{ (int) $submission->id_master_layanan === (int) $layanan->id ? 'selected' : '' }}>
+                                                        {{ $layanan->nama_layanan }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="edit_service_type_id">Jenis Dokumen</label>
+                                            <select name="service_type_id" id="edit_service_type_id" class="form-control" required>
+                                                @foreach($jenis_dokumen as $dokumen)
+                                                    <option value="{{ $dokumen->id }}" {{ (int) $submission->jenis_dokumen === (int) $dokumen->id ? 'selected' : '' }}>
+                                                        {{ $dokumen->nama_dokumen }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="edit_submission_type">Tipe Pengajuan</label>
+                                            <select name="submission_type" id="edit_submission_type" class="form-control" required>
+                                                @foreach($jenis_pengajuan as $pengajuan)
+                                                    <option value="{{ $pengajuan->id }}" {{ (int) $submission->tipe_pengajuan === (int) $pengajuan->id ? 'selected' : '' }}>
+                                                        {{ $pengajuan->nama_pengajuan }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="edit_title">Judul Pengajuan</label>
+                                            <input type="text" name="title" id="edit_title" class="form-control" value="{{ $submission->judul }}" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="edit_nama_pemohon">Nama Pemohon</label>
+                                            <input type="text" name="nama_pemohon" id="edit_nama_pemohon" class="form-control" value="{{ $submission->nama_pemohon }}" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="edit_email_pemohon">Email Pemohon</label>
+                                            <input type="email" name="email_pemohon" id="edit_email_pemohon" class="form-control" value="{{ $submission->email_pemohon }}" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="edit_applicant_division_id">Divisi Pemohon</label>
+                                            <select name="applicant_division_id" id="edit_applicant_division_id" class="form-control" required>
+                                                @foreach($divisi as $divisiItem)
+                                                    <option value="{{ $divisiItem->id }}" {{ (int) $submission->divisi_pemohon_id === (int) $divisiItem->id ? 'selected' : '' }}>
+                                                        {{ $divisiItem->nama_divisi }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="edit_scope">Keterangan / Deskripsi</label>
+                                            <textarea name="scope" id="edit_scope" class="form-control" rows="4">{{ $submission->ruang_lingkup }}</textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="edit_document">Ganti Dokumen Awal (opsional)</label>
+                                            <input type="file" name="document" id="edit_document" class="form-control-file" accept=".pdf,.doc,.docx">
+                                            <small class="form-text text-muted">Kosongkan jika dokumen sebelumnya tetap digunakan.</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-paper-plane mr-1"></i>
+                                    Simpan Perbaikan & Ajukan Ulang
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    @endif
+
                     {{-- Dokumen --}}
                     <div class="card card-success card-outline">
 
@@ -278,14 +388,14 @@
 
                                     <div>
 
-                                        <a href="{{ route('workflow.document', $submission->id) }}"
+                                        <a href="{{ route('workflow.document', ['id' => $submission->id]) }}"
                                         target="_blank"
                                         class="btn btn-sm btn-danger">
                                             <i class="fas fa-eye mr-1"></i>
                                             Lihat Dokumen
                                         </a>
 
-                                        <a href="{{ route('workflow.document-download', $submission->id) }}"
+                                        <a href="{{ route('workflow.document-download', ['id' => $submission->id]) }}"
                                             class="btn btn-sm btn-success">
                                                 <i class="fas fa-download mr-1"></i>
                                                 Download
@@ -412,18 +522,7 @@
 
                             </a>
 
-                            @if($submission->status == 0)
 
-                                <button type="button"
-                                        class="btn btn-success float-right"
-                                        onclick="submitPengajuan({{ $submission->id }})">
-
-                                    <i class="fas fa-paper-plane mr-1"></i>
-                                    Kirim Pengajuan
-
-                                </button>
-
-                            @endif
 
                         </div>
 
@@ -444,61 +543,50 @@
 
 
 @section('footer')
+    @if($canEditSubmission)
+    <script>
+        $('#formResubmitPengajuan').on('submit', function(event)
+        {
+            event.preventDefault();
 
-@endsection
+            const formData = new FormData(this);
 
+            $.ajax({
+                url: "{{ route('workflow.resubmit-pengajuan', $submission->id) }}",
+                type: "POST",
+                data: formData,
+                processData: false,
+                contentType: false,
+                headers: {
+                    'X-CSRF-TOKEN': "{{ csrf_token() }}"
+                },
+                success: function(response)
+                {
+                    Toast.fire({
+                        icon: response.status,
+                        title: response.message
+                    });
 
-@section('js')
-
-<script>
-
-    function submitPengajuan(id)
-    {
-        Swal.fire({
-            title: 'Kirim Pengajuan?',
-            text: 'Pengajuan akan dikirim untuk diproses.',
-            icon: 'question',
-            showCancelButton: true,
-            confirmButtonText: 'Ya, Kirim',
-            cancelButtonText: 'Batal'
-        }).then((result) => {
-
-            if (result.isConfirmed)
-            {
-                $.post(
-                    '{{ route('workflow.update-status') }}',
+                    if (response.status === 'success')
                     {
-                        id: id,
-                        status: 1,
-                        _token: '{{ csrf_token() }}'
-                    },
-                    function(response)
-                    {
-                        if (response.status === 'success')
-                        {
-                            Toast.fire({
-                                icon: 'success',
-                                title: response.message
-                            });
-
-                            setTimeout(function() {
-                                location.reload();
-                            }, 1000);
-                        }
-                        else
-                        {
-                            Toast.fire({
-                                icon: 'error',
-                                title: response.message
-                            });
-                        }
+                        window.location.reload();
                     }
-                );
-            }
+                },
+                error: function(xhr)
+                {
+                    const message = xhr.responseJSON && xhr.responseJSON.message
+                        ? xhr.responseJSON.message
+                        : 'Gagal menyimpan perbaikan pengajuan.';
 
+                    Toast.fire({
+                        icon: 'error',
+                        title: message
+                    });
+                }
+            });
         });
-    }
-
-</script>
-
+    </script>
+    @endif
 @endsection
+
+

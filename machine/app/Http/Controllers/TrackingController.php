@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Submission;
 use App\History;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class TrackingController extends Controller
 {
@@ -26,31 +27,28 @@ class TrackingController extends Controller
 
         /*
          * Cari submission berdasarkan code atau judul.
-         * Join status menggunakan kolom status yang ada di tabel submissions.
-         * Unit kerja dihubungkan melalui unit_pemohon, karena kolom tersebut
-         * tersedia di submissions dan nama kolom master adalah nama_unit_kerja.
-         *
-         * Join unit kerja dibuat LEFT JOIN agar hasil tetap tampil jika
-         * unit_pemohon bukan ID master_unit_kerja.
+         * Status aktif diambil dari workflow_config_steps.
+         * Divisi pemohon dihubungkan melalui divisi_pemohon_id.
+         * Status pengajuan mengikuti tahap aktif dari konfigurasi workflow.
          */
         $submissions = Submission::query()
             ->select(
                 'submissions.*',
-                'master_status.nama_status as nama_status',
-                'master_status.deskripsi as deskripsi',
-                'master_unit_kerja.nama_unit_kerja as nama_unit_kerja'
+                DB::raw("COALESCE(workflow_config_steps.nama_tahapan, CASE WHEN submissions.submission_state = 'completed' THEN 'Selesai' WHEN submissions.submission_state = 'rejected' THEN 'Ditolak' ELSE 'Dalam Proses' END) AS nama_status"),
+                DB::raw("COALESCE(workflow_config_steps.nama_tahapan, CASE WHEN submissions.submission_state = 'completed' THEN 'Selesai' WHEN submissions.submission_state = 'rejected' THEN 'Ditolak' ELSE 'Dalam Proses' END) AS deskripsi"),
+                DB::raw("master_divisi.nama_divisi AS nama_divisi_pemohon")
             )
             ->leftJoin(
-                'master_status',
-                'submissions.status',
+                'workflow_config_steps',
+                'submissions.current_workflow_step_id',
                 '=',
-                'master_status.id'
+                'workflow_config_steps.id'
             )
             ->leftJoin(
-                'master_unit_kerja',
-                'submissions.unit_pemohon',
+                'master_divisi',
+                'submissions.divisi_pemohon_id',
                 '=',
-                'master_unit_kerja.id'
+                'master_divisi.id'
             )
             ->where(function ($query) use ($searchTerm) {
                 $query->where('submissions.code', 'like', '%' . $searchTerm . '%')

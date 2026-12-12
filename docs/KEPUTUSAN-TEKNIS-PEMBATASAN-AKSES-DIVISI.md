@@ -118,3 +118,39 @@ Aktivitas manual, aktivitas pada aplikasi eksternal, dan aktivitas yang tidak me
 ---
 
 Dokumen ini mencatat keputusan teknis dan batas implementasi. Dokumen ini bukan pernyataan bahwa perubahan kode telah selesai atau telah diuji.
+
+
+## Addendum keputusan — Satu sumber data divisi
+
+Tanggal: 12 Desember 2026
+
+Keputusan terbaru pengguna memperbarui ketentuan pemisahan data pada bagian sebelumnya:
+
+1. `master_divisi` menjadi satu-satunya master divisi yang digunakan fitur aplikasi.
+2. Tidak ada fitur aktif yang boleh membaca atau menulis ke `master_unit_kerja`.
+3. Form Pengajuan menggunakan `master_divisi` sebagai Divisi Pemohon.
+4. Jenis Layanan dan Divisi Pemohon pada form hanya ditampilkan jika pasangan `division_id` dan `master_layanan_id` tersedia di `workflow_configs`.
+5. Backend wajib memvalidasi pasangan konfigurasi yang sama sebelum menyimpan pengajuan.
+6. Data lama pada `submissions.unit_pemohon` dipertahankan sebagai teks historis. Nilai ID lama dikonversi menjadi nama unit sebelum tabel `master_unit_kerja` dihapus. Data lama tidak dipetakan secara asumtif ke salah satu dari empat divisi.
+7. Pengajuan baru menyimpan referensi divisi pada `submissions.divisi_pemohon_id`.
+8. Fitur master Unit Kerja, controller, model, route, view, dan entri menu navigasinya dihentikan. Setelah backup, aktifkan maintenance mode, jalankan skrip migrasi penggantian tabel, deploy kode baru, lalu nonaktifkan maintenance mode. Skrip menyalin nama unit lama ke teks historis sebelum menghapus `master_unit_kerja`.
+
+Addendum ini menjadi acuan terbaru dan menggantikan ketentuan sebelumnya yang menyatakan bahwa `master_unit_kerja` tetap menjadi master Unit Pemohon.
+
+
+## Addendum lanjutan — Workflow dinamis dan identitas pemohon
+
+Tanggal: 12 Desember 2026
+
+Keputusan terbaru pengguna memperbarui bagian workflow dan identitas pengajuan:
+
+1. `workflow_config_steps` menjadi satu-satunya sumber tahapan/status proses. Seluruh endpoint, daftar tugas, tampilan proses, dan transisi tahap statis diganti dengan alur generik berdasarkan urutan `urutan`.
+2. `menu_group_id` pada setiap tahap menentukan kelompok petugas. Penerima tugas harus cocok dengan kelompok pada `menu_akses.menu_group_id` dan divisi akun pada `users.id_divisi` yang sama dengan divisi pengajuan.
+3. Notifikasi aplikasi dikirim kepada penerima tugas yang cocok. Email hanya dikirim kepada penerima yang sama apabila konfigurasi SMTP berstatus aktif.
+4. Konfigurasi workflow yang telah dipakai pengajuan tidak boleh diubah/hapus agar referensi tahapan dan riwayat pengajuan tetap stabil. Pengelolaan versi konfigurasi baru belum termasuk implementasi sederhana saat ini.
+5. `master_status` dan kolom `submissions.status` dihentikan. Tahap aktif disimpan melalui `current_workflow_step_id`, konfigurasi yang dipakai melalui `workflow_config_id`, dan kondisi terminal melalui `submission_state`.
+6. `nama_mitra` diganti dengan `nama_pemohon`; `email_mitra` diganti dengan `email_pemohon`.
+7. `unit_pemohon` dinyatakan tidak digunakan lagi dan dihapus setelah seluruh referensi aplikasi diganti. Data pengajuan lama bersifat dummy sehingga tidak perlu dipertahankan pada kolom tersebut.
+8. Tabel dan tampilan tahap statis (verifikasi, reviu, legal drafting, approval) dihentikan. Tugas petugas ditampilkan melalui satu antrean workflow generik.
+
+Addendum ini menjadi keputusan terbaru untuk implementasi workflow dan menggantikan ketentuan terdahulu yang masih mempertahankan kolom `unit_pemohon` sebagai teks historis.

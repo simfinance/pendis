@@ -54,15 +54,6 @@ $router->group(['prefix' => 'users',  'as' => 'users.'], function () use ($route
 });
 
 // Unit Kerja
-$router->group(['prefix' => 'unit-kerja',  'as' => 'unit-kerja.'], function () use ($router){
-
-    Route::post("data", "UnitController@data")->name('data');
-    Route::post("submit", "UnitController@submit")->name('submit');
-    Route::post("detail", "UnitController@detail")->name('detail');
-    Route::post("destroy", "UnitController@destroy")->name('destroy');
-
-});
-
 // Master Layanan
 $router->group(['prefix' => 'master-layanan',  'as' => 'master-layanan.'], function () use ($router){
 
@@ -90,35 +81,14 @@ $router->group(['prefix' => 'workflow',  'as' => 'workflow.'], function () use (
 
     Route::post("data-pengajuan", "WorkflowController@dataPengajuan")->name('data-pengajuan');
     Route::post("submit-pengajuan", "WorkflowController@submitPengajuan")->name('submit-pengajuan');
-    Route::post("update-status", "WorkflowController@updateStatus")->name('update-status');
+    Route::post("/{id}/resubmit", "WorkflowController@resubmitPengajuan")->name('resubmit-pengajuan');
     Route::get("/{id}/detail-pengajuan", "WorkflowController@detailPengajuan")->name('detail-pengajuan');
-    
-    Route::post("data-verifikasi-okh", "WorkflowController@dataVerifikasiOKH")->name('data-verifikasi-okh');
-    Route::get("/{id}/proses-verifikasi-okh", "WorkflowController@viewVerifikasiPengajuan")->name('proses-verifikasi-okh');
-    Route::post('/verifikasi-okh/{id}/submit', "WorkflowController@submitVerifikasiOKH")->name('verifikasi-okh.submit');
-
-    Route::post("data-review-substansi", "WorkflowController@dataReviewSubstansi")->name('data-review-substansi');
-    Route::get("/{id}/proses-review-substansi", "WorkflowController@viewProsesReviewSubstansi")->name('proses-review-substansi');
-    Route::post('/review-substansi/{id}/submit', "WorkflowController@submitReviewSubstansi")->name('review-substansi.submit');
-
-    Route::post("data-legal-drafting", "WorkflowController@dataLegalDrafting")->name('data-legal-drafting');
-    Route::get("/{id}/proses-legal-drafting", "WorkflowController@viewProsesLegalDrafting")->name('proses-legal-drafting');
-    Route::post('/legal-drafting/{id}/submit', "WorkflowController@submitLegalDrafting")->name('legal-drafting.submit');
-
-    Route::post("data-approval-pimpinan", "WorkflowController@dataApprovalPimpinan")->name('data-approval-pimpinan');
-    Route::get("/{id}/proses-approval-pimpinan", "WorkflowController@viewProsesApprovalPimpinan")->name('proses-approval-pimpinan');
-    Route::post('/approval-pimpinan/{id}/submit', "WorkflowController@submitApprovalPimpinan")->name('approval-pimpinan.submit');
+    Route::post("data-steps", "WorkflowController@dataSteps")->name('steps.data');
+    Route::get("/steps/{id}", "WorkflowController@processStep")->name('steps.process');
+    Route::post("/steps/{id}/submit", "WorkflowController@submitStep")->name('steps.submit');
 
     Route::get('/{id}/dokumen', "WorkflowController@document")->name('document');
     Route::get('/{id}/dokumen/download', "WorkflowController@downloadDocument")->name('document-download');
-    Route::get('/{id}/dokumen-verifikasi', "WorkflowController@documentVerifikasi")->name('document-verifikasi');
-    Route::get('/{id}/dokumen-verifikasi/download', "WorkflowController@downloadDocumentVerifikasi")->name('document-verifikasi-download');
-    Route::get('/{id}/dokumen-review-substansi', "WorkflowController@documentReview")->name('document-review-substansi');
-    Route::get('/{id}/dokumen-review-substansi/download', "WorkflowController@downloadDocumentReview")->name('document-review-substansi-download');
-    Route::get('/{id}/dokumen-legal-drafting', "WorkflowController@documentLegalDrafting")->name('document-legal-drafting');
-    Route::get('/{id}/dokumen-legal-drafting/download', "WorkflowController@downloadDocumentLegalDrafting")->name('document-legal-drafting-download');
-    Route::get('/{id}/dokumen-approval-pimpinan', "WorkflowController@documentApproval")->name('document-approval-pimpinan');
-    Route::get('/{id}/dokumen-approval-pimpinan/download', "WorkflowController@downloadDocumentApproval")->name('document-approval-pimpinan-download');
     
 });
 

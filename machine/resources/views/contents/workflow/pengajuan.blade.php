@@ -50,11 +50,9 @@
                                             -- Pilih Status Pengajuan --
                                         </option>
 
-                                        @foreach($status as $stat)
-                                            <option value="{{$stat->id}}">
-                                                {{$stat->nama_status}}
-                                            </option>
-                                        @endforeach
+                                        <option value="in_progress">Dalam Proses</option>
+                                        <option value="completed">Selesai</option>
+                                        <option value="rejected">Ditolak</option>
 
                                     </select>
                                 </div>
@@ -81,18 +79,18 @@
                                 <div class="col-md-3">
                                     <select
                                         onchange="loadDataPengajuan()"
-                                        name="filter_unit"
-                                        id="filter_unit"
+                                        name="filter_divisi"
+                                        id="filter_divisi"
                                         class="form-control"
                                         required>
 
                                         <option value="none" disabled selected>
-                                            -- Pilih Unit Pemohon --
+                                            -- Pilih Divisi Pemohon --
                                         </option>
 
-                                        @foreach($unit as $div)
+                                        @foreach($divisi as $div)
                                             <option value="{{$div->id}}">
-                                                {{$div->nama_unit_kerja}}
+                                                {{$div->nama_divisi}}
                                             </option>
                                         @endforeach
 
@@ -159,9 +157,9 @@
 
             var status          = $('#filter_status').val()
             var jenis_dokumen   = $('#filter_jenis_dokumen').val()
-            var unit_pemohon    = $('#filter_unit').val()
+            var divisi_pemohon_id    = $('#filter_divisi').val()
 
-            $.post('{{ route('workflow.data-pengajuan') }}', {status, jenis_dokumen, unit_pemohon, _token: '{{csrf_token()}}'}, function(e){
+            $.post('{{ route('workflow.data-pengajuan') }}', {status, jenis_dokumen, divisi_pemohon_id, _token: '{{csrf_token()}}'}, function(e){
 
                 $("#data-pengajuan").DataTable().destroy();
 
@@ -178,7 +176,7 @@
                             { data: 'code', className:"text-center align-middle"},
                             { data: 'judul', className:"align-middle"},
                             { data: 'nama_dokumen', className:"align-middle text-center"},
-                            { data: 'nama_unit_kerja', className:"align-middle"},
+                            { data: 'nama_pemohon', className:"align-middle"},
                             { data: 'status_style', className:"align-middle text-center"},
                             { data: 'last_updated', className:"align-middle text-center"},
                             { data: 'btn', className:"align-middle text-center"},

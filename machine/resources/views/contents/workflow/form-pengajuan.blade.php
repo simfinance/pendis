@@ -67,7 +67,10 @@
 
                                         @foreach($jenis_layanan as $layanan)
 
-                                            <option value="{{ $layanan->id }}">
+                                            <option
+                                                value="{{ $layanan->id }}"
+                                                data-divisions="{{ implode(',', $workflowConfigMap[$layanan->id] ?? []) }}"
+                                            >
                                                 {{ $layanan->nama_layanan }}
                                             </option>
 
@@ -146,7 +149,7 @@
                                         class="form-control"
                                         required>
 
-                                        <option value="none" disabled selected>
+                                        <option value="" disabled selected>
                                             -- Pilih Tipe Pengajuan --
                                         </option>
 
@@ -204,17 +207,18 @@
 
                                 <div class="form-group">
 
-                                    <label for="partner_name">
+                                    <label for="nama_pemohon">
                                         Nama Pemohon/Pengusul
                                     </label>
 
 
                                     <input
                                         type="text"
-                                        name="partner_name"
-                                        id="partner_name"
+                                        name="nama_pemohon"
+                                        id="nama_pemohon"
                                         class="form-control"
-                                        placeholder="Nama pemohon/pengusul">
+                                        placeholder="Nama pemohon/pengusul"
+                                        required>
 
                                 </div>
 
@@ -224,17 +228,18 @@
 
                                 <div class="form-group">
 
-                                    <label for="partner_email">
+                                    <label for="email_pemohon">
                                         Email Pemohon/Pengusul
                                     </label>
 
 
                                     <input
                                         type="email"
-                                        name="partner_email"
-                                        id="partner_email"
+                                        name="email_pemohon"
+                                        id="email_pemohon"
                                         class="form-control"
-                                        placeholder="Email pemohon/pengusul">
+                                        placeholder="Email pemohon/pengusul"
+                                        required>
 
                                 </div>
 
@@ -242,16 +247,16 @@
 
 
                             {{-- ========================================= --}}
-                            {{-- UNIT PEMOHON --}}
+                            {{-- DIVISI PEMOHON --}}
                             {{-- ========================================= --}}
 
                             <div class="col-md-4">
 
                                 <div class="form-group">
 
-                                    <label for="applicant_unit_id">
+                                    <label for="applicant_division_id">
 
-                                        Unit Pemohon
+                                        Divisi Pemohon
 
                                         <span class="text-danger">*</span>
 
@@ -259,20 +264,20 @@
 
 
                                     <select
-                                        name="applicant_unit_id"
-                                        id="applicant_unit_id"
+                                        name="applicant_division_id"
+                                        id="applicant_division_id"
                                         class="form-control"
                                         required>
 
                                         <option value="none" disabled selected>
-                                            -- Pilih Unit Pemohon --
+                                            -- Pilih Divisi Pemohon --
                                         </option>
 
 
-                                        @foreach($unit as $div)
+                                        @foreach($divisi as $div)
 
                                             <option value="{{ $div->id }}">
-                                                {{ $div->nama_unit_kerja }}
+                                                {{ $div->nama_divisi }}
                                             </option>
 
                                         @endforeach
@@ -366,19 +371,8 @@
             <div class="modal-footer justify-content-between">
 
                 <button type="button"
-                        class="btn btn-danger"
-                        onclick="submitPengajuan(0)">
-
-                    <i class="fas fa-save"></i> &nbsp;
-
-                    Simpan Sebagai Draft
-
-                </button>
-
-
-                <button type="button"
                         class="btn btn-success"
-                        onclick="submitPengajuan(1)">
+                        onclick="submitPengajuan()">
 
                     <i class="fas fa-paper-plane"></i> &nbsp;
 
@@ -413,7 +407,7 @@
     // SUBMIT PENGAJUAN
     // =========================================================
 
-    function submitPengajuan(status)
+    function submitPengajuan()
     {
         let form = $('#formPengajuan')[0];
 
@@ -428,10 +422,6 @@
 
         // FormData akan mengambil seluruh input termasuk file
         let formData = new FormData(form);
-
-
-        // Tambahkan status berdasarkan tombol
-        formData.append('status', status);
 
 
         // Tampilkan loading overlay
@@ -770,6 +760,43 @@
 
 
 
+    const workflowConfigMap = @json($workflowConfigMap);
+
+    function filterApplicantDivisions()
+    {
+        const serviceId = $('#jenis_layanan').val();
+        const allowedDivisions = workflowConfigMap[serviceId] || [];
+
+        $('#applicant_division_id option').each(function()
+        {
+            if (!this.value)
+            {
+                return;
+            }
+
+            const isAllowed = allowedDivisions
+                .map(String)
+                .includes(String(this.value));
+
+            $(this).prop('disabled', !isAllowed);
+        });
+
+        const selectedDivision = $('#applicant_division_id').val();
+
+        if (
+            selectedDivision &&
+            !allowedDivisions.map(String).includes(String(selectedDivision))
+        )
+        {
+            $('#applicant_division_id')
+                .val(null)
+                .trigger('change');
+        }
+
+        $('#applicant_division_id').trigger('change.select2');
+    }
+
+
     // =========================================================
     // INIT SELECT2
     // =========================================================
@@ -831,18 +858,30 @@
 
 
         // =====================================================
-        // SELECT2 UNIT PEMOHON
+        // SELECT2 DIVISI PEMOHON
         // =====================================================
 
-        $('#applicant_unit_id').select2({
+        $('#applicant_division_id').select2({
 
             theme: 'bootstrap4',
 
             width: '100%',
 
+            placeholder: '-- Pilih Divisi Pemohon --',
+
+            allowClear: true,
+
             dropdownParent: $('#modal-form-pengajuan')
 
         });
+
+        $('#jenis_layanan').on('change', function()
+        {
+            filterApplicantDivisions();
+            loadDataDokumen();
+        });
+
+        filterApplicantDivisions();
 
     });
 
