@@ -1336,7 +1336,7 @@ class WorkflowController extends Controller
     public function downloadDocument($id)
     {
         $submission = Submission::findOrFail($id);
-            $this->authorizeDivisionAccess($submission);
+        $this->authorizeDivisionAccess($submission);
 
         if (!$submission->dokumen_awal) {
             abort(404);
@@ -1377,6 +1377,7 @@ class WorkflowController extends Controller
     public function downloadDocumentVerifikasi($id)
     {
         $submission = VerifikasiOkh::findOrFail($id);
+        $this->authorizeDivisionAccess(Submission::findOrFail($submission->id_submission));
 
         if (!$submission->lampiran) {
             abort(404);
@@ -1417,6 +1418,7 @@ class WorkflowController extends Controller
     public function downloadDocumentReview($id)
     {
         $submission = ReviewSubstansi::findOrFail($id);
+        $this->authorizeDivisionAccess(Submission::findOrFail($submission->id_submission));
 
         if (!$submission->lampiran) {
             abort(404);
@@ -1457,6 +1459,7 @@ class WorkflowController extends Controller
     public function downloadDocumentLegalDrafting($id)
     {
         $submission = LegalDrafting::findOrFail($id);
+        $this->authorizeDivisionAccess(Submission::findOrFail($submission->id_submission));
 
         if (!$submission->lampiran) {
             abort(404);
