@@ -759,10 +759,6 @@ class WorkflowController extends Controller
             $data->where('submissions.id_divisi_tujuan', Auth::user()->id_divisi ?: 0);
         }
 
-        if ((int) Auth::user()->role_id !== 1) {
-            $data->where('submissions.id_divisi_tujuan', Auth::user()->id_divisi ?: 0);
-        }
-
         if ($request->filled('status')) {
             $data->where(
                 'submissions.status',
@@ -837,6 +833,10 @@ class WorkflowController extends Controller
                 'master_unit_kerja.id'
             )
             ->where('submissions.status', 3);
+
+        if ((int) Auth::user()->role_id !== 1) {
+            $data->where('submissions.id_divisi_tujuan', Auth::user()->id_divisi ?: 0);
+        }
 
         if ($request->filled('status')) {
             $data->where(
