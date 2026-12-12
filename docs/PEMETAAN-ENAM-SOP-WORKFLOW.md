@@ -212,3 +212,16 @@ Enam PDF sumber berada di `SOP OKH.zip`:
 - `SOP Ortala 2026 PDF/17. SOP Pelaksanaan Survei Kepuasan Masyarakat (SKM).pdf`
 
 Pemetaan ini merupakan pembacaan dokumen sumber. Belum ada pengujian aplikasi yang dijalankan.
+
+
+## 9. Penerapan sebagai ticketing sederhana
+
+Keputusan terbaru menggantikan uraian implementasi role/lane per langkah pada bagian sebelumnya:
+
+- Satu pengajuan adalah satu tiket yang dimiliki satu divisi tujuan.
+- Hanya user aktif pada divisi tujuan yang boleh menangani tiket.
+- Eskalasi bergerak lurus mengikuti urutan aktivitas SOP; langkah SOP menjadi urutan tiket, bukan konfigurasi role/jabatan per langkah.
+- Approval dilakukan melalui aksi aplikasi pada titik yang ditetapkan SOP.
+- Pengembalian selalu kepada pemohon; setelah diajukan ulang, tiket kembali ke langkah pertama dan riwayat sebelumnya tetap tersimpan.
+- Tidak menggunakan `sop_required_role_id` atau service otorisasi role per langkah.
+- Detail kegiatan, output, dan perbedaan enam SOP pada Bagian 3 tetap menjadi acuan urutan eskalasi. Pemetaan jenis layanan/dokumen yang belum terbukti tetap tidak boleh ditebak.
