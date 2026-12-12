@@ -15,7 +15,7 @@ Dokumen ini merupakan urutan kerja implementasi berdasarkan keputusan teknis pad
 
 1. Ambil kondisi terbaru branch `main`.
 2. Inventarisasi struktur Laravel, route, controller, model, middleware, view, migration, dan konfigurasi yang terkait dengan pengguna, pengajuan, dokumen, riwayat, serta workflow.
-3. Periksa skema database aktual dan data yang sudah berjalan. Jangan mengasumsikan struktur hanya dari model atau dump yang belum tentu sama dengan database aktif.
+3. Periksa export database aktif dan data yang sudah berjalan. Untuk perubahan struktur, gunakan skrip SQL eksplisit dan jangan gunakan Laravel migration.
 4. Pastikan pemetaan role admin dan role petugas berdasarkan implementasi aktual.
 5. Catat endpoint yang menampilkan, mengubah, mengunduh, atau mengakses riwayat pengajuan.
 6. Cocokkan kebutuhan enam SOP dengan alur existing. Tandai hanya gap yang terbukti; jangan menambah tahap berdasarkan asumsi.
@@ -50,7 +50,7 @@ Dokumen ini merupakan urutan kerja implementasi berdasarkan keputusan teknis pad
 
 ## Tahap 4 — Unit tujuan pada pengajuan
 
-1. Rancang migration kompatibel untuk menambahkan unit tujuan pada pengajuan.
+1. Rancang skrip SQL kompatibel untuk menambahkan unit tujuan pada pengajuan. Jangan gunakan Laravel migration.
 2. Biarkan data pengajuan lama yang belum memiliki unit tujuan tetap null sampai ditetapkan secara sah.
 3. Tambahkan pilihan empat divisi pada form pengajuan.
 4. Isi nilai awal dari divisi akun pengguna yang sedang mengajukan, jika tersedia.
