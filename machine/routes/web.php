@@ -36,6 +36,9 @@ $router->group(['prefix' => 'system',  'as' => 'system.'], function () use ($rou
     Route::post('master-layanan', 'SystemController@masterLayanan')->name('master-layanan');
     Route::post('jenis-dokumen', 'SystemController@jenisDokumen')->name('jenis-dokumen');
     Route::get('workflow-config', 'SystemController@viewWorkflowConfig')->name('workflow-config');
+    Route::get('workflow-config/data', 'SystemController@viewWorkflowConfigs')->name('workflow-config.data');
+    Route::get('workflow-config/{id}/edit', 'SystemController@viewWorkflowConfig')->name('workflow-config.edit');
+    Route::post('workflow-config/save', 'SystemController@saveWorkflowConfig')->name('workflow-config.save');
 
 });
 
