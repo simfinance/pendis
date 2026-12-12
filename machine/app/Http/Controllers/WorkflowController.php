@@ -158,7 +158,17 @@ class WorkflowController extends Controller
 
         if ((int) Auth::user()->role_id !== 1)
         {
-            $query->where('submissions.created_by', Auth::id());
+            $user = Auth::user();
+
+            $query->where(function ($accessQuery) use ($user)
+            {
+                $accessQuery->where('submissions.created_by', $user->id);
+
+                if (!empty($user->id_divisi))
+                {
+                    $accessQuery->orWhere('submissions.divisi_pemohon_id', $user->id_divisi);
+                }
+            });
         }
 
         if ($request->filled('status') && $request->status !== 'none')
