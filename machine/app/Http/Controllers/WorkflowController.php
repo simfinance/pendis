@@ -621,6 +621,10 @@ class WorkflowController extends Controller
                 'title'     => 'Proses Sukses'
             ]);
         } catch (\Throwable $th) {
+            if ($th instanceof \Symfony\Component\HttpKernel\Exception\HttpException) {
+                throw $th;
+            }
+
             return response()->json([
                 'status'    => 'error',
                 'message'   => $th->getMessage(),
@@ -1051,6 +1055,10 @@ class WorkflowController extends Controller
         }
         catch (\Throwable $th)
         {
+            if ($th instanceof \Symfony\Component\HttpKernel\Exception\HttpException) {
+                throw $th;
+            }
+
             return response()->json([
                 'status'  => 'error',
                 'message' => $th->getMessage(),
@@ -1166,6 +1174,10 @@ class WorkflowController extends Controller
         }
         catch (\Throwable $th)
         {
+            if ($th instanceof \Symfony\Component\HttpKernel\Exception\HttpException) {
+                throw $th;
+            }
+
             return response()->json([
                 'status'  => 'error',
                 'message' => $th->getMessage(),
@@ -1253,6 +1265,10 @@ class WorkflowController extends Controller
         }
         catch (\Throwable $th)
         {
+            if ($th instanceof \Symfony\Component\HttpKernel\Exception\HttpException) {
+                throw $th;
+            }
+
             return response()->json([
                 'status'  => 'error',
                 'message' => $th->getMessage(),
@@ -1352,6 +1368,10 @@ class WorkflowController extends Controller
         }
         catch (\Throwable $th)
         {
+            if ($th instanceof \Symfony\Component\HttpKernel\Exception\HttpException) {
+                throw $th;
+            }
+
             return response()->json([
                 'status'  => 'error',
                 'message' => $th->getMessage(),
