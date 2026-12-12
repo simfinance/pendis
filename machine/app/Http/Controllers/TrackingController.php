@@ -36,7 +36,7 @@ class TrackingController extends Controller
                 'submissions.*',
                 'master_status.nama_status as nama_status',
                 'master_status.deskripsi as deskripsi',
-                DB::raw('COALESCE(master_divisi.nama_divisi, submissions.unit_pemohon) AS nama_divisi_pemohon')
+                DB::raw('COALESCE(master_divisi.nama_divisi, CONCAT(submissions.unit_pemohon, ' (data lama)')) AS nama_divisi_pemohon')
             )
             ->leftJoin(
                 'master_status',
