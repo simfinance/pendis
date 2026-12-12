@@ -81,6 +81,7 @@ $router->group(['prefix' => 'workflow',  'as' => 'workflow.'], function () use (
 
     Route::post("data-pengajuan", "WorkflowController@dataPengajuan")->name('data-pengajuan');
     Route::post("submit-pengajuan", "WorkflowController@submitPengajuan")->name('submit-pengajuan');
+    Route::post("/{id}/resubmit", "WorkflowController@resubmitPengajuan")->name('resubmit-pengajuan');
     Route::get("/{id}/detail-pengajuan", "WorkflowController@detailPengajuan")->name('detail-pengajuan');
     Route::post("data-steps", "WorkflowController@dataSteps")->name('steps.data');
     Route::get("/steps/{id}", "WorkflowController@processStep")->name('steps.process');
