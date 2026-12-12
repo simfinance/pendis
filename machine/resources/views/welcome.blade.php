@@ -1798,6 +1798,7 @@
                             </div>
                         </div>
 
+                        <div id="reportWorkflowSteps">
                         @forelse($workflow_steps as $step)
                             <div class="pc-report-row">
                                 <div class="pc-report-left">
@@ -1829,6 +1830,7 @@
                                 </div>
                             </div>
                         @endforelse
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1851,7 +1853,7 @@
             </div>
 
             <div class="pc-workflow-card mb-4">
-                <div class="pc-workflow">
+                <div class="pc-workflow" id="workflowStepsContainer">
                     <div class="pc-workflow-line"></div>
 
                     @forelse($workflow_steps as $step)
@@ -2403,7 +2405,6 @@
                 items,
                 function (index, submission) {
 
-                console.log(submission)
 
                     const submissionId =
                         submission.id || '';
@@ -2507,7 +2508,66 @@
         |--------------------------------------------------------------------------
         */
 
-        function updateDashboard(response) {
+                    /*
+            |--------------------------------------------------------------------------
+            | Dynamic Workflow Steps
+            |--------------------------------------------------------------------------
+            */
+
+            function renderWorkflowSteps(steps)
+            {
+                let reportRows = '';
+                let workflowItems = '<div class="pc-workflow-line"></div>';
+
+                if (!Array.isArray(steps) || steps.length === 0)
+                {
+                    reportRows = '<div class="pc-report-row"><div class="pc-report-description">Belum ada tahapan workflow yang dikonfigurasi.</div></div>';
+                    workflowItems += '<div class="pc-workflow-item"><div class="pc-workflow-title">Belum ada tahapan workflow.</div></div>';
+                }
+                else
+                {
+                    $.each(steps, function (index, step)
+                    {
+                        const stepName = escapeHtml(step.nama_tahapan || 'Tahapan');
+                        const stepCount = numberValue(step.jumlah);
+                        const stepId = encodeURIComponent(step.id);
+
+                        reportRows += `
+                            <div class="pc-report-row">
+                                <div class="pc-report-left">
+                                    <div class="pc-report-icon">
+                                        <i class="fas fa-stream"></i>
+                                    </div>
+                                    <div>
+                                        <div class="pc-report-name">${stepName}</div>
+                                        <div class="pc-report-description">Pengajuan pada tahap ini</div>
+                                    </div>
+                                </div>
+                                <div class="pc-report-number">
+                                    <span id="reportWorkflowStepValue-${stepId}">${stepCount}</span>
+                                </div>
+                            </div>
+                        `;
+
+                        workflowItems += `
+                            <div class="pc-workflow-item">
+                                <div class="pc-workflow-node pc-node-blue">
+                                    <i class="fas fa-stream"></i>
+                                </div>
+                                <div class="pc-workflow-title">${stepName}</div>
+                                <span class="pc-workflow-count">
+                                    <span id="workflowStepValue-${stepId}">${stepCount}</span>
+                                </span>
+                            </div>
+                        `;
+                    });
+                }
+
+                $('#reportWorkflowSteps').html(reportRows);
+                $('#workflowStepsContainer').html(workflowItems);
+            }
+
+function updateDashboard(response) {
 
             if (
                 !response ||
@@ -2557,80 +2617,7 @@
             $('#totalSelesaiValue')
                 .text(totalSelesai);
 
-            /*
-            |--------------------------------------------------------------------------
-            | Report
-            |--------------------------------------------------------------------------
-            */
-
-            $('#reportPengajuanBaruValue')
-                .text(
-                    numberValue(
-                        workflow.pengajuan_baru
-                    )
-                );
-
-            $('#reportVerifikasiOkhValue')
-                .text(
-                    numberValue(
-                        workflow.verifikasi_okh
-                    )
-                );
-
-            $('#reportReviewValue')
-                .text(
-                    numberValue(
-                        workflow.review
-                    )
-                );
-
-            $('#reportPersetujuanValue')
-                .text(
-                    numberValue(
-                        workflow.persetujuan
-                    )
-                );
-
-            /*
-            |--------------------------------------------------------------------------
-            | Workflow
-            |--------------------------------------------------------------------------
-            */
-
-            $('#workflowPengajuanBaruValue')
-                .text(
-                    numberValue(
-                        workflow.pengajuan_baru
-                    )
-                );
-
-            $('#workflowVerifikasiOkhValue')
-                .text(
-                    numberValue(
-                        workflow.verifikasi_okh
-                    )
-                );
-
-            $('#workflowReviewValue')
-                .text(
-                    numberValue(
-                        workflow.review
-                    )
-                );
-
-            $('#workflowPersetujuanValue')
-                .text(
-                    numberValue(
-                        workflow.persetujuan
-                    )
-                );
-
-            $('#workflowSelesaiValue')
-                .text(
-                    numberValue(
-                        workflow.selesai
-                    )
-                );
+            renderWorkflowSteps(workflow.steps || []);
 
             /*
             |--------------------------------------------------------------------------
