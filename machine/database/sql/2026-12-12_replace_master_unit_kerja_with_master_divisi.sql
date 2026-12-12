@@ -4,7 +4,8 @@
 -- Data aplikasi masih dummy/belum digunakan, sehingga data unit lama
 -- tidak perlu dimigrasikan ke master_divisi.
 --
--- Jalankan setelah master_divisi dan workflow_configs tersedia.
+-- Jalankan setelah 2026-12-12_user_role_access_from_main.sql.
+-- Kolom unit_pemohon akan dihapus pada migrasi workflow_steps_runtime.
 
 ALTER TABLE submissions
     ADD COLUMN IF NOT EXISTS divisi_pemohon_id INT(11) NULL DEFAULT NULL
