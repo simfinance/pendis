@@ -249,9 +249,9 @@
 
                                 <div class="form-group">
 
-                                    <label for="applicant_unit_id">
+                                    <label for="applicant_division_id">
 
-                                        Unit Pemohon
+                                        Divisi Pemohon
 
                                         <span class="text-danger">*</span>
 
@@ -259,20 +259,20 @@
 
 
                                     <select
-                                        name="applicant_unit_id"
-                                        id="applicant_unit_id"
+                                        name="applicant_division_id"
+                                        id="applicant_division_id"
                                         class="form-control"
                                         required>
 
                                         <option value="none" disabled selected>
-                                            -- Pilih Unit Pemohon --
+                                            -- Pilih Divisi Pemohon --
                                         </option>
 
 
-                                        @foreach($unit as $div)
+                                        @foreach($divisi as $div)
 
                                             <option value="{{ $div->id }}">
-                                                {{ $div->nama_unit_kerja }}
+                                                {{ $div->nama_divisi }}
                                             </option>
 
                                         @endforeach
@@ -834,7 +834,7 @@
         // SELECT2 UNIT PEMOHON
         // =====================================================
 
-        $('#applicant_unit_id').select2({
+        $('#applicant_division_id').select2({
 
             theme: 'bootstrap4',
 
