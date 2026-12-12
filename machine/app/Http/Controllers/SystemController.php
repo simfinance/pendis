@@ -168,16 +168,21 @@ class SystemController extends Controller
                     ->where('id', $validated['id'])
                     ->first();
 
-                if (
-                    !$requestedConfig ||
-                    (int) $requestedConfig->division_id !== (int) $validated['division_id'] ||
-                    (int) $requestedConfig->master_layanan_id !== (int) $validated['master_layanan_id']
-                ) {
+                if (!$requestedConfig) {
                     DB::rollBack();
 
                     return response()->json([
                         'status' => 'error',
-                        'message' => 'Data konfigurasi tidak sesuai.'
+                        'message' => 'Data konfigurasi tidak ditemukan.'
+                    ], 404);
+                }
+
+                if ($config && (int) $config->id !== (int) $requestedConfig->id) {
+                    DB::rollBack();
+
+                    return response()->json([
+                        'status' => 'error',
+                        'message' => 'Konfigurasi untuk divisi dan jenis layanan tersebut sudah tersedia.'
                     ], 422);
                 }
 
@@ -190,6 +195,8 @@ class SystemController extends Controller
                 DB::table('workflow_configs')
                     ->where('id', $config->id)
                     ->update([
+                        'division_id' => $validated['division_id'],
+                        'master_layanan_id' => $validated['master_layanan_id'],
                         'updated_by' => auth()->id(),
                         'updated_at' => $now
                     ]);
