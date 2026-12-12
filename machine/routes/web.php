@@ -1,9 +1,9 @@
 <?php
 
-use App\\MasterMenu;
-use Illuminate\\Support\\Facades\\Route;
-use App\\Http\\Controllers\\TrackingController;
-use App\\Http\\Controllers\\SmtpConfigController;
+use App\MasterMenu;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TrackingController;
+use App\Http\Controllers\SmtpConfigController;
 
 
 Route::view('/', 'landing-page')->name('landing-page');
@@ -162,7 +162,7 @@ Route::middleware('auth')->group(function () {
 
 Route::get('getQR', function () {
 
-    \\QrCode::size(500)
+    \QrCode::size(500)
 
     ->format('png')
 
