@@ -268,6 +268,19 @@
                         </div>
                         <div class="card-body">
                             <div class="form-group">
+                                <label class="section-label" for="workflow-title">Judul Alur</label>
+                                <input
+                                    type="text"
+                                    id="workflow-title"
+                                    class="form-control"
+                                    value="{{ $workflowConfig->judul_alur ?? '' }}"
+                                    placeholder="Contoh: Alur Telaah Nota Kesepahaman"
+                                    maxlength="255"
+                                >
+                                <div class="helper-text mt-1">Nama untuk membedakan dan mengenali konfigurasi alur ini.</div>
+                            </div>
+
+                            <div class="form-group">
                                 <label class="section-label" for="workflow-division">Divisi Pemroses</label>
                                 <select id="workflow-division" class="form-control">
                                     <option value="">Pilih divisi</option>
@@ -386,6 +399,7 @@
         renderWorkflowSteps(workflowInitialSteps);
         updateWorkflowPreview();
 
+        $('#workflow-title').on('input', updateWorkflowPreview);
         $('#workflow-division, #workflow-service').on('change', updateWorkflowPreview);
         $('#workflow-steps').on('input change', '.workflow-step-name, .workflow-step-group', updateWorkflowPreview);
     });
@@ -579,10 +593,12 @@
         $('#workflow-preview').html(html);
         $('#preview-count').text(steps.length + ' tahap');
 
+        var title = $.trim($('#workflow-title').val());
         var division = $('#workflow-division').val() ? $('#workflow-division option:selected').text() : '';
         var service  = $('#workflow-service').val() ? $('#workflow-service option:selected').text() : '';
 
         $('#preview-context').html(
+            workflowChip('fa-heading', title, 'Judul alur belum diisi') +
             workflowChip('fa-sitemap', division, 'Divisi belum dipilih') +
             workflowChip('fa-concierge-bell', service, 'Layanan belum dipilih')
         );
@@ -590,9 +606,20 @@
 
     function validateWorkflowForm()
     {
+        var title = $.trim($('#workflow-title').val());
         var divisionId = $('#workflow-division').val();
         var serviceId = $('#workflow-service').val();
         var steps = getWorkflowStepData();
+
+        if (!title)
+        {
+            Toast.fire({
+                icon: 'warning',
+                title: 'Judul alur wajib diisi.'
+            });
+
+            return null;
+        }
 
         if (!divisionId || !serviceId)
         {
@@ -620,6 +647,7 @@
         }
 
         return {
+            judul_alur: title,
             division_id: divisionId,
             master_layanan_id: serviceId,
             steps: steps
@@ -657,6 +685,7 @@
             data: {
                 _token: "{{ csrf_token() }}",
                 id: $('#workflow-config-id').val(),
+                judul_alur: form.judul_alur,
                 division_id: form.division_id,
                 master_layanan_id: form.master_layanan_id,
                 steps: form.steps
@@ -687,6 +716,7 @@
     function resetWorkflowEditor()
     {
         $('#workflow-config-id').val('');
+        $('#workflow-title').val('');
         $('#workflow-division').val('');
         $('#workflow-service').val('');
         renderWorkflowSteps(workflowInitialSteps);
