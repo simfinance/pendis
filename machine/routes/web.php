@@ -63,6 +63,18 @@ $router->group(['prefix' => 'master-divisi', 'as' => 'master-divisi.'], function
 
 });
 
+// Master Role Akses
+$router->group(['prefix' => 'master-role-akses', 'as' => 'master-role-akses.'], function () use ($router){
+
+    Route::post("data", "MasterRoleAksesController@data")->name('data');
+    Route::post("menus", "MasterRoleAksesController@menus")->name('menus');
+    Route::post("submit", "MasterRoleAksesController@submit")->name('submit');
+    Route::post("detail", "MasterRoleAksesController@detail")->name('detail');
+    Route::post("access", "MasterRoleAksesController@saveAccess")->name('access');
+    Route::post("destroy", "MasterRoleAksesController@destroy")->name('destroy');
+
+});
+
 // Master Layanan
 $router->group(['prefix' => 'master-layanan',  'as' => 'master-layanan.'], function () use ($router){
 
