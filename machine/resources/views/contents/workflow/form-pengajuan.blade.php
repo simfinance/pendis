@@ -149,7 +149,7 @@
                                         class="form-control"
                                         required>
 
-                                        <option value="none" disabled selected>
+                                        <option value="" disabled selected>
                                             -- Pilih Tipe Pengajuan --
                                         </option>
 
@@ -829,7 +829,9 @@
 
             allowClear: true,
 
-            dropdownParent: $('#modal-form-pengajuan')
+            dropdownParent: $('#modal-form-pengajuan'),
+
+            placeholder: '-- Pilih Divisi Pemohon --'
 
         });
 
