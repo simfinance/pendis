@@ -250,3 +250,13 @@
 - Pemetaan resmi layanan/jenis dokumen ke SOP tetap belum ditetapkan; tidak ada perubahan pada pemetaan tersebut.
 - Tidak ada perubahan kode aplikasi, SQL, database, staging, atau branch `main`.
 - Waktu pembaruan: **12 Desember 2026, 09:45:47 WIB**.
+
+## 12 Desember 2026 — Mekanisme approval SOP berbasis role user
+
+- Arahan terbaru user: mekanisme approval mengikuti role user, bukan akun user tertentu. Akun dapat bertambah atau berkurang tanpa mengubah aturan tahap selama tersedia user aktif dengan role yang disyaratkan.
+- Mengganti state SOP `sop_assigned_user_id` menjadi `sop_required_role_id`; role berasal dari `menu_group` yang sudah ada. Tidak menambah role jabatan baru dan tidak mengunci proses ke ID akun.
+- Menyelaraskan `Submission::$fillable`, skrip SQL langsung, dokumen desain minimum, pemetaan enam SOP, dan checklist pengujian.
+- Menambahkan service `SopWorkflowAuthorization` untuk memeriksa state SOP, status aktif user, kecocokan `role_id`, dan divisi tujuan sebelum aksi tahap. Service ini menjadi guard backend untuk endpoint SOP; belum dihubungkan ke endpoint workflow karena pemetaan resmi role `menu_group` ke lane SOP dan pemetaan layanan/jenis dokumen belum disetujui. Workflow legacy tidak diubah.
+- Data export 09 Desember 2026 menunjukkan `menu_group` berisi Superadmin, Operator Unit, Verifikator, Reviewer, dan Pimpinan. Export belum membuktikan pemetaan formal lima role tersebut ke seluruh jabatan/lane enam SOP; tidak dibuat pemetaan asumsi.
+- Checklist ditambah DB-013 dan ACT-009; semua skenario tetap Belum diuji. Tidak menjalankan test, tidak mengeksekusi SQL, tidak mengubah staging, dan tidak mengubah `main`.
+- Waktu pencatatan: **12 Desember 2026, 13:52:31 WIB**.
