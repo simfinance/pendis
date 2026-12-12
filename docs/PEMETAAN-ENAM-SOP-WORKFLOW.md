@@ -166,14 +166,26 @@ Platform SKM yang telah dipublikasikan adalah platform eksternal dan bukan bagia
 7. Cabang kembali harus mengarah ke langkah yang ditentukan SOP. Jika PDF hanya mengatakan "tahap sebelumnya" tanpa target yang dapat ditentukan secara pasti, tandai sebagai keputusan yang perlu konfirmasi pemilik proses.
 8. Durasi pada SOP adalah mutu baku yang dicantumkan dokumen; jangan otomatis mengubahnya menjadi SLA sistem atau notifikasi tenggat sebelum ada keputusan bisnis.
 
-## 5. Keputusan yang perlu dikonfirmasi sebelum implementasi cabang
+## 5. Keputusan teknis implementasi minimum
+
+1. `menu_group` tetap menjadi sumber role/hak akses aplikasi. Nama role di tabel tersebut tidak dipakai sebagai pengganti jabatan/lane pada SOP.
+2. Aktor SOP ditetapkan per pengajuan kepada satu akun pengguna tertentu yang berada pada divisi pemroses pengajuan. Penugasan ini mengikuti lane langkah SOP, bukan pemetaan role aplikasi secara otomatis.
+3. Tidak menambah tabel role khusus untuk Ketua Tim, Kasubtim, Sekretaris, Direktur, atau Pelaksana. Tidak menambah editor workflow, tabel konfigurasi langkah dinamis, maupun mesin aturan.
+4. Implementasi aplikasi dibatasi pada enam alur statis. Data langkah dan perpindahan langkah ditulis eksplisit di kode; status aktif dan penanggung jawab saat ini disimpan secara sederhana pada pengajuan. Riwayat memakai fasilitas `history` existing.
+5. Sebelum menambah kolom SQL, periksa kembali struktur tabel `submissions` dan `history` pada export database. Perubahan database tetap satu skrip SQL langsung; tidak menggunakan Laravel migration.
+6. Langkah persetujuan/paraf/pengesahan yang dilakukan pejabat diperlakukan sebagai hasil proses di luar PENDIS sampai ada keputusan eksplisit bahwa tindakan tersebut harus dilakukan di dalam aplikasi. PENDIS menyimpan dokumen hasil/keluaran pada checkpoint digital yang relevan; tidak menyediakan tanda tangan elektronik baru.
+7. Langkah manual atau eksternal (termasuk pengolahan pada platform SKM) tidak ditampilkan sebagai aktivitas PENDIS yang seolah-olah dilakukan di aplikasi. Petugas hanya mencatat checkpoint digital ketika mengunggah atau menyerahkan hasil yang memang tersedia.
+
+Desain ini dipilih untuk menjaga biaya dan pemeliharaan tetap rendah. Tidak ada pengembangan yang tidak diperlukan untuk menjalankan enam SOP.
+
+## 6. Keputusan yang perlu dikonfirmasi sebelum implementasi cabang
 
 - Ortaker PTKIN: ke mana usulan yang tidak memenuhi syarat dikembalikan pada langkah 5?
 - MoU/PKS: pada langkah 6, apakah "tahap sebelumnya" berarti kembali ke langkah 5 (Pelaksana/Fungsional) sebagaimana interpretasi flowchart?
 - Apakah persetujuan/paraf/pengesahan yang dilakukan pimpinan tetap dilakukan di luar PENDIS dan dokumen hasilnya diunggah, atau ada titik persetujuan yang secara eksplisit dilakukan dalam PENDIS?
 - Untuk SOP yang melibatkan Direktur/Direktur Jenderal, akun dan role aktual mana yang mewakili aktor tersebut? Jangan menyimpulkan hanya dari label role yang ada pada snapshot.
 
-## 6. Sumber
+## 7. Sumber
 
 Enam PDF sumber berada di `SOP OKH.zip`:
 - `SOP Kepegawaian 2026 PDF/07. SOP Mutasi Jabatan Fungsional Pustakawan.pdf`
