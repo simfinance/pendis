@@ -334,13 +334,7 @@ class WorkflowController extends Controller
         $data   = Submission::select('*', 'submissions.id as id', 'submissions.updated_at as updated_at');
 
         if ((int) Auth::user()->role_id !== 1) {
-            $data->where(function ($query) {
-                $query->where('created_by', Auth::user()->id);
-
-                if (!empty(Auth::user()->id_divisi)) {
-                    $query->orWhere('id_divisi_tujuan', Auth::user()->id_divisi);
-                }
-            });
+            $data->where('id_divisi_tujuan', Auth::user()->id_divisi ?: 0);
         }
 
         if (!empty($request->status)) {
