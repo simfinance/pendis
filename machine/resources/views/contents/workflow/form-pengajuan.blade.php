@@ -284,6 +284,38 @@
                             </div>
 
 
+                            <div class="col-md-4">
+
+                                <div class="form-group">
+
+                                    <label for="id_divisi_tujuan">
+                                        Divisi Tujuan
+                                        <span class="text-danger">*</span>
+                                    </label>
+
+                                    <select
+                                        name="id_divisi_tujuan"
+                                        id="id_divisi_tujuan"
+                                        class="form-control"
+                                        required>
+
+                                        <option value="">-- Pilih Divisi Tujuan --</option>
+
+                                        @foreach($divisions as $division)
+                                            <option
+                                                value="{{ $division->id }}"
+                                                {{ (int) optional(Auth::user())->id_divisi === (int) $division->id ? 'selected' : '' }}>
+                                                {{ $division->nama_divisi }}
+                                            </option>
+                                        @endforeach
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
                             {{-- ========================================= --}}
                             {{-- Keterangan/Deskripsi --}}
                             {{-- ========================================= --}}
@@ -833,6 +865,16 @@
         // =====================================================
         // SELECT2 UNIT PEMOHON
         // =====================================================
+
+        $('#id_divisi_tujuan').select2({
+
+            theme: 'bootstrap4',
+
+            width: '100%',
+
+            dropdownParent: $('#modal-form-pengajuan')
+
+        });
 
         $('#applicant_unit_id').select2({
 
