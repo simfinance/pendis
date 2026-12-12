@@ -113,3 +113,9 @@ WHERE mm.route_name = 'workflow.steps'
       WHERE existing_access.group_id = CAST(mg.id AS CHAR)
         AND existing_access.menu_id = CAST(mm.id AS CHAR)
   );
+
+-- Tabel penyimpanan tahap statis tidak lagi digunakan.
+DROP TABLE IF EXISTS submissions_verifikasi;
+DROP TABLE IF EXISTS submission_review;
+DROP TABLE IF EXISTS submission_legal;
+DROP TABLE IF EXISTS submission_approval;
