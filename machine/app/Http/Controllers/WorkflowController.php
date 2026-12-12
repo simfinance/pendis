@@ -1504,11 +1504,9 @@ class WorkflowController extends Controller
                 ->whereExists(function ($accessQuery) use ($user) {
                     $accessQuery->select(DB::raw(1))
                         ->from('menu_akses')
-                        ->whereColumn('menu_akses.userid', 'users.user')
-                        ->whereColumn('menu_akses.menu_group_id', 'workflow_config_steps.menu_group_id')
-                        ->where('menu_akses.userid', $user->user);
-                })
-                ->join('users', 'users.id', '=', DB::raw((int) $user->id));
+                        ->where('menu_akses.userid', $user->user)
+                        ->whereColumn('menu_akses.menu_group_id', 'workflow_config_steps.menu_group_id');
+                });
         }
 
         $rows = $query->orderByDesc('submissions.updated_at')->get();
