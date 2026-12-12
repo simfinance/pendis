@@ -109,7 +109,7 @@
 - Detail notifikasi internal juga memeriksa divisi pengajuan. Endpoint tracking publik tetap tidak diberi filter divisi.
 - Halaman dan endpoint manajemen user dibatasi ke Superadmin. Role dan divisi akun lama dapat diubah melalui modal manajemen user.
 - Audit ini merupakan pembacaan statis kode. Belum ada PHP lint, test otomatis, browser test, atau uji penetrasi; belum ada koneksi database untuk mengeksekusi SQL.
-- Branch kerja dibandingkan dengan `main`: 23 commit ahead, 0 behind pada saat pemeriksaan. Belum digabungkan ke `main`.
+- Branch kerja dibandingkan dengan `main`: 29 commit ahead, 0 behind pada saat pemeriksaan. Belum digabungkan ke `main`.
 - Waktu audit: **12 Desember 2026, 08:07:21 WIB**.
 
 ## 12 Desember 2026 — Penanganan pengajuan lama tanpa divisi tujuan
@@ -119,3 +119,6 @@
 - Fitur ini tidak mengisi unit tujuan secara otomatis dari `unit_pemohon` dan tidak mengubah tracking publik.
 - SQL tetap belum dieksekusi; penetapan pengajuan lama baru dapat digunakan setelah skrip SQL diterapkan pada database.
 - Waktu pencatatan: **12 Desember 2026, 08:07:49 WIB**.
+
+- Pemeriksaan ulang setelah fitur penetapan pengajuan lama: branch `feature/division-access-sql` berada **29 commit ahead dan 0 commit behind** terhadap `main`. Tidak ada file staging dalam daftar perubahan.
+- Waktu pemeriksaan ulang: **12 Desember 2026, 08:08:08 WIB**.
