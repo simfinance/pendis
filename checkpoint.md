@@ -240,3 +240,13 @@
 - Checklist ditambah DOC-001 untuk pemeriksaan konsistensi dokumen. Pengujian tetap ditunda; tidak ada test aplikasi/database yang dijalankan dan SQL tidak dieksekusi.
 - Tidak ada perubahan kode aplikasi, route, database, staging, atau branch `main`.
 - Waktu pembaruan: **12 Desember 2026, 09:41:26 WIB**.
+
+## 12 Desember 2026 — Keputusan approval aplikasi dan akun existing
+
+- User menetapkan bahwa paraf digital tidak diperlukan. Pengesahan pejabat cukup dilakukan melalui aksi approval di aplikasi pada langkah SOP yang relevan; tidak dibuat tanda tangan elektronik.
+- Penugasan aktor mengikuti aturan akun dan pembagian divisi yang sudah berlaku. Implementasi menggunakan akun pengguna existing sesuai lane SOP, tanpa membuat role jabatan baru atau menyimpulkan lane secara otomatis dari `menu_group`.
+- Memperbarui `docs/DESAIN-MINIMUM-STATE-SOP.md` dan `docs/PEMETAAN-ENAM-SOP-WORKFLOW.md` agar sesuai keputusan tersebut.
+- Checklist ditambah SOP-017 dan ACT-008; keduanya Belum diuji. Pengujian tetap ditunda.
+- Pemetaan resmi layanan/jenis dokumen ke SOP tetap belum ditetapkan; tidak ada perubahan pada pemetaan tersebut.
+- Tidak ada perubahan kode aplikasi, SQL, database, staging, atau branch `main`.
+- Waktu pembaruan: **12 Desember 2026, 09:45:47 WIB**.
