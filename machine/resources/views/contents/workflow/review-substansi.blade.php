@@ -61,18 +61,18 @@
                                 <div class="col-md-3">
                                     <select
                                         onchange="loadData()"
-                                        name="filter_unit"
-                                        id="filter_unit"
+                                        name="filter_divisi"
+                                        id="filter_divisi"
                                         class="form-control"
                                         required>
 
                                         <option value="none" disabled selected>
-                                            -- Pilih Unit Pemohon --
+                                            -- Pilih Divisi Pemohon --
                                         </option>
 
-                                        @foreach($unit as $div)
+                                        @foreach($divisi as $div)
                                             <option value="{{$div->id}}">
-                                                {{$div->nama_unit_kerja}}
+                                                {{$div->nama_divisi}}
                                             </option>
                                         @endforeach
 
@@ -132,9 +132,9 @@
             $('#loader-data-pengajuan').show()
 
             var jenis_dokumen   = $('#filter_jenis_dokumen').val()
-            var unit_pemohon    = $('#filter_unit').val()
+            var divisi_pemohon_id    = $('#filter_divisi').val()
 
-            $.post('{{ route('workflow.data-review-substansi') }}', {jenis_dokumen, unit_pemohon, _token: '{{csrf_token()}}'}, function(e){
+            $.post('{{ route('workflow.data-review-substansi') }}', {jenis_dokumen, divisi_pemohon_id, _token: '{{csrf_token()}}'}, function(e){
 
                 $("#data-pengajuan").DataTable().destroy();
 
@@ -151,7 +151,7 @@
                             { data: 'code', className:"text-center align-middle"},
                             { data: 'judul', className:"align-middle"},
                             { data: 'nama_dokumen', className:"align-middle text-center"},
-                            { data: 'nama_unit_kerja', className:"align-middle"},
+                            { data: 'nama_divisi_pemohon', className:"align-middle"},
                             { data: 'last_updated', className:"align-middle text-center"},
                             { data: 'btn', className:"align-middle text-center"},
                     ],
