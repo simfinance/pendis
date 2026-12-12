@@ -130,3 +130,24 @@ Dokumen ini mencatat keputusan teknis dan batas implementasi. Dokumen ini bukan 
 - Persetujuan, paraf, dan pengesahan pejabat tidak dianggap sebagai tanda tangan digital PENDIS. Dokumen hasil proses diunggah pada checkpoint digital yang relevan; tidak membangun tanda tangan elektronik.
 - Aktivitas manual atau eksternal tidak dicatat sebagai event yang seolah-olah dilakukan di PENDIS.
 - Pilihan ini merupakan pendekatan implementasi minimum untuk menjaga biaya pengembangan dan pemeliharaan tetap rendah.
+
+
+## 12. Keputusan final: PENDIS sebagai aplikasi ticketing dengan eskalasi
+
+Tanggal keputusan: 12 Desember 2026, 14:11 WIB
+Status: **Mengikat dan menggantikan ketentuan teknis sebelumnya yang bertentangan.**
+
+PENDIS diperlakukan sebagai aplikasi ticketing sederhana. Satu pengajuan adalah satu tiket yang bergerak lurus mengikuti urutan aktivitas pada SOP terkait sampai selesai.
+
+1. Pemohon membuat tiket dan menentukan divisi/unit tujuan.
+2. Setelah tiket masuk, hanya user aktif yang menjadi bagian dari divisi tujuan yang dapat melihat dan menangani tiket tersebut. Pemeriksaan ini wajib dilakukan di backend untuk daftar, detail, tindakan, dokumen, dan riwayat.
+3. User dalam divisi terkait menangani tiket dan meneruskannya melalui eskalasi berurutan sesuai SOP. Urutan aktivitas SOP tetap menjadi acuan; tidak dibuat workflow engine, konfigurasi lane, atau penugasan role per langkah.
+4. Hak menangani tiket ditentukan oleh keanggotaan divisi tujuan dan hak akses aplikasi yang sudah ada. Tidak ada penguncian tindakan berdasarkan ID akun tertentu atau pemetaan jabatan SOP ke `menu_group` untuk setiap langkah.
+5. Approval pejabat dilakukan melalui aksi approval di aplikasi pada titik yang ditentukan SOP. Tidak diperlukan paraf digital atau tanda tangan elektronik.
+6. Jika tiket dikembalikan, tiket kembali kepada pemohon dengan catatan perbaikan. Setelah diajukan ulang, proses dimulai dari langkah pertama; riwayat dan dokumen sebelumnya tetap disimpan.
+7. Setelah seluruh urutan selesai, tiket ditandai selesai. Tracking publik tetap mengikuti keputusan sebelumnya dan dapat lintas divisi.
+8. Admin tetap memiliki akses lintas divisi untuk administrasi. Akses tersebut tidak mengubah aturan bahwa penanganan operasional tiket dilakukan oleh divisi tujuan.
+
+Ketentuan ini menyederhanakan dan menggantikan rancangan penanggung jawab/role khusus per langkah pada Bagian 11. Detail aktivitas enam SOP tetap dirujuk dari dokumen sumber, tetapi implementasi aplikasinya cukup berupa tiket, status/urutan eskalasi, catatan, lampiran, approval, dan riwayat.
+
+Kolom `sop_required_role_id` dan service `SopWorkflowAuthorization` yang sempat disiapkan bukan dasar otorisasi final dan tidak boleh dihubungkan ke endpoint atau dijadikan syarat per langkah. Evaluasi untuk tidak menggunakan/membersihkan persiapan teknis tersebut dilakukan saat implementasi ticketing berikutnya, tanpa mengubah database aktif secara sepihak.
