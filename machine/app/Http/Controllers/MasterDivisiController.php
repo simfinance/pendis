@@ -1,11 +1,11 @@
 <?php
 
-namespace App\\Http\\Controllers;
+namespace App\Http\Controllers;
 
-use Illuminate\\Http\\Request;
-use Illuminate\\Support\\Facades\\Auth;
-use Illuminate\\Support\\Facades\\DB;
-use Illuminate\\Validation\\Rule;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class MasterDivisiController extends Controller
 {
@@ -85,13 +85,20 @@ class MasterDivisiController extends Controller
     {
         $this->ensureAdmin();
 
+        $uniqueName = Rule::unique('master_divisi', 'nama_divisi');
+
+        if ($request->filled('id'))
+        {
+            $uniqueName->ignore($request->id);
+        }
+
         $validated = $request->validate([
             'id' => 'nullable|integer|exists:master_divisi,id',
             'nama_divisi' => [
                 'required',
                 'string',
                 'max:100',
-                Rule::unique('master_divisi', 'nama_divisi')->ignore($request->id)
+                $uniqueName
             ]
         ]);
 
@@ -131,7 +138,7 @@ class MasterDivisiController extends Controller
                 'title' => 'Proses Sukses'
             ]);
         }
-        catch (\\Throwable $th)
+        catch (\Throwable $th)
         {
             return response()->json([
                 'status' => 'error',
@@ -197,7 +204,7 @@ class MasterDivisiController extends Controller
                 'title' => 'Proses Sukses'
             ]);
         }
-        catch (\\Throwable $th)
+        catch (\Throwable $th)
         {
             return response()->json([
                 'status' => 'error',
