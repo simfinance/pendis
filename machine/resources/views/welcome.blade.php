@@ -341,6 +341,12 @@
         background: #d1fae5;
     }
 
+    .pc-kpi-red .pc-kpi-icon {
+
+        color: #dc2626;
+        background: #fee2e2;
+    }
+
     .pc-kpi-blue .pc-kpi-icon {
 
         color: #1d4ed8;
@@ -1431,7 +1437,7 @@
 
             <div class="row">
 
-                <div class="col-lg-4 col-md-6 mb-3">
+                <div class="col-lg-3 col-md-6 mb-3">
 
                     <div class="pc-kpi pc-kpi-blue">
 
@@ -1462,7 +1468,7 @@
                 </div>
 
 
-                <div class="col-lg-4 col-md-6 mb-3">
+                <div class="col-lg-3 col-md-6 mb-3">
 
                     <div class="pc-kpi pc-kpi-orange">
 
@@ -1514,6 +1520,36 @@
                             <span id="totalSelesaiValue">
 
                                 {{ isset($total_selesai) ? $total_selesai : 0 }}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-3">
+
+                    <div class="pc-kpi pc-kpi-red">
+
+                        <div class="pc-kpi-icon">
+
+                            <i class="fas fa-times-circle"></i>
+
+                        </div>
+
+                        <div class="pc-kpi-label">
+
+                            Ditolak
+
+                        </div>
+
+                        <div class="pc-kpi-value">
+
+                            <span id="totalDitolakValue">
+
+                                {{ isset($total_ditolak) ? $total_ditolak : 0 }}
 
                             </span>
 
@@ -1901,7 +1937,7 @@
 
                     <div class="pc-section-caption">
 
-                        Aktivitas pengajuan terbaru yang tercatat dalam sistem
+                        Aktivitas terbaru beserta pemohon, unit kerja, jenis pengajuan, dan status proses
 
                     </div>
 
@@ -1924,35 +1960,21 @@
 
                             <tr>
 
-                                <th class="text-center" style="width:130px;">
+                                <th class="text-center">Kode</th>
 
-                                    Kode
+                                <th>Judul Pengajuan</th>
 
-                                </th>
+                                <th>Pemohon / Divisi</th>
 
-                                <th class="text-center">
+                                <th>Tipe Pengajuan</th>
 
-                                    Judul Pengajuan
+                                <th>Jenis Dokumen</th>
 
-                                </th>
+                                <th class="text-center">Status</th>
 
-                                <th class="text-center">
+                                <th class="text-center">Tanggal</th>
 
-                                    Jenis Dokumen
-
-                                </th>
-
-                                <th class="text-center">
-
-                                    Status
-
-                                </th>
-
-                                <th class="text-center" style="width:120px;">
-
-                                    Aksi
-
-                                </th>
+                                <th class="text-center">Aksi</th>
 
                             </tr>
 
@@ -1961,107 +1983,102 @@
 
                         <tbody id="pengajuanTerbaruBody">
 
-                            @if(isset($pengajuan_terbaru) && count($pengajuan_terbaru) > 0)
-
-                                @foreach($pengajuan_terbaru as $submission)
-
-                                    @php
-
-                                        $submissionId = isset($submission->id)
-                                            ? $submission->id
-                                            : null;
-
-                                    @endphp
-
-                                    <tr>
-
-                                        <td class="text-center">
-
-                                            <span class="pc-code">
-
-                                                {{ $submission->code ?? '-' }}
-
-                                            </span>
-
-                                        </td>
-
-                                        <td>
-
-                                            <div class="pc-title">
-
-                                                {{ $submission->judul ?? $submission->title ?? '-' }}
-
-                                            </div>
-
-                                        </td>
-
-                                        <td class="text-center">
-
-                                            {{ $submission->nama_dokumen
-                                                ?? '-' }}
-
-                                        </td>
-
-                                        <td class="text-center">
-
-                                            <span
-                                                class="pc-status"
-                                                style="
-                                                    color: {{ $submission->color ?? '#64748b' }};
-                                                    background-color: {{ $submission->color ?? '#64748b' }}20;
-                                                    padding: 4px 10px;
-                                                    border-radius: 12px;
-                                                    font-size: 12px;
-                                                    font-weight: 600;
-                                                "
-                                            >
-
-                                                {{ $submission->nama_status ?: 'Belum ditentukan' }}
-
-                                            </span>
-
-                                        </td>
-
-                                        <td class="text-center"
-                                        >
-
-                                            @if($submissionId)
-
-                                                <a
-                                                    href="{{ route('workflow.detail-pengajuan', ['id' => $submissionId]) }}"
-                                                    class="pc-detail-btn"
-                                                >
-
-                                                    <i class="fas fa-eye"></i>
-
-                                                    Detail
-
-                                                </a>
-
-                                            @else
-
-                                                <span class="text-muted">
-
-                                                    -
-
-                                                </span>
-
-                                            @endif
-
-                                        </td>
-
-                                    </tr>
-
-                                @endforeach
-
-                            @else
+                            @forelse($pengajuan_terbaru as $submission)
 
                                 <tr>
 
-                                    <td
-                                        colspan="5"
-                                        class="pc-empty"
-                                    >
+                                    <td class="text-center">
+
+                                        <span class="pc-code">
+
+                                            {{ $submission->code ?? '-' }}
+
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="pc-title">
+
+                                            {{ $submission->judul ?? $submission->title ?? '-' }}
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="pc-title">
+
+                                            {{ $submission->nama_pemohon ?? '-' }}
+
+                                        </div>
+
+                                        <small class="text-muted">
+
+                                            {{ $submission->nama_divisi ?? 'Divisi tidak tersedia' }}
+
+                                        </small>
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ $submission->nama_pengajuan ?? '-' }}
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ $submission->nama_dokumen ?? '-' }}
+
+                                    </td>
+
+                                    <td class="text-center">
+
+                                        <span
+                                            class="pc-status"
+                                            style="
+                                                color: {{ $submission->color ?? '#64748b' }};
+                                                background-color: {{ $submission->color ?? '#64748b' }}20;
+                                            "
+                                        >
+
+                                            {{ $submission->nama_status ?: 'Belum ditentukan' }}
+
+                                        </span>
+
+                                    </td>
+
+                                    <td class="text-center">
+
+                                        {{ $submission->created_at_label ?? '-' }}
+
+                                    </td>
+
+                                    <td class="text-center">
+
+                                        <a
+                                            href="{{ route('workflow.detail-pengajuan', ['id' => $submission->id]) }}"
+                                            class="pc-detail-btn"
+                                        >
+
+                                            <i class="fas fa-eye"></i>
+
+                                            Detail
+
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                            @empty
+
+                                <tr>
+
+                                    <td colspan="8" class="pc-empty">
 
                                         <i class="fas fa-inbox d-block"></i>
 
@@ -2071,7 +2088,7 @@
 
                                 </tr>
 
-                            @endif
+                            @endforelse
 
                         </tbody>
 
@@ -2367,25 +2384,18 @@
 
         function renderPengajuanTerbaru(items) {
 
-            const $tbody =
-                $('#pengajuanTerbaruBody');
+            const $tbody = $('#pengajuanTerbaruBody');
 
             if (!$tbody.length) {
 
                 return;
             }
 
-            if (
-                !Array.isArray(items) ||
-                items.length === 0
-            ) {
+            if (!Array.isArray(items) || items.length === 0) {
 
                 $tbody.html(`
                     <tr>
-                        <td
-                            colspan="5"
-                            class="pc-empty"
-                        >
+                        <td colspan="8" class="pc-empty">
                             <i class="fas fa-inbox d-block"></i>
                             Belum terdapat data pengajuan.
                         </td>
@@ -2395,109 +2405,56 @@
                 return;
             }
 
-            const detailUrlTemplate =
-                $('#pengajuanTerbaruContainer')
-                    .attr('data-detail-url') || '';
+            const detailUrlTemplate = $('#pengajuanTerbaruContainer')
+                .attr('data-detail-url') || '';
 
             let rows = '';
 
-            $.each(
-                items,
-                function (index, submission) {
+            $.each(items, function (index, submission) {
 
+                const submissionId = submission.id || '';
+                const code = submission.code || '-';
+                const judul = submission.judul || submission.title || '-';
+                const pemohon = submission.nama_pemohon || '-';
+                const divisi = submission.nama_divisi || 'Divisi tidak tersedia';
+                const tipePengajuan = submission.nama_pengajuan || '-';
+                const jenisDokumen = submission.nama_dokumen || '-';
+                const tanggal = submission.created_at_label || '-';
 
-                    const submissionId =
-                        submission.id || '';
+                let detailUrl = '';
 
-                    const code =
-                        submission.code || '-';
+                if (submissionId && detailUrlTemplate) {
 
-                    const judul =
-                        submission.judul ||
-                        submission.title ||
-                        '-';
-
-                    const jenisDokumen =
-                        submission.nama_dokumen ||
-                        '-';
-
-                    let detailUrl = '';
-
-                    if (
-                        submissionId &&
-                        detailUrlTemplate
-                    ) {
-
-                        detailUrl =
-                            detailUrlTemplate.replace(
-                                '__ID__',
-                                encodeURIComponent(
-                                    submissionId
-                                )
-                            );
-                    }
-
-                    rows += `
-                        <tr>
-
-                            <td class="text-center">
-
-                                <span class="pc-code">
-
-                                    ${escapeHtml(code)}
-
-                                </span>
-
-                            </td>
-
-                            <td>
-
-                                <div class="pc-title">
-
-                                    ${escapeHtml(judul)}
-
-                                </div>
-
-                            </td>
-
-                            <td class="text-center">
-
-                                ${escapeHtml(jenisDokumen)}
-
-                            </td>
-
-                            <td class="text-center">
-
-                                ${statusBadge(submission)}
-
-                            </td>
-
-                            <td class="text-center">
-
-                                ${
-                                    detailUrl
-                                    ? `
-                                        <a
-                                            href="${detailUrl}"
-                                            class="pc-detail-btn"
-                                        >
-                                            <i class="fas fa-eye"></i>
-                                            Detail
-                                        </a>
-                                    `
-                                    : `
-                                        <span class="text-muted">
-                                            -
-                                        </span>
-                                    `
-                                }
-
-                            </td>
-
-                        </tr>
-                    `;
+                    detailUrl = detailUrlTemplate.replace(
+                        '__ID__',
+                        encodeURIComponent(submissionId)
+                    );
                 }
-            );
+
+                rows += `
+                    <tr>
+                        <td class="text-center">
+                            <span class="pc-code">${escapeHtml(code)}</span>
+                        </td>
+                        <td>
+                            <div class="pc-title">${escapeHtml(judul)}</div>
+                        </td>
+                        <td>
+                            <div class="pc-title">${escapeHtml(pemohon)}</div>
+                            <small class="text-muted">${escapeHtml(divisi)}</small>
+                        </td>
+                        <td>${escapeHtml(tipePengajuan)}</td>
+                        <td>${escapeHtml(jenisDokumen)}</td>
+                        <td class="text-center">${statusBadge(submission)}</td>
+                        <td class="text-center">${escapeHtml(tanggal)}</td>
+                        <td class="text-center">
+                            ${detailUrl
+                                ? `<a href="${detailUrl}" class="pc-detail-btn"><i class="fas fa-eye"></i> Detail</a>`
+                                : '<span class="text-muted">-</span>'}
+                        </td>
+                    </tr>
+                `;
+            });
 
             $tbody.html(rows);
         }
@@ -2616,6 +2573,9 @@ function updateDashboard(response) {
 
             $('#totalSelesaiValue')
                 .text(totalSelesai);
+
+            $('#totalDitolakValue')
+                .text(numberValue(summary.total_ditolak));
 
             renderWorkflowSteps(workflow.steps || []);
 
