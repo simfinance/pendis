@@ -543,7 +543,18 @@ class WorkflowController extends Controller
             return null;
         }
 
-        $path = str_replace('\\\\', '/', trim($storedPath));
+        $storedPath = trim($storedPath);
+
+        if (is_file($storedPath))
+        {
+            return [
+                'disk' => null,
+                'path' => basename($storedPath),
+                'full_path' => $storedPath
+            ];
+        }
+
+        $path = str_replace('\\', '/', $storedPath);
         $path = ltrim($path, '/');
 
         if (strpos($path, '..') !== false)
