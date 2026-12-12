@@ -30,12 +30,34 @@ class WorkflowController extends Controller
     {
         $title              = "Pengajuan";
         $status             = Status::get();
-        $divisi = DB::table('master_divisi')->orderBy('nama_divisi')->get();
-        $jenis_layanan      = MasterLayanan::where('is_deleted', 0)->orderBy('nama_layanan')->get();
+        $workflowConfigs = DB::table('workflow_configs')
+            ->select('division_id', 'master_layanan_id')
+            ->get();
+
+        $workflowConfigMap = $workflowConfigs
+            ->groupBy('master_layanan_id')
+            ->map(function ($configs) {
+                return $configs->pluck('division_id')->map(function ($divisionId) {
+                    return (string) $divisionId;
+                })->values()->all();
+            })
+            ->toArray();
+
+        $configuredDivisionIds = $workflowConfigs->pluck('division_id')->unique();
+
+        $divisi = DB::table('master_divisi')
+            ->whereIn('id', $configuredDivisionIds)
+            ->orderBy('nama_divisi')
+            ->get();
+
+        $jenis_layanan = MasterLayanan::where('is_deleted', 0)
+            ->whereIn('id', array_keys($workflowConfigMap))
+            ->orderBy('nama_layanan')
+            ->get();
         $jenis_dokumen      = JenisDokumen::where('is_deleted', 0)->orderBy('nama_dokumen')->get();
         $jenis_pengajuan    = JenisPengajuan::where('is_deleted', 0)->orderBy('nama_pengajuan')->get();
 
-        return view('contents.workflow.pengajuan', compact('title', 'divisi', 'jenis_dokumen', 'jenis_pengajuan', 'status', 'jenis_layanan'));
+        return view('contents.workflow.pengajuan', compact('title', 'divisi', 'jenis_dokumen', 'jenis_pengajuan', 'status', 'jenis_layanan', 'workflowConfigMap'));
     }
 
     public function viewVerifikasi()
@@ -363,6 +385,18 @@ class WorkflowController extends Controller
                 'scope'               => 'nullable|string',
                 'document'            => 'nullable|file|mimes:pdf,doc,docx|max:10240',
             ]);
+
+            $workflowConfigured = DB::table('workflow_configs')
+                ->where('division_id', $request->applicant_division_id)
+                ->where('master_layanan_id', $request->jenis_layanan)
+                ->exists();
+
+            if (!$workflowConfigured) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Kombinasi Divisi Pemohon dan Jenis Layanan belum memiliki konfigurasi alur.'
+                ], 422);
+            }
 
 
             /*
