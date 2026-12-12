@@ -274,3 +274,15 @@
 - Tugas berikutnya harus fokus pada alur tiket sederhana, pembatasan berdasarkan divisi tujuan, eskalasi SOP lurus, catatan/lampiran, approval, dan penyelesaian. Jangan menambah kompleksitas di luar itu.
 - Tidak menjalankan pengujian, tidak mengeksekusi SQL, tidak mengubah staging, dan tidak mengubah branch `main`.
 - Waktu pencatatan: **12 Desember 2026, 14:11:38 WIB**.
+
+
+## 12 Desember 2026 — Penguncian hak penanganan tiket per divisi
+
+- Implementasi awal diselaraskan dengan keputusan ticketing sederhana: tindakan penanganan tiket hanya dapat dilakukan user aktif yang divisi akunnya sama dengan divisi tujuan tiket.
+- Pemeriksaan ini diterapkan pada endpoint perubahan status, verifikasi, reviu substansi, legal drafting, dan approval. Akses admin lintas divisi yang sebelumnya tersedia pada pemeriksaan umum tidak menjadi izin untuk menangani tiket lintas divisi.
+- Notifikasi pengajuan baru dan eskalasi tidak lagi ditujukan kepada role global (termasuk Superadmin); penerima dibatasi ke user aktif pada divisi tujuan tiket.
+- Akses baca/admin lintas divisi yang sudah ada tidak diubah pada task ini. Penanganan operasional lintas divisi ditolak oleh guard khusus.
+- Checklist ditambah TKT-008 s.d. TKT-011; seluruhnya Belum diuji.
+- Tidak mengubah urutan workflow existing pada task ini. Penerapan enam urutan SOP sebagai eskalasi ticketing menjadi pekerjaan berikutnya setelah pemetaan layanan/dokumen yang sah dipastikan; tidak ada pemetaan yang ditebak.
+- Tidak menjalankan test, tidak mengeksekusi SQL, tidak mengubah staging, dan tidak mengubah branch `main`.
+- Waktu pencatatan: **12 Desember 2026, 14:15:07 WIB**.
