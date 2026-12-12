@@ -128,6 +128,38 @@
     </div>
 </div>
 
+@if((int) Auth::user()->role_id === 1)
+<div class="modal fade" id="modal-assign-division">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Tetapkan Divisi Tujuan</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="assign-submission-id">
+
+                <div class="form-group">
+                    <label for="assign-id-divisi">Divisi Tujuan</label>
+                    <select id="assign-id-divisi" class="form-control" required>
+                        <option value="">-- Pilih Divisi --</option>
+                        @foreach($divisions as $division)
+                            <option value="{{ $division->id }}">{{ $division->nama_divisi }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-success" onclick="saveAssignedDivision()">Simpan</button>
+            </div>
+        </div>
+    </div>
+</div>
+@endif
+
 @include('contents.workflow.form-pengajuan')
 @endsection
 
@@ -152,6 +184,50 @@
         $(function() {
             loadDataPengajuan()
         })
+
+        function openAssignDivision(submissionId)
+        {
+            $('#assign-submission-id').val(submissionId)
+            $('#assign-id-divisi').val('')
+            $('#modal-assign-division').modal('show')
+        }
+
+        function saveAssignedDivision()
+        {
+            var submission_id = $('#assign-submission-id').val()
+            var id_divisi_tujuan = $('#assign-id-divisi').val()
+
+            $.post('{{ route('workflow.assign-division') }}', {
+                submission_id,
+                id_divisi_tujuan,
+                _token: '{{csrf_token()}}'
+            }, function(e) {
+                if (e.status == "success")
+                {
+                    Toast.fire({
+                        icon: 'success',
+                        title: e.message
+                    })
+
+                    $('#modal-assign-division').modal('hide')
+                    loadDataPengajuan()
+                }
+                else
+                {
+                    Toast.fire({
+                        icon: 'error',
+                        title: e.message
+                    })
+                }
+            }).fail(function(xhr) {
+                Toast.fire({
+                    icon: 'error',
+                    title: xhr.responseJSON && xhr.responseJSON.message
+                        ? xhr.responseJSON.message
+                        : 'Gagal menetapkan divisi tujuan.'
+                })
+            })
+        }
 
         function loadDataPengajuan()
         {
