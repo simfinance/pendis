@@ -21,6 +21,8 @@ Dokumen induk untuk seluruh pengujian perubahan PENDIS. Pengujian ditunda sampai
 - [ ] DB-005 — Pastikan indeks yang didefinisikan SQL terbentuk dan tidak ada kolom/tabel existing yang terhapus atau tertimpa. **Belum diuji**
 - [ ] DB-006 — Jalankan ulang skrip untuk memeriksa perilaku idempotensi pada MariaDB versi target. **Belum diuji**
 - [ ] DB-007 — Pastikan data lama tidak otomatis dipetakan dari `unit_pemohon` ke divisi tujuan. **Belum diuji**
+- [ ] DB-008 — Jalankan skrip `2026-12-12_master_jenis_pengajuan.sql` dan pastikan sembilan pilihan tambahan muncul aktif tanpa menghapus dua pilihan lama. **Belum diuji**
+- [ ] DB-009 — Jalankan ulang skrip jenis pengajuan dan pastikan tidak membuat duplikasi nama. **Belum diuji**
 
 ## B. Manajemen user, role, dan divisi
 
@@ -118,3 +120,10 @@ Task yang selesai: inventarisasi enam SOP sumber dan pemetaan perbedaan alur ter
 Task yang selesai: menetapkan desain penugasan aktor SOP yang sederhana, tanpa role jabatan baru atau workflow engine.
 - Tambahkan cakupan pengujian ACT-001 s.d. ACT-006.
 - Seluruh skenario berstatus Belum diuji; pengujian tetap ditunda sampai tahap akhir.
+
+
+### 12 Desember 2026 — Penambahan master jenis pengajuan
+
+Task yang selesai: menyiapkan skrip SQL langsung untuk sembilan jenis pengajuan tambahan sebagai pilihan master, tanpa pemetaan workflow otomatis.
+- Tambahkan cakupan pengujian DB-008 dan DB-009.
+- SQL belum dieksekusi; semua skenario berstatus Belum diuji.
