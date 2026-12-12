@@ -809,7 +809,9 @@ class WorkflowController extends Controller
             $recipients = collect();
             $statusLabel = $state === 'completed'
                 ? 'Selesai'
-                : ($state === 'rejected' ? 'Ditolak' : $nextStep->nama_tahapan);
+                : ($state === 'rejected'
+                    ? 'Ditolak'
+                    : ($nextStep ? $nextStep->nama_tahapan : 'Dalam Proses'));
 
             if ($nextStep)
             {
