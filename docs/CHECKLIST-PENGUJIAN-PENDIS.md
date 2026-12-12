@@ -150,3 +150,11 @@ Task yang selesai: mencatat keputusan bahwa seluruh pengembalian pada enam SOP k
 - [ ] SOP-015 — Pengajuan ulang tidak menghapus riwayat/catatan/dokumen putaran sebelumnya dan dicatat pada submission yang sama. **Belum diuji**
 - [ ] SOP-016 — Pengajuan non-SOP (`sop_code` NULL) tetap mengikuti workflow existing saat dikembalikan/diajukan ulang. **Belum diuji**
 - Semua skenario baru berstatus Belum diuji; tidak ada pengujian dijalankan pada task ini.
+
+
+### 12 Desember 2026 — Penyelarasan mass-assignment state submission
+
+Task yang selesai: memperbarui whitelist `Submission::$fillable` agar kolom divisi tujuan dan state SOP yang telah disiapkan dapat disimpan melalui mass-assignment Eloquent.
+- [ ] DB-012 — Setelah SQL divisi dan minimum state SOP diterapkan, simpan submission dengan `id_divisi_tujuan`, `sop_code`, `sop_step`, dan `sop_assigned_user_id`; pastikan seluruh nilai tersimpan sesuai input. **Belum diuji**
+- [ ] REG-006 — Buat/perbarui submission non-SOP tanpa tiga atribut SOP; pastikan ketiganya tetap NULL dan alur existing tidak berubah. **Belum diuji**
+- [ ] DB-012 dan REG-006 belum dijalankan; tidak ada SQL atau pengujian yang dilakukan pada task ini.
