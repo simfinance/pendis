@@ -177,7 +177,7 @@ Pada export, master jenis pengajuan hanya berisi dua pilihan lama: "Telaah dan P
 1. Enam SOP memerlukan enam alur statis yang jelas. Jangan menggunakan satu alur generik empat tahap sebagai pengganti urutan SOP.
 2. Workflow lama empat tahap dipertahankan untuk pengajuan existing/non-SOP agar tidak merusak proses yang sudah berjalan.
 3. Setiap alur SOP perlu menyimpan penanda SOP dan tahap aktif, serta riwayat perpindahan langkah yang relevan. Rincian skema SQL disusun setelah desain statis disetujui dan dibandingkan dengan schema DB aktual.
-4. Pelaksana/aktor menggunakan akun pengguna existing yang ditetapkan sesuai lane SOP dan divisi pemroses. Validasi akun mengikuti aturan akun dan pembagian divisi yang sudah berlaku; `menu_group` tetap menjadi hak akses aplikasi dan tidak dibuat role jabatan SOP baru.
+4. Aksi pada setiap lane SOP diotorisasi berdasarkan role user existing dari `menu_group`, bukan ID akun tertentu. User harus aktif dan berada pada divisi pemroses yang sesuai. Penambahan atau pengurangan akun tidak mengubah kewenangan tahap selama masih ada user aktif dengan role yang disyaratkan. Nama jabatan pada lane SOP tidak otomatis dipetakan ke nama role aplikasi; pemetaan role yang sah harus ditetapkan tanpa membuat role jabatan baru.
 5. Setiap langkah digital yang benar-benar dilakukan di PENDIS dapat direkam sebagai aktivitas. Aktivitas manual/eksternal tidak boleh dibuat sebagai event palsu.
 6. Dokumen sumber, output antara, draft final, dan dokumen hasil akhir dipetakan ke checkpoint unggah/unduh yang sesuai. Paraf digital dan tanda tangan elektronik tidak diperlukan; pengesahan pejabat cukup dilakukan melalui aksi approval di aplikasi pada langkah SOP yang relevan.
 7. Ketentuan pengembalian yang berlaku untuk keenam SOP: setiap pengembalian dikirim kepada pemohon disertai catatan perbaikan. Setelah pemohon memperbaiki dan mengajukan ulang, proses SOP direset ke langkah 1. Tidak ada pengembalian ke langkah sebelumnya atau melanjutkan dari langkah yang terakhir diproses. Riwayat putaran sebelumnya tetap disimpan.
@@ -186,9 +186,9 @@ Pada export, master jenis pengajuan hanya berisi dua pilihan lama: "Telaah dan P
 ## 6. Keputusan teknis implementasi minimum
 
 1. `menu_group` tetap menjadi sumber role/hak akses aplikasi. Tidak dibuat role atau akun jabatan baru untuk Ketua Tim, Kasubtim, Sekretaris, Direktur, atau Pelaksana.
-2. Aktor SOP ditetapkan per pengajuan kepada satu akun pengguna existing yang berada pada divisi pemroses pengajuan. Penetapan akun mengikuti aturan akun dan pembagian divisi yang sudah berlaku serta lane langkah SOP; tidak dilakukan pemetaan role aplikasi secara otomatis.
+2. Kewenangan menjalankan langkah SOP ditetapkan per tahap menggunakan satu role aplikasi existing dari `menu_group`, bukan satu akun pengguna. Setiap user aktif dengan role tersebut dapat menjalankan aksi selama memenuhi pembatasan divisi. Perubahan jumlah akun tidak mengubah role yang disyaratkan.
 3. Tidak menambah tabel role khusus untuk Ketua Tim, Kasubtim, Sekretaris, Direktur, atau Pelaksana. Tidak menambah editor workflow, tabel konfigurasi langkah dinamis, maupun mesin aturan.
-4. Implementasi aplikasi dibatasi pada enam alur statis. Data langkah dan perpindahan langkah ditulis eksplisit di kode; status aktif dan penanggung jawab saat ini disimpan secara sederhana pada pengajuan. Riwayat memakai fasilitas `history` existing.
+4. Implementasi aplikasi dibatasi pada enam alur statis. Data langkah dan perpindahan langkah ditulis eksplisit di kode; status aktif dan role yang berwenang saat ini disimpan secara sederhana pada pengajuan. Riwayat memakai fasilitas `history` existing.
 5. Sebelum menambah kolom SQL, periksa kembali struktur tabel `submissions` dan `history` pada export database. Perubahan database tetap satu skrip SQL langsung; tidak menggunakan Laravel migration.
 6. Persetujuan/pengesahan pejabat dilakukan melalui aksi approval di aplikasi pada langkah SOP yang relevan. Tidak diperlukan paraf digital maupun tanda tangan elektronik. Dokumen hasil/keluaran tetap disimpan pada checkpoint digital yang relevan.
 7. Langkah manual atau eksternal (termasuk pengolahan pada platform SKM) tidak ditampilkan sebagai aktivitas PENDIS yang seolah-olah dilakukan di aplikasi. Petugas hanya mencatat checkpoint digital ketika mengunggah atau menyerahkan hasil yang memang tersedia.
@@ -199,7 +199,7 @@ Desain ini dipilih untuk menjaga biaya dan pemeliharaan tetap rendah. Tidak ada 
 
 - Tidak ada lagi ambiguitas target pengembalian: seluruh pengembalian diarahkan kepada pemohon dan pengajuan ulang memulai proses dari langkah 1.
 - Keputusan paraf/pengesahan telah ditetapkan: tidak diperlukan paraf digital atau tanda tangan elektronik; pengesahan cukup melalui approval di aplikasi.
-- Penetapan akun mengikuti aturan akun dan pembagian divisi yang sudah berlaku. Implementasi tidak membuat role jabatan baru dan tidak menyimpulkan lane SOP secara otomatis dari `menu_group`.
+- Kewenangan aksi menggunakan role aplikasi existing dari `menu_group`, bukan ID akun tertentu. Implementasi tidak membuat role jabatan baru. Pemetaan role existing ke lane SOP tetap harus disetujui dan tidak boleh ditebak.
 
 ## 8. Sumber
 
