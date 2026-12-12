@@ -23,7 +23,7 @@ Dokumen induk untuk seluruh pengujian perubahan PENDIS. Pengujian ditunda sampai
 - [ ] DB-007 — Pastikan data lama tidak otomatis dipetakan dari `unit_pemohon` ke divisi tujuan. **Belum diuji**
 - [ ] DB-008 — Jalankan skrip `2026-12-12_master_jenis_pengajuan.sql` dan pastikan sembilan pilihan tambahan muncul aktif tanpa menghapus dua pilihan lama. **Belum diuji**
 - [ ] DB-009 — Jalankan ulang skrip jenis pengajuan dan pastikan tidak membuat duplikasi nama. **Belum diuji**
-- [ ] DB-010 — Jalankan skrip `2026-12-12_sop_minimum_state.sql` setelah skrip divisi; pastikan tiga kolom SOP dan indeks terbentuk tanpa mengubah data lama. **Belum diuji**
+- [ ] DB-010 — Jalankan skrip `2026-12-12_sop_minimum_state.sql` setelah skrip divisi; pastikan tiga kolom SOP (`sop_code`, `sop_step`, `sop_required_role_id`) dan indeks terbentuk tanpa mengubah data lama. **Belum diuji**
 - [ ] DB-011 — Jalankan ulang skrip state SOP dan pastikan tidak gagal/menambah kolom atau indeks duplikat pada MariaDB versi target. **Belum diuji**
 
 ## B. Manajemen user, role, dan divisi
@@ -96,12 +96,12 @@ Dokumen induk untuk seluruh pengujian perubahan PENDIS. Pengujian ditunda sampai
 ## H. Penugasan aktor SOP
 
 - [ ] ACT-001 — Role aplikasi tetap dibaca dari `menu_group` dan tidak dipakai untuk menyimpulkan jabatan/lane SOP. **Belum diuji**
-- [ ] ACT-002 — Penanggung jawab langkah SOP dapat ditetapkan kepada akun tertentu dalam divisi pemroses yang benar. **Belum diuji**
-- [ ] ACT-003 — Akun dari divisi lain atau akun tanpa divisi tidak dapat ditetapkan sebagai pelaksana langkah pengajuan tersebut. **Belum diuji**
-- [ ] ACT-004 — Pengguna yang bukan penanggung jawab langkah aktif tidak dapat menjalankan aksi langkah tersebut. **Belum diuji**
+- [ ] ACT-002 — Role yang berwenang pada langkah SOP berasal dari `menu_group` dan disimpan pada `sop_required_role_id`, bukan sebagai ID akun. **Belum diuji**
+- [ ] ACT-003 — User aktif dengan role yang sesuai dan divisi yang benar dapat menjalankan langkah; user dari divisi lain atau tanpa divisi ditolak (kecuali pengecualian Superadmin yang berlaku). **Belum diuji**
+- [ ] ACT-004 — User dengan role berbeda dari `sop_required_role_id` tidak dapat menjalankan aksi langkah aktif meskipun berada pada divisi yang sama. **Belum diuji**
 - [ ] ACT-005 — Perpindahan langkah mencatat pelaku dan aktivitas digital melalui tabel `history` existing tanpa membuat riwayat palsu untuk aktivitas offline/eksternal. **Belum diuji**
 - [ ] ACT-006 — Persetujuan/paraf/pengesahan eksternal hanya dicatat melalui dokumen hasil yang diunggah; aplikasi tidak mengklaim menyediakan tanda tangan elektronik. **Belum diuji**
-- [ ] ACT-008 — Penugasan aktor SOP menggunakan akun pengguna existing sesuai lane dan divisi berdasarkan aturan akun yang berlaku; tidak membuat role jabatan baru atau menetapkan lane otomatis dari `menu_group`. **Belum diuji**
+- [ ] ACT-008 — Penambahan, pengurangan, penonaktifan, atau penggantian akun tidak mengubah hak tahap selama tersedia user aktif dengan role yang disyaratkan. **Belum diuji**
 - [ ] ACT-007 — Penanggung jawab langkah aktif dapat berganti secara atomik saat langkah SOP berpindah; pengguna yang tidak ditugaskan tidak dapat mengambil alih tindakan. **Belum diuji**
 
 ## Riwayat Penambahan Checklist
@@ -158,7 +158,7 @@ Task yang selesai: mencatat keputusan bahwa seluruh pengembalian pada enam SOP k
 ### 12 Desember 2026 — Penyelarasan mass-assignment state submission
 
 Task yang selesai: memperbarui whitelist `Submission::$fillable` agar kolom divisi tujuan dan state SOP yang telah disiapkan dapat disimpan melalui mass-assignment Eloquent.
-- [ ] DB-012 — Setelah SQL divisi dan minimum state SOP diterapkan, simpan submission dengan `id_divisi_tujuan`, `sop_code`, `sop_step`, dan `sop_assigned_user_id`; pastikan seluruh nilai tersimpan sesuai input. **Belum diuji**
+- [ ] DB-012 — Setelah SQL divisi dan minimum state SOP diterapkan, simpan submission dengan `id_divisi_tujuan`, `sop_code`, `sop_step`, dan `sop_required_role_id`; pastikan seluruh nilai tersimpan sesuai input. **Belum diuji**
 - [ ] REG-006 — Buat/perbarui submission non-SOP tanpa tiga atribut SOP; pastikan ketiganya tetap NULL dan alur existing tidak berubah. **Belum diuji**
 - [ ] DB-012 dan REG-006 belum dijalankan; tidak ada SQL atau pengujian yang dilakukan pada task ini.
 
@@ -174,3 +174,10 @@ Task yang selesai: menghapus dua butir keputusan pengembalian yang sudah diganti
 Task yang selesai: mencatat bahwa paraf digital/tanda tangan elektronik tidak diperlukan; pengesahan dilakukan melalui approval di aplikasi. Penugasan aktor menggunakan akun existing sesuai aturan akun dan pembagian divisi yang berlaku, tanpa role jabatan baru.
 - Tambahkan SOP-017 untuk approval pejabat di aplikasi dan ACT-008 untuk penugasan akun existing; status keduanya Belum diuji.
 - Pengujian tetap ditunda sampai tahap akhir.
+
+### 12 Desember 2026 — Perubahan mekanisme aktor SOP menjadi berbasis role
+
+Task yang selesai: mengganti referensi penanggung jawab akun menjadi role aplikasi aktif dari `menu_group`, menyiapkan pemeriksaan backend terhadap status aktif, role, dan divisi, tanpa membuat role jabatan baru.
+- [ ] DB-013 — Kolom `sop_required_role_id` tersedia dan indeks state SOP menggunakan role, bukan ID akun. **Belum diuji**
+- [ ] ACT-009 — User aktif dengan role yang disyaratkan dapat memproses langkah tanpa terikat pada satu akun; user nonaktif atau role tidak cocok ditolak. **Belum diuji**
+- Semua skenario baru berstatus Belum diuji; pengujian tetap ditunda sampai tahap akhir.
