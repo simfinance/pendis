@@ -128,11 +128,11 @@
                             <div class="form-group mb-0">
 
                                 <label class="text-muted">
-                                    Unit Pemohon
+                                    Divisi Pemohon
                                 </label>
 
                                 <div class="font-weight-bold">
-                                    {{ $submission->nama_unit_kerja ?? $submission->unit_pemohon }}
+                                    {{ $submission->nama_divisi_pemohon ?? $submission->unit_pemohon }}
                                 </div>
 
                             </div>
