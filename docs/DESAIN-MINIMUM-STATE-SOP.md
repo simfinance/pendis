@@ -84,3 +84,22 @@ Ketentuan ini telah dikonfirmasi untuk seluruh enam SOP:
 6. Ketentuan ini berlaku untuk semua jenis pengembalian pada keenam SOP, termasuk verifikasi kelengkapan, pemeriksaan draft, dan hasil yang tidak memenuhi syarat. Ini menggantikan interpretasi teknis "kembali ke tahap sebelumnya" untuk alur aplikasi PENDIS.
 
 Reset langkah dan penugasan awal harus dilakukan dalam satu transaksi database saat pemohon mengajukan ulang. Perubahan ini hanya berlaku untuk submission yang memiliki `sop_code`; pengajuan non-SOP tetap mengikuti workflow existing.
+
+
+## 9. Keputusan terbaru: model ticketing sederhana
+
+Bagian ini **menggantikan rancangan role per langkah pada Bagian 3–7** apabila ada pertentangan.
+
+PENDIS menggunakan model ticketing sederhana:
+- Satu submission menjadi satu tiket.
+- Tiket dimiliki oleh satu divisi tujuan.
+- Hanya user aktif pada divisi tujuan yang dapat melihat dan menangani tiket tersebut, dengan pemeriksaan backend.
+- Eskalasi berjalan lurus mengikuti urutan aktivitas SOP. Tidak ada workflow engine, konfigurasi aktor/lane per langkah, atau pembatasan tindakan berdasarkan `sop_required_role_id`.
+- Role aplikasi existing tetap dipakai untuk hak akses aplikasi secara umum, bukan untuk memetakan jabatan SOP satu per satu.
+- Approval pejabat dilakukan melalui aksi approval di aplikasi; tidak ada paraf digital atau tanda tangan elektronik.
+- Pengembalian selalu kepada pemohon. Setelah diperbaiki dan diajukan ulang, tiket memulai lagi dari langkah pertama. Riwayat dan dokumen sebelumnya dipertahankan.
+- Selesai berarti seluruh eskalasi yang diwajibkan SOP telah dilalui dan tiket ditutup.
+
+Dengan keputusan ini, kolom `sop_required_role_id` dan service `SopWorkflowAuthorization` yang sempat disiapkan tidak menjadi kebutuhan desain final dan tidak boleh dipakai sebagai guard per langkah. Jangan mengeksekusi SQL untuk menambah kolom tersebut hanya berdasarkan rancangan lama. Struktur state yang benar-benar diperlukan akan ditentukan secara minimal saat implementasi ticketing, setelah diperiksa terhadap schema yang berlaku.
+
+Pemetaan jenis layanan/dokumen ke enam SOP tetap harus akurat sebelum tiket diarahkan ke salah satu alur; jangan menebak pemetaan.
