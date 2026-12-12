@@ -326,21 +326,22 @@ class WorkflowController extends Controller
                 Auth::id()
             );
 
-            $recipients = DB::table('users')
-                ->join('menu_akses', 'menu_akses.userid', '=', 'users.user')
-                ->where('users.is_active', 1)
-                ->where('users.id_divisi', $submission->divisi_pemohon_id)
-                ->where('menu_akses.menu_group_id', $firstStep->menu_group_id)
-                ->select('users.id', 'users.email')
-                ->get();
+            $recipients = $this->workflowStepRecipients(
+                $firstStep->menu_group_id,
+                $submission->divisi_pemohon_id
+            );
 
-            $recipientIds = $recipients->pluck('id')->all();
+            $recipientIds = $recipients->pluck('id')
+                ->push((int) Auth::id())
+                ->unique()
+                ->values()
+                ->all();
 
             $notificationService->sendToUsers(
                 $recipientIds,
                 'Pengajuan Baru',
                 'Pengajuan ' . $submission->code . ' memerlukan tindak lanjut pada tahap ' . $firstStep->nama_tahapan . '.',
-                route('workflow.steps'),
+                route('workflow.detail-pengajuan', ['id' => $submission->id]),
                 $submission->id,
                 'WORKFLOW_ASSIGNMENT'
             );
@@ -349,9 +350,18 @@ class WorkflowController extends Controller
                 ->where('id', $submission->tipe_pengajuan)
                 ->value('nama_pengajuan') ?: 'Pengajuan';
 
-            foreach ($recipients as $recipient)
+            $emailRecipients = $recipients->pluck('email')
+                ->push($submission->email_pemohon)
+                ->filter(function ($email)
+                {
+                    return filter_var($email, FILTER_VALIDATE_EMAIL);
+                })
+                ->unique()
+                ->values();
+
+            foreach ($emailRecipients as $recipientEmail)
             {
-                sendSubmissionStatusEmail($recipient->email, [
+                sendSubmissionStatusEmail($recipientEmail, [
                     'kode_pengajuan' => $submission->code,
                     'judul_pengajuan' => $submission->judul,
                     'jenis_pengajuan' => $serviceName,
@@ -470,18 +480,33 @@ class WorkflowController extends Controller
                 $validated['applicant_division_id']
             );
 
+            $notificationUserIds = $recipients->pluck('id')
+                ->push((int) Auth::id())
+                ->unique()
+                ->values()
+                ->all();
+
             $notificationService->sendToUsers(
-                $recipients->pluck('id')->all(),
+                $notificationUserIds,
                 'Pengajuan Diajukan Ulang',
                 'Pengajuan ' . $submission->code . ' telah diperbaiki dan memerlukan tindak lanjut pada tahap ' . $firstStep->nama_tahapan . '.',
-                route('workflow.steps'),
+                route('workflow.detail-pengajuan', ['id' => $submission->id]),
                 $submission->id,
                 'WORKFLOW_ASSIGNMENT'
             );
 
-            foreach ($recipients as $recipient)
+            $emailRecipients = $recipients->pluck('email')
+                ->push($validated['email_pemohon'])
+                ->filter(function ($email)
+                {
+                    return filter_var($email, FILTER_VALIDATE_EMAIL);
+                })
+                ->unique()
+                ->values();
+
+            foreach ($emailRecipients as $recipientEmail)
             {
-                sendSubmissionStatusEmail($recipient->email, [
+                sendSubmissionStatusEmail($recipientEmail, [
                     'kode_pengajuan' => $submission->code,
                     'judul_pengajuan' => $validated['title'],
                     'jenis_pengajuan' => JenisPengajuan::where('id', $validated['submission_type'])->value('nama_pengajuan') ?: 'Pengajuan',
@@ -781,38 +806,64 @@ class WorkflowController extends Controller
                 'userid' => Auth::id()
             ]);
 
+            $recipients = collect();
+            $statusLabel = $state === 'completed'
+                ? 'Selesai'
+                : ($state === 'rejected' ? 'Ditolak' : $nextStep->nama_tahapan);
+
             if ($nextStep)
             {
                 $recipients = $this->workflowStepRecipients(
                     $nextStep->menu_group_id,
                     $submission->divisi_pemohon_id
                 );
+            }
 
-                $recipientIds = $recipients->pluck('id')->all();
+            $notificationUserIds = $recipients->pluck('id')
+                ->push((int) $submission->created_by)
+                ->unique()
+                ->values()
+                ->all();
 
-                $notificationService->sendToUsers(
-                    $recipientIds,
-                    'Tugas Workflow Baru',
-                    'Pengajuan ' . $submission->code . ' memerlukan tindak lanjut pada tahap ' . $nextStep->nama_tahapan . '.',
-                    route('workflow.steps'),
-                    $submission->id,
-                    'WORKFLOW_ASSIGNMENT'
-                );
+            $notificationTitle = $nextStep
+                ? 'Tugas Workflow Baru'
+                : ($state === 'completed' ? 'Pengajuan Selesai' : 'Pengajuan Ditolak');
 
-                $serviceName = DB::table('master_jenis_pengajuan')
-                    ->where('id', $submission->tipe_pengajuan)
-                    ->value('nama_pengajuan') ?: 'Pengajuan';
+            $notificationMessage = $nextStep
+                ? 'Pengajuan ' . $submission->code . ' memerlukan tindak lanjut pada tahap ' . $nextStep->nama_tahapan . '.'
+                : 'Pengajuan ' . $submission->code . ' telah ' . strtolower($statusLabel) . '.';
 
-                foreach ($recipients as $recipient)
+            $notificationService->sendToUsers(
+                $notificationUserIds,
+                $notificationTitle,
+                $notificationMessage,
+                route('workflow.detail-pengajuan', ['id' => $submission->id]),
+                $submission->id,
+                'WORKFLOW_ASSIGNMENT'
+            );
+
+            $serviceName = DB::table('master_jenis_pengajuan')
+                ->where('id', $submission->tipe_pengajuan)
+                ->value('nama_pengajuan') ?: 'Pengajuan';
+
+            $emailRecipients = $recipients->pluck('email')
+                ->push($submission->email_pemohon)
+                ->filter(function ($email)
                 {
-                    sendSubmissionStatusEmail($recipient->email, [
-                        'kode_pengajuan' => $submission->code,
-                        'judul_pengajuan' => $submission->judul,
-                        'jenis_pengajuan' => $serviceName,
-                        'status' => $nextStep->nama_tahapan,
-                        'waktu_pembaruan' => now()->format('d/m/Y H:i') . ' WIB',
-                    ]);
-                }
+                    return filter_var($email, FILTER_VALIDATE_EMAIL);
+                })
+                ->unique()
+                ->values();
+
+            foreach ($emailRecipients as $recipientEmail)
+            {
+                sendSubmissionStatusEmail($recipientEmail, [
+                    'kode_pengajuan' => $submission->code,
+                    'judul_pengajuan' => $submission->judul,
+                    'jenis_pengajuan' => $serviceName,
+                    'status' => $statusLabel,
+                    'waktu_pembaruan' => now()->format('d/m/Y H:i') . ' WIB',
+                ]);
             }
 
             DB::commit();
@@ -886,11 +937,19 @@ class WorkflowController extends Controller
     private function workflowStepRecipients($menuGroupId, $divisionId)
     {
         return DB::table('users')
-            ->join('menu_akses', 'menu_akses.userid', '=', 'users.user')
+            ->leftJoin('menu_akses', 'menu_akses.userid', '=', 'users.user')
             ->where('users.is_active', 1)
-            ->where('users.id_divisi', $divisionId)
-            ->where('menu_akses.menu_group_id', $menuGroupId)
+            ->where(function ($query) use ($menuGroupId, $divisionId)
+            {
+                $query->where('users.role_id', 1)
+                    ->orWhere(function ($accessQuery) use ($menuGroupId, $divisionId)
+                    {
+                        $accessQuery->where('users.id_divisi', $divisionId)
+                            ->where('menu_akses.menu_group_id', $menuGroupId);
+                    });
+            })
             ->select('users.id', 'users.email')
+            ->distinct()
             ->get();
     }
 
