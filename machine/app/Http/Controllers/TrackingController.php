@@ -34,15 +34,15 @@ class TrackingController extends Controller
         $submissions = Submission::query()
             ->select(
                 'submissions.*',
-                'master_status.nama_status as nama_status',
-                'master_status.deskripsi as deskripsi',
-                DB::raw("COALESCE(master_divisi.nama_divisi, CONCAT(submissions.unit_pemohon, ' (data lama)')) AS nama_divisi_pemohon")
+                DB::raw("COALESCE(workflow_config_steps.nama_tahapan, CASE WHEN submissions.submission_state = 'completed' THEN 'Selesai' WHEN submissions.submission_state = 'rejected' THEN 'Ditolak' ELSE 'Dalam Proses' END) AS nama_status"),
+                DB::raw("COALESCE(workflow_config_steps.nama_tahapan, submissions.submission_state) AS deskripsi"),
+                DB::raw("master_divisi.nama_divisi AS nama_divisi_pemohon")
             )
             ->leftJoin(
-                'master_status',
-                'submissions.status',
+                'workflow_config_steps',
+                'submissions.current_workflow_step_id',
                 '=',
-                'master_status.id'
+                'workflow_config_steps.id'
             )
             ->leftJoin(
                 'master_divisi',
