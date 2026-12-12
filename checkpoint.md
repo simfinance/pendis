@@ -260,3 +260,17 @@
 - Data export 09 Desember 2026 menunjukkan `menu_group` berisi Superadmin, Operator Unit, Verifikator, Reviewer, dan Pimpinan. Export belum membuktikan pemetaan formal lima role tersebut ke seluruh jabatan/lane enam SOP; tidak dibuat pemetaan asumsi.
 - Checklist ditambah DB-013 dan ACT-009; semua skenario tetap Belum diuji. Tidak menjalankan test, tidak mengeksekusi SQL, tidak mengubah staging, dan tidak mengubah `main`.
 - Waktu pencatatan: **12 Desember 2026, 13:53:48 WIB**.
+
+
+## 12 Desember 2026 — Koreksi arah: PENDIS dikunci sebagai ticketing sederhana
+
+- User menegaskan bahwa PENDIS hanya perlu bekerja seperti aplikasi ticketing dengan eskalasi, bukan workflow/otorisasi yang rumit.
+- Keputusan final: satu pengajuan adalah satu tiket; tiket dimiliki oleh satu divisi tujuan; hanya user aktif dari divisi terkait yang dapat melihat dan menangani tiket; eskalasi bergerak lurus mengikuti urutan SOP sampai selesai.
+- Role aplikasi existing tetap berlaku untuk hak akses aplikasi secara umum. Tidak ada penugasan atau pemeriksaan role khusus untuk setiap langkah SOP. Tidak ada workflow engine.
+- Pengembalian tetap kepada pemohon; setelah diperbaiki dan diajukan ulang, tiket dimulai lagi dari langkah pertama. Riwayat dan dokumen sebelumnya dipertahankan.
+- Approval pejabat dilakukan melalui aksi approval di aplikasi; tidak diperlukan paraf digital atau tanda tangan elektronik. Admin tetap memiliki akses lintas divisi untuk administrasi.
+- Koreksi atas pekerjaan pada checkpoint sebelumnya (13:53:48 WIB): saya terlalu jauh mengembangkan otorisasi role per langkah, mengganti state menjadi `sop_required_role_id`, menambah SQL untuk kolom tersebut, dan membuat service `SopWorkflowAuthorization`. Itu tidak diperlukan untuk model ticketing yang kini ditegaskan. Service tersebut belum dihubungkan ke endpoint dan SQL belum dieksekusi, sehingga belum mengubah perilaku workflow aplikasi atau database aktif. Persiapan itu tidak boleh diteruskan sebagai dasar implementasi.
+- Dokumen keputusan, desain minimum, dan checklist diperbarui untuk menempatkan model ticketing ini sebagai keputusan yang mengikat. Checklist TKT-001 s.d. TKT-007 ditambahkan dan seluruhnya Belum diuji.
+- Tugas berikutnya harus fokus pada alur tiket sederhana, pembatasan berdasarkan divisi tujuan, eskalasi SOP lurus, catatan/lampiran, approval, dan penyelesaian. Jangan menambah kompleksitas di luar itu.
+- Tidak menjalankan pengujian, tidak mengeksekusi SQL, tidak mengubah staging, dan tidak mengubah branch `main`.
+- Waktu pencatatan: **12 Desember 2026, 14:11:38 WIB**.
