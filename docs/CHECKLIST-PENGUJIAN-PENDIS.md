@@ -102,7 +102,7 @@ Dokumen induk untuk seluruh pengujian perubahan PENDIS. Pengujian ditunda sampai
 - [ ] ACT-005 — Perpindahan langkah mencatat pelaku dan aktivitas digital melalui tabel `history` existing tanpa membuat riwayat palsu untuk aktivitas offline/eksternal. **Belum diuji**
 - [ ] ACT-006 — Persetujuan/paraf/pengesahan eksternal hanya dicatat melalui dokumen hasil yang diunggah; aplikasi tidak mengklaim menyediakan tanda tangan elektronik. **Belum diuji**
 - [ ] ACT-008 — Penambahan, pengurangan, penonaktifan, atau penggantian akun tidak mengubah hak tahap selama tersedia user aktif dengan role yang disyaratkan. **Belum diuji**
-- [ ] ACT-007 — Penanggung jawab langkah aktif dapat berganti secara atomik saat langkah SOP berpindah; pengguna yang tidak ditugaskan tidak dapat mengambil alih tindakan. **Belum diuji**
+- [ ] ACT-007 — Role yang berwenang pada langkah aktif berubah secara atomik saat langkah SOP berpindah; user dengan role tahap sebelumnya tidak dapat mengambil alih tindakan. **Belum diuji**
 
 ## Riwayat Penambahan Checklist
 
@@ -148,7 +148,7 @@ Task yang selesai: pemeriksaan struktur `submissions` dan `history` pada schema 
 
 Task yang selesai: mencatat keputusan bahwa seluruh pengembalian pada enam SOP kembali kepada pemohon; setelah diperbaiki dan diajukan ulang, proses dimulai kembali dari langkah 1.
 - [ ] SOP-013 — Pada setiap langkah pengembalian keenam SOP, pengajuan kembali ke pemohon dengan catatan perbaikan dan tidak dapat diproses petugas sebelum diajukan ulang. **Belum diuji**
-- [ ] SOP-014 — Setelah pemohon mengajukan ulang, `sop_step` kembali ke 1 dan penanggung jawab langkah pertama ditetapkan sesuai lane SOP. **Belum diuji**
+- [ ] SOP-014 — Setelah pemohon mengajukan ulang, `sop_step` kembali ke 1 dan role yang berwenang ditetapkan kembali sesuai lane langkah pertama SOP. **Belum diuji**
 - [ ] SOP-015 — Pengajuan ulang tidak menghapus riwayat/catatan/dokumen putaran sebelumnya dan dicatat pada submission yang sama. **Belum diuji**
 - [ ] SOP-016 — Pengajuan non-SOP (`sop_code` NULL) tetap mengikuti workflow existing saat dikembalikan/diajukan ulang. **Belum diuji**
 - [ ] DOC-001 — Dokumen desain minimum dan urutan kerja konsisten dengan keputusan final bahwa seluruh pengembalian enam SOP kembali ke pemohon dan pengajuan ulang dimulai dari langkah 1; tidak ada lagi instruksi tertunda yang bertentangan. **Belum diuji**
@@ -171,7 +171,7 @@ Task yang selesai: menghapus dua butir keputusan pengembalian yang sudah diganti
 
 ### 12 Desember 2026 — Keputusan approval aplikasi dan akun existing
 
-Task yang selesai: mencatat bahwa paraf digital/tanda tangan elektronik tidak diperlukan; pengesahan dilakukan melalui approval di aplikasi. Penugasan aktor menggunakan akun existing sesuai aturan akun dan pembagian divisi yang berlaku, tanpa role jabatan baru.
+Task yang selesai: mencatat bahwa paraf digital/tanda tangan elektronik tidak diperlukan; pengesahan dilakukan melalui approval di aplikasi. Pada saat keputusan awal, aktor masih dicatat menggunakan akun existing; ketentuan itu kemudian diperbarui oleh keputusan role-based pada catatan berikutnya.
 - Tambahkan SOP-017 untuk approval pejabat di aplikasi dan ACT-008 untuk penugasan akun existing; status keduanya Belum diuji.
 - Pengujian tetap ditunda sampai tahap akhir.
 
