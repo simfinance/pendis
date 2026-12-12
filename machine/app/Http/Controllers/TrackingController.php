@@ -29,7 +29,7 @@ class TrackingController extends Controller
          * Cari submission berdasarkan code atau judul.
          * Join status menggunakan kolom status yang ada di tabel submissions.
          * Divisi pemohon dihubungkan melalui divisi_pemohon_id.
-         * Data lama tetap ditampilkan dari teks historis unit_pemohon.
+         * Status pengajuan mengikuti tahap aktif dari konfigurasi workflow.
          */
         $submissions = Submission::query()
             ->select(
