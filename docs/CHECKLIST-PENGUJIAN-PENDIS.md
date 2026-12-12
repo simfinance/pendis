@@ -87,6 +87,15 @@ Dokumen induk untuk seluruh pengujian perubahan PENDIS. Pengujian ditunda sampai
 - [ ] UAT-002 — Pemilik proses menyetujui kesesuaian enam workflow terhadap dokumen SOP. **Belum diuji**
 - [ ] UAT-003 — Admin menyetujui mekanisme penetapan divisi untuk pengajuan lama. **Belum diuji**
 
+## H. Penugasan aktor SOP
+
+- [ ] ACT-001 — Role aplikasi tetap dibaca dari `menu_group` dan tidak dipakai untuk menyimpulkan jabatan/lane SOP. **Belum diuji**
+- [ ] ACT-002 — Penanggung jawab langkah SOP dapat ditetapkan kepada akun tertentu dalam divisi pemroses yang benar. **Belum diuji**
+- [ ] ACT-003 — Akun dari divisi lain atau akun tanpa divisi tidak dapat ditetapkan sebagai pelaksana langkah pengajuan tersebut. **Belum diuji**
+- [ ] ACT-004 — Pengguna yang bukan penanggung jawab langkah aktif tidak dapat menjalankan aksi langkah tersebut. **Belum diuji**
+- [ ] ACT-005 — Perpindahan langkah mencatat pelaku dan aktivitas digital melalui tabel `history` existing tanpa membuat riwayat palsu untuk aktivitas offline/eksternal. **Belum diuji**
+- [ ] ACT-006 — Persetujuan/paraf/pengesahan eksternal hanya dicatat melalui dokumen hasil yang diunggah; aplikasi tidak mengklaim menyediakan tanda tangan elektronik. **Belum diuji**
+
 ## Riwayat Penambahan Checklist
 
 ### 12 Desember 2026 — Implementasi awal pembatasan divisi
@@ -102,3 +111,10 @@ Task yang selesai dan skenario yang ditambahkan (belum dijalankan):
 Task yang selesai: inventarisasi enam SOP sumber dan pemetaan perbedaan alur terhadap workflow empat tahap existing.
 - Tambahkan cakupan pengujian SOP-001 s.d. SOP-011.
 - Belum ada pengujian yang dijalankan.
+
+
+### 12 Desember 2026 — Keputusan pemisahan role aplikasi dan aktor SOP
+
+Task yang selesai: menetapkan desain penugasan aktor SOP yang sederhana, tanpa role jabatan baru atau workflow engine.
+- Tambahkan cakupan pengujian ACT-001 s.d. ACT-006.
+- Seluruh skenario berstatus Belum diuji; pengujian tetap ditunda sampai tahap akhir.
