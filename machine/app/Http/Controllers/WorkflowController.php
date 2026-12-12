@@ -104,6 +104,8 @@ class WorkflowController extends Controller
             abort(404);
         }
 
+        $this->ensureSubmissionAccess($submission);
+
         $histories = History::where(['id_submission' => $id])->orderBy('created_at', 'desc')->get();
         $currentStep = DB::table('workflow_config_steps')
             ->where('id', $submission->current_workflow_step_id)
@@ -331,6 +333,7 @@ class WorkflowController extends Controller
     public function document($id)
     {
         $submission = Submission::findOrFail($id);
+        $this->ensureSubmissionAccess($submission);
 
         if (!$submission->dokumen_awal) {
             abort(404);
@@ -577,6 +580,22 @@ class WorkflowController extends Controller
                 'status' => 'error',
                 'message' => 'Gagal memproses tahapan workflow.'
             ], 500);
+        }
+    }
+
+    private function ensureSubmissionAccess($submission)
+    {
+        $user = Auth::user();
+
+        if ((int) $user->role_id === 1) {
+            return;
+        }
+
+        if (
+            (int) $user->id !== (int) $submission->created_by &&
+            (int) $user->id_divisi !== (int) $submission->divisi_pemohon_id
+        ) {
+            abort(403);
         }
     }
 
