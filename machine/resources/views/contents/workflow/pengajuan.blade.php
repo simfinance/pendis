@@ -50,11 +50,9 @@
                                             -- Pilih Status Pengajuan --
                                         </option>
 
-                                        @foreach($status as $stat)
-                                            <option value="{{$stat->id}}">
-                                                {{$stat->nama_status}}
-                                            </option>
-                                        @endforeach
+                                        <option value="in_progress">Dalam Proses</option>
+                                        <option value="completed">Selesai</option>
+                                        <option value="rejected">Ditolak</option>
 
                                     </select>
                                 </div>
@@ -178,7 +176,7 @@
                             { data: 'code', className:"text-center align-middle"},
                             { data: 'judul', className:"align-middle"},
                             { data: 'nama_dokumen', className:"align-middle text-center"},
-                            { data: 'nama_divisi_pemohon', className:"align-middle"},
+                            { data: 'nama_pemohon', className:"align-middle"},
                             { data: 'status_style', className:"align-middle text-center"},
                             { data: 'last_updated', className:"align-middle text-center"},
                             { data: 'btn', className:"align-middle text-center"},
