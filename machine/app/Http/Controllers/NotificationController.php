@@ -71,7 +71,7 @@ class NotificationController extends Controller
         {
             $submission = Submission::select(
                     'submissions.*',
-                    DB::raw("COALESCE(master_divisi.nama_divisi, CONCAT(submissions.unit_pemohon, ' (data lama)')) AS nama_divisi_pemohon")
+                    DB::raw("master_divisi.nama_divisi AS nama_divisi_pemohon")
                 )
                 ->leftJoin(
                     'master_divisi',
