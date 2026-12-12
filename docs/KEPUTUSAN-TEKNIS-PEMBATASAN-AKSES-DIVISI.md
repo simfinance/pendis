@@ -133,6 +133,6 @@ Keputusan terbaru pengguna memperbarui ketentuan pemisahan data pada bagian sebe
 5. Backend wajib memvalidasi pasangan konfigurasi yang sama sebelum menyimpan pengajuan.
 6. Data lama pada `submissions.unit_pemohon` dipertahankan sebagai teks historis. Nilai ID lama dikonversi menjadi nama unit sebelum tabel `master_unit_kerja` dihapus. Data lama tidak dipetakan secara asumtif ke salah satu dari empat divisi.
 7. Pengajuan baru menyimpan referensi divisi pada `submissions.divisi_pemohon_id`.
-8. Fitur master Unit Kerja, controller, model, route, view, dan entri menu navigasinya dihentikan. Tabel `master_unit_kerja` dihapus melalui skrip migrasi khusus setelah backup dan deploy kode baru.
+8. Fitur master Unit Kerja, controller, model, route, view, dan entri menu navigasinya dihentikan. Setelah backup, aktifkan maintenance mode, jalankan skrip migrasi penggantian tabel, deploy kode baru, lalu nonaktifkan maintenance mode. Skrip menyalin nama unit lama ke teks historis sebelum menghapus `master_unit_kerja`.
 
 Addendum ini menjadi acuan terbaru dan menggantikan ketentuan sebelumnya yang menyatakan bahwa `master_unit_kerja` tetap menjadi master Unit Pemohon.
