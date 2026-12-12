@@ -412,18 +412,7 @@
 
                             </a>
 
-                            @if($submission->status == 0)
 
-                                <button type="button"
-                                        class="btn btn-success float-right"
-                                        onclick="submitPengajuan({{ $submission->id }})">
-
-                                    <i class="fas fa-paper-plane mr-1"></i>
-                                    Kirim Pengajuan
-
-                                </button>
-
-                            @endif
 
                         </div>
 
@@ -448,57 +437,3 @@
 @endsection
 
 
-@section('js')
-
-<script>
-
-    function submitPengajuan(id)
-    {
-        Swal.fire({
-            title: 'Kirim Pengajuan?',
-            text: 'Pengajuan akan dikirim untuk diproses.',
-            icon: 'question',
-            showCancelButton: true,
-            confirmButtonText: 'Ya, Kirim',
-            cancelButtonText: 'Batal'
-        }).then((result) => {
-
-            if (result.isConfirmed)
-            {
-                $.post(
-                    '{{ route('workflow.update-status') }}',
-                    {
-                        id: id,
-                        status: 1,
-                        _token: '{{ csrf_token() }}'
-                    },
-                    function(response)
-                    {
-                        if (response.status === 'success')
-                        {
-                            Toast.fire({
-                                icon: 'success',
-                                title: response.message
-                            });
-
-                            setTimeout(function() {
-                                location.reload();
-                            }, 1000);
-                        }
-                        else
-                        {
-                            Toast.fire({
-                                icon: 'error',
-                                title: response.message
-                            });
-                        }
-                    }
-                );
-            }
-
-        });
-    }
-
-</script>
-
-@endsection
