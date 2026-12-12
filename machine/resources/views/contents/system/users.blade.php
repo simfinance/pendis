@@ -49,7 +49,9 @@
                                             <th class="text-center align-middle" style="width: 5%">Actions</th>
                                             <th class="text-center align-middle" style="width: 15%">Username</th>
                                             <th class="text-center align-middle" style="width: 35%">Nama</th>
-                                            <th class="text-center align-middle" style="width: 25%">Email</th>
+                                            <th class="text-center align-middle" style="width: 18%">Email</th>
+                                            <th class="text-center align-middle">Role</th>
+                                            <th class="text-center align-middle">Divisi</th>
                                             <th class="text-center align-middle" style="width: 20%">Tanggal Register</th>
                                         </tr>
                                     </thead>
@@ -87,6 +89,28 @@
                                 <label for="add-email" class="col-sm-12 col-form-label">Email</label>
                                 <div class="col-sm-12">
                                     <input type="email" id="add-email" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label for="add-role-id" class="col-sm-12 col-form-label">Role</label>
+                                <div class="col-sm-12">
+                                    <select id="add-role-id" class="form-control" required>
+                                        <option value="">-- Pilih Role --</option>
+                                        @foreach($menuGroups as $menuGroup)
+                                            <option value="{{ $menuGroup->id }}">{{ $menuGroup->nama }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label for="add-id-divisi" class="col-sm-12 col-form-label">Divisi</label>
+                                <div class="col-sm-12">
+                                    <select id="add-id-divisi" class="form-control">
+                                        <option value="">-- Pilih Divisi --</option>
+                                        @foreach($divisions as $division)
+                                            <option value="{{ $division->id }}">{{ $division->nama_divisi }}</option>
+                                        @endforeach
+                                    </select>
                                 </div>
                             </div>
                             <div class="form-group row">
@@ -154,6 +178,8 @@
                             { data: 'user', className:"align-middle"},
                             { data: 'nama', className:"align-middle"},
                             { data: 'email', className:"align-middle"},
+                            { data: 'role_name', className:"align-middle"},
+                            { data: 'nama_divisi', className:"align-middle"},
                             { data: 'tanggal_register', className:"text-center align-middle"},
                     ],
                     buttons: ["csv", "excel", "pdf", "print"],
@@ -251,8 +277,10 @@
             var email       = $('#add-email').val()
             var username    = $('#add-username').val()
             var password    = $('#add-password').val()
+            var role_id     = $('#add-role-id').val()
+            var id_divisi   = $('#add-id-divisi').val()
 
-            $.post('{{ route('users.submit') }}', {nama, email, username, password, _token: '{{csrf_token()}}'}, function(e){
+            $.post('{{ route('users.submit') }}', {nama, email, username, password, role_id, id_divisi, _token: '{{csrf_token()}}'}, function(e){
 
                 $('#loader-form-users').hide()
 
@@ -286,6 +314,8 @@
             $('#add-email').val("")
             $('#add-username').val("")
             $('#add-password').val("")
+            $('#add-role-id').val("")
+            $('#add-id-divisi').val("")
 
             $('#loader-form-users').hide()
         }
