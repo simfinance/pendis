@@ -42,7 +42,7 @@ Rencana perubahan:
 - Admin menetapkan divisi setiap petugas.
 - Admin memiliki kewenangan lintas divisi.
 
-Nama kolom, tipe data, dan strategi migration final ditentukan setelah pemeriksaan skema aktual di branch kerja. Perubahan harus kompatibel dengan data lama dan tidak menghapus kolom existing.
+Nama kolom dan tipe data ditentukan berdasarkan skema export database aktif. Perubahan struktur database disediakan sebagai skrip SQL eksplisit untuk dieksekusi langsung pada MariaDB; Laravel migration tidak digunakan. Perubahan harus kompatibel dengan data lama dan tidak menghapus kolom existing.
 
 ## 5. Form pengajuan
 
@@ -94,7 +94,7 @@ Aktivitas manual, aktivitas pada aplikasi eksternal, dan aktivitas yang tidak me
 ## 9. Urutan implementasi
 
 1. Buat branch kerja dari main dan periksa kode serta skema aktual di `machine/`.
-2. Tambahkan atribut divisi pengguna dan unit tujuan pengajuan melalui migration yang kompatibel.
+2. Tambahkan atribut divisi pengguna dan unit tujuan pengajuan melalui skrip SQL eksplisit; jangan membuat atau menjalankan Laravel migration.
 3. Tambahkan pengaturan divisi pada manajemen pengguna.
 4. Tambahkan pilihan unit tujuan pada form, dengan default dan validasi backend.
 5. Terapkan pembatasan pada daftar, detail, tindakan, dokumen, dan riwayat.
