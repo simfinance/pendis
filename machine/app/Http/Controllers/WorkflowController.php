@@ -402,7 +402,7 @@ class WorkflowController extends Controller
     public function viewSteps()
     {
         return view('contents.workflow.steps', [
-            'title' => 'Tugas Workflow'
+            'title' => 'Worksheet Pengajuan'
         ]);
     }
 
@@ -448,7 +448,7 @@ class WorkflowController extends Controller
         foreach ($rows as $row)
         {
             $row->updated_label = date('d/m/Y H:i', strtotime($row->updated_at));
-            $row->button = '<a class="btn btn-sm btn-primary" href="' . route('workflow.steps.process', $row->id) . '">Buka Tugas</a>';
+            $row->button = '<a class="btn btn-sm btn-primary" href="' . route('workflow.steps.process', $row->id) . '">Buka Pengajuan</a>';
         }
 
         return response()->json($rows);
