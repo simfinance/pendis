@@ -1,3 +1,8 @@
+-- HISTORICAL SCHEMA SNAPSHOT: 2026-12-09.
+-- Bukan struktur target deployment terkini.
+-- Terapkan rangkaian SQL pada machine/database/sql dan docs/sql
+-- sesuai urutan pada 2026-12-12_workflow_steps_runtime.sql.
+
 -- PENDIS schema reference (DDL only)
 -- Source: project-provided pent6488_pendisconnect.sql
 -- Source dump date: 09 December 2026
