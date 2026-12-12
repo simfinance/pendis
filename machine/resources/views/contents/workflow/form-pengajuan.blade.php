@@ -217,7 +217,8 @@
                                         name="nama_pemohon"
                                         id="nama_pemohon"
                                         class="form-control"
-                                        placeholder="Nama pemohon/pengusul">
+                                        placeholder="Nama pemohon/pengusul"
+                                        required>
 
                                 </div>
 
@@ -237,7 +238,8 @@
                                         name="email_pemohon"
                                         id="email_pemohon"
                                         class="form-control"
-                                        placeholder="Email pemohon/pengusul">
+                                        placeholder="Email pemohon/pengusul"
+                                        required>
 
                                 </div>
 
