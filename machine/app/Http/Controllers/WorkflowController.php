@@ -354,10 +354,15 @@ class WorkflowController extends Controller
             ->leftJoin('master_jenis_pengajuan', 'submissions.tipe_pengajuan', '=', 'master_jenis_pengajuan.id')
             ->leftJoin('master_unit_kerja', 'submissions.unit_pemohon', '=', 'master_unit_kerja.id')
             ->leftJoin('master_status', 'submissions.status', '=', 'master_status.id')
+            ->leftJoin('master_divisi', 'submissions.id_divisi_tujuan', '=', 'master_divisi.id')
             ->get();
 
         foreach ($data as $value) {
-            $btn            = '<a href="' . route('workflow.detail-pengajuan', ['id' => $value->id]) . '">Lihat Detail</a>';
+            $btn = '<a href="' . route('workflow.detail-pengajuan', ['id' => $value->id]) . '">Lihat Detail</a>';
+
+            if ((int) Auth::user()->role_id === 1 && empty($value->id_divisi_tujuan)) {
+                $btn .= '<br><a href="javascript:void(0)" onclick="openAssignDivision(' . $value->id . ')">Tentukan Divisi</a>';
+            }
             $status_style   = '<span style="color: ' . $value->color . '; background-color: ' . $value->color . '20; padding: 4px 10px; border-radius: 12px;font-size: 12px; font-weight: 600;
             ">' . $value->nama_status . '</span>';
 
@@ -522,6 +527,36 @@ class WorkflowController extends Controller
                 'title'     => 'Oopps.. Gagal Memproses Data'
             ], 500);
         }
+    }
+
+    public function assignDivision(Request $request)
+    {
+        abort_unless((int) Auth::user()->role_id === 1, 403);
+
+        $request->validate([
+            'submission_id' => 'required|integer|exists:submissions,id',
+            'id_divisi_tujuan' => 'required|integer|exists:master_divisi,id'
+        ]);
+
+        $updated = Submission::where('id', $request->submission_id)
+            ->whereNull('id_divisi_tujuan')
+            ->update([
+                'id_divisi_tujuan' => $request->id_divisi_tujuan
+            ]);
+
+        if (!$updated) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Pengajuan sudah memiliki divisi tujuan atau tidak ditemukan.',
+                'title' => 'Tidak dapat menetapkan divisi'
+            ], 409);
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Divisi tujuan pengajuan berhasil ditetapkan.',
+            'title' => 'Proses Sukses'
+        ]);
     }
 
     public function updateStatus(Request $request, NotificationService $notificationService)
