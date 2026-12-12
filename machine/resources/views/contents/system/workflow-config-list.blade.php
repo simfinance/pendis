@@ -176,6 +176,7 @@
         .wf .wf-table tbody tr.alur-row:hover td:first-child { box-shadow: inset 3px 0 0 var(--wf-emerald); }
         .wf .wf-no, .wf .wf-date { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .8rem; color: #1d4a3c; }
         .wf .wf-layanan { font-weight: 600; color: var(--wf-ink); }
+        .wf .wf-judul { font-weight: 700; color: var(--wf-ink); }
 
         .wf-pill {
             display: inline-block; padding: 3px 11px;
@@ -275,7 +276,7 @@
                     </h3>
                     <div class="wf-search">
                         <i class="fas fa-search"></i>
-                        <input type="text" id="filter-alur" placeholder="Cari divisi atau layanan..." autocomplete="off">
+                        <input type="text" id="filter-alur" placeholder="Cari judul, divisi, atau layanan..." autocomplete="off">
                     </div>
                 </div>
                 <div class="card-body table-responsive">
@@ -283,6 +284,7 @@
                         <thead>
                             <tr>
                                 <th style="width: 60px;">No.</th>
+                                <th>Judul Alur</th>
                                 <th>Divisi Pemroses</th>
                                 <th>Jenis Layanan</th>
                                 <th style="width: 140px;">Jumlah Tahapan</th>
@@ -294,6 +296,7 @@
                             @forelse($workflowConfigs as $index => $config)
                                 <tr class="alur-row">
                                     <td class="wf-no">{{ $index + 1 }}</td>
+                                    <td class="wf-judul">{{ $config->judul_alur }}</td>
                                     <td><span class="wf-pill is-teal">{{ $config->nama_divisi }}</span></td>
                                     <td class="wf-layanan">{{ $config->nama_layanan }}</td>
                                     <td><span class="wf-pill">{{ $config->jumlah_tahapan }} tahapan</span></td>
@@ -311,7 +314,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="6">
+                                    <td colspan="7">
                                         <div class="wf-empty">
                                             <i class="fas fa-project-diagram"></i>
                                             <div class="mb-3">Belum ada alur pengajuan yang tersimpan.</div>
@@ -323,7 +326,7 @@
                                 </tr>
                             @endforelse
                             <tr id="alur-empty" style="display: none">
-                                <td colspan="6">
+                                <td colspan="7">
                                     <div class="wf-empty">
                                         <i class="fas fa-search"></i>
                                         <div>Tidak ada alur yang cocok dengan pencarian.</div>
