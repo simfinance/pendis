@@ -371,19 +371,8 @@
             <div class="modal-footer justify-content-between">
 
                 <button type="button"
-                        class="btn btn-danger"
-                        onclick="submitPengajuan(0)">
-
-                    <i class="fas fa-save"></i> &nbsp;
-
-                    Simpan Sebagai Draft
-
-                </button>
-
-
-                <button type="button"
                         class="btn btn-success"
-                        onclick="submitPengajuan(1)">
+                        onclick="submitPengajuan()">
 
                     <i class="fas fa-paper-plane"></i> &nbsp;
 
@@ -418,7 +407,7 @@
     // SUBMIT PENGAJUAN
     // =========================================================
 
-    function submitPengajuan(status)
+    function submitPengajuan()
     {
         let form = $('#formPengajuan')[0];
 
@@ -433,10 +422,6 @@
 
         // FormData akan mengambil seluruh input termasuk file
         let formData = new FormData(form);
-
-
-        // Tambahkan status berdasarkan tombol
-        formData.append('status', status);
 
 
         // Tampilkan loading overlay
