@@ -33,16 +33,40 @@ class SystemController extends Controller
         return view('contents.system.menu', compact('title'));
     }
 
-    public function masterLayanan() 
+    public function viewWorkflowConfig()
     {
-        $data   = MasterLayanan::where('is_deleted', 0)->get();
-        
+        abort_unless((int) auth()->user()->role_id === 1, 403);
+
+        $title = "Konfigurasi Alur Pengajuan";
+
+        $divisions = DB::table('master_divisi')
+            ->orderBy('nama_divisi')
+            ->get();
+
+        $services = MasterLayanan::where('is_deleted', 0)
+            ->orderBy('nama_layanan')
+            ->get();
+
+        $menuGroups = DB::table('menu_group')
+            ->orderBy('nama')
+            ->get();
+
+        return view(
+            'contents.system.workflow-config',
+            compact('title', 'divisions', 'services', 'menuGroups')
+        );
+    }
+
+    public function masterLayanan()
+    {
+        $data = MasterLayanan::where('is_deleted', 0)->get();
+
         return $data;
     }
 
     public function jenisDokumen(Request $request)
     {
-        $data   = JenisDokumen::where('id_master_layanan', $request->id_master_layanan)->get();
+        $data = JenisDokumen::where('id_master_layanan', $request->id_master_layanan)->get();
 
         return $data;
     }

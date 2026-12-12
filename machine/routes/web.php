@@ -35,6 +35,7 @@ $router->group(['prefix' => 'system',  'as' => 'system.'], function () use ($rou
 
     Route::post('master-layanan', 'SystemController@masterLayanan')->name('master-layanan');
     Route::post('jenis-dokumen', 'SystemController@jenisDokumen')->name('jenis-dokumen');
+    Route::get('workflow-config', 'SystemController@viewWorkflowConfig')->name('workflow-config');
 
 });
 
