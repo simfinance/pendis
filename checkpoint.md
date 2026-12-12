@@ -229,4 +229,4 @@
 - Memperbarui whitelist `$fillable` dengan `id_divisi_tujuan`, `sop_code`, `sop_step`, dan `sop_assigned_user_id`. Tidak mengubah nama kolom, alur controller, route, maupun perilaku workflow.
 - Checklist ditambah DB-012 untuk memastikan mass-assignment tersimpan setelah SQL diterapkan dan REG-006 untuk memastikan submission non-SOP tetap NULL pada state SOP.
 - Tidak menjalankan pengujian, tidak mengeksekusi SQL, tidak mengubah staging, dan tidak mengubah `main`.
-- Waktu pencatatan: **12 Desember 2026, 09:24:47 WIB**.
+- Waktu pencatatan: **12 Desember 2026, 09:28:21 WIB**.
