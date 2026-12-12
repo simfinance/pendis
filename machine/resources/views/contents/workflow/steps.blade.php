@@ -58,11 +58,6 @@
         {
             var table = $('#workflow-steps-table');
 
-            if ($.fn.DataTable.isDataTable(table))
-            {
-                table.DataTable().destroy();
-            }
-
             table.find('tbody').empty();
 
             $.each(rows, function (index, row)
@@ -80,13 +75,6 @@
                 );
             });
 
-            table.DataTable({
-                paging: true,
-                searching: true,
-                ordering: false,
-                autoWidth: false,
-                responsive: true
-            });
         });
     }
 </script>
