@@ -147,6 +147,8 @@ class HomeController extends Controller
             ->select(
                 'submissions.*',
                 'master_jenis_dokumen.nama_dokumen',
+                'master_jenis_pengajuan.nama_pengajuan',
+                'master_divisi.nama_divisi',
                 DB::raw("COALESCE(workflow_config_steps.nama_tahapan, CASE WHEN submissions.submission_state = 'completed' THEN 'Selesai' WHEN submissions.submission_state = 'rejected' THEN 'Ditolak' ELSE 'Dalam Proses' END) AS nama_status"),
                 DB::raw("CASE WHEN submissions.submission_state = 'completed' THEN '#198754' WHEN submissions.submission_state = 'rejected' THEN '#dc3545' ELSE '#0c6b3f' END AS color")
             )
@@ -162,9 +164,28 @@ class HomeController extends Controller
                 '=',
                 'master_jenis_dokumen.id'
             )
+            ->leftJoin(
+                'master_jenis_pengajuan',
+                'submissions.tipe_pengajuan',
+                '=',
+                'master_jenis_pengajuan.id'
+            )
+            ->leftJoin(
+                'master_divisi',
+                'submissions.divisi_pemohon_id',
+                '=',
+                'master_divisi.id'
+            )
             ->orderByDesc('submissions.created_at')
             ->limit(10)
             ->get();
+
+        foreach ($pengajuan_terbaru as $submission)
+        {
+            $submission->created_at_label = $submission->created_at
+                ? date('d/m/Y', strtotime($submission->created_at))
+                : '-';
+        }
 
         if ($request->ajax())
         {
