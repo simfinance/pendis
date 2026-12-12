@@ -183,3 +183,18 @@ Catat lingkungan dan hasil pengujian secara jujur. Jangan menyatakan lulus untuk
 - Sebelum SQL dijalankan, cocokkan ulang dengan schema database aktif. Schema reference berasal dari export 09 Desember 2026, bukan koneksi live.
 - Implementasi controller/view enam alur belum dimulai. Pemetaan layanan/dokumen dan cabang SOP yang belum dikonfirmasi tetap menjadi prasyarat untuk mengaktifkan alur terkait.
 - Pengujian tetap ditunda sampai tahap akhir.
+
+
+## Koreksi prinsip pelaksanaan — ticketing sederhana
+
+Bagian Tahap 6, 7, dan 9 yang menyebut penugasan akun/role per langkah atau `sop_required_role_id` tidak lagi menjadi instruksi implementasi. Keputusan terbaru:
+
+1. Satu pengajuan menjadi satu tiket dan dimiliki satu divisi tujuan.
+2. Hanya user aktif dari divisi tujuan yang dapat menangani tiket.
+3. Tiket dieskalasikan secara lurus sesuai urutan aktivitas SOP yang berlaku.
+4. Tidak ada workflow engine, role/jabatan khusus per langkah, atau penugasan berdasarkan ID akun.
+5. Approval dilakukan di aplikasi; tidak ada paraf digital/tanda tangan elektronik.
+6. Pengembalian kepada pemohon dan pengajuan ulang memulai lagi dari langkah pertama.
+7. Gunakan hanya state minimum yang diperlukan untuk mengetahui SOP dan langkah tiket. Jangan menambah `sop_required_role_id`.
+
+Pemetaan layanan/dokumen harus tetap berdasar keputusan yang sah. Jika belum pasti, jangan aktifkan pemetaan otomatis.
