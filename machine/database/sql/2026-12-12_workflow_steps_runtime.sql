@@ -1,7 +1,13 @@
 -- SIP-OKH: migrasi dari status statis ke workflow_config_steps.
 -- Target: MariaDB 10.11.x.
 -- Backup database sebelum menjalankan migrasi.
--- Data dummy lama dipertahankan hanya sejauh dapat dipetakan ke workflow konfigurasi.
+-- Jalankan setelah urutan berikut:
+-- 1. machine/database/sql/2026-12-12_user_role_access_from_main.sql
+-- 2. machine/database/sql/2026-12-12_replace_master_unit_kerja_with_master_divisi.sql
+-- 3. docs/sql/20261212-workflow-config-storage.sql
+-- 4. docs/sql/20261212-workflow-title-upgrade.sql
+-- 5. file ini.
+-- Data lama yang tidak memiliki konfigurasi dipindahkan ke state completed.
 
 ALTER TABLE submissions
     ADD COLUMN IF NOT EXISTS nama_pemohon VARCHAR(255) NULL AFTER judul,
