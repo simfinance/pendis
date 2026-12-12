@@ -89,7 +89,8 @@ class NotificationController extends Controller
                 ->where('submissions.id', $notification->submission_id)
                 ->first();
 
-            if ($submission) {
+            if ($submission)
+            {
                 $user = Auth::user();
 
                 abort_unless(
