@@ -85,6 +85,10 @@ class MasterDivisiController extends Controller
     {
         $this->ensureAdmin();
 
+        $request->merge([
+            'nama_divisi' => trim((string) $request->nama_divisi)
+        ]);
+
         $uniqueName = Rule::unique('master_divisi', 'nama_divisi');
 
         if ($request->filled('id'))
