@@ -315,7 +315,7 @@
                                         <div class="form-group">
                                             <label for="edit_applicant_division_id">Divisi Pemohon</label>
                                             <select name="applicant_division_id" id="edit_applicant_division_id" class="form-control" required>
-                                                @foreach(DB::table('master_divisi')->where('is_deleted', 0)->orderBy('nama_divisi')->get() as $divisiItem)
+                                                @foreach($divisi as $divisiItem)
                                                     <option value="{{ $divisiItem->id }}" {{ (int) $submission->divisi_pemohon_id === (int) $divisiItem->id ? 'selected' : '' }}>
                                                         {{ $divisiItem->nama_divisi }}
                                                     </option>
