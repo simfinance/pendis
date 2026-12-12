@@ -196,3 +196,15 @@ Keputusan final: PENDIS adalah aplikasi ticketing dengan eskalasi lurus sesuai S
 - [ ] TKT-007 — User divisi lain ditolak pada seluruh endpoint tindakan, dokumen, dan riwayat; admin lintas divisi tetap sesuai kewenangan administrasinya. **Belum diuji**
 
 Catatan penyelarasan: DB-010/DB-011 dan ACT-001 s.d. ACT-009 berasal dari rancangan role/state per langkah sebelumnya. Butir tersebut tidak menjadi kriteria implementasi ticketing final jika bertentangan dengan TKT-001 s.d. TKT-007. Jangan menganggap skenario lama sebagai persetujuan untuk menerapkan role per langkah.
+
+
+### 12 Desember 2026 — Otorisasi penanganan tiket berdasarkan divisi
+
+Task yang selesai: memisahkan akses lintas divisi untuk kebutuhan administrasi dari hak menangani tiket. Aksi pemrosesan mensyaratkan user aktif dan divisi akun sama dengan divisi tujuan; notifikasi tahap dikirim kepada user aktif pada divisi tujuan.
+
+- [ ] TKT-008 — User aktif dari divisi tujuan dapat melakukan tindakan pada tiket. **Belum diuji**
+- [ ] TKT-009 — User nonaktif, user tanpa divisi, dan user dari divisi lain ditolak saat melakukan tindakan tiket, termasuk akun Superadmin yang tidak berada pada divisi tujuan. **Belum diuji**
+- [ ] TKT-010 — Admin lintas divisi tetap dapat melakukan administrasi/peninjauan sesuai aksesnya, tetapi tidak dapat melakukan tindakan penanganan tiket milik divisi lain. **Belum diuji**
+- [ ] TKT-011 — Notifikasi tiket baru dan eskalasi hanya dikirim kepada user aktif pada divisi tujuan, bukan seluruh user berdasarkan role global. **Belum diuji**
+
+Semua skenario tetap Belum diuji. Tidak menjalankan pengujian pada task ini.
