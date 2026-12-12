@@ -47,7 +47,7 @@ Keputusan implementasi yang disarankan: pertahankan workflow lama untuk pengajua
 | 11 | Mengesahkan draft surat rekomendasi | Direktur Jenderal | 2 hari | Surat rekomendasi |
 | 12 | Mendokumentasikan dan mengirim rekomendasi ke satker pengusul | Pelaksana/Fungsional | 5 menit | Dokumen manual/digital |
 
-Catatan: diagram lane dan tabel SOP menjadi acuan final untuk actor per langkah. Proses pengembalian pada langkah 6 dan 8 harus dipertahankan sebagai dua cabang yang berbeda.
+Catatan: diagram lane dan tabel SOP menjadi acuan final untuk actor per langkah. Ketentuan operasional PENDIS yang telah dikonfirmasi pemilik proses menetapkan bahwa setiap pengembalian pada langkah mana pun diarahkan kepada pemohon. Setelah diperbaiki dan diajukan ulang, alur dimulai kembali dari langkah 1; bukan kembali ke langkah sebelumnya.
 
 ### 3.2 Kepegawaian — SOP Mutasi Jabatan Fungsional Penerjemah
 
@@ -70,7 +70,7 @@ Catatan: diagram lane dan tabel SOP menjadi acuan final untuk actor per langkah.
 | 11 | Mengesahkan draft surat rekomendasi | 2 hari | Surat rekomendasi |
 | 12 | Mendokumentasikan dan mengirim rekomendasi ke satker pengusul | 5 menit | Dokumen manual/digital |
 
-Catatan: SOP Penerjemah memiliki urutan 12 langkah yang sangat mirip dengan Pustakawan, tetapi langkah penerimaan menyebut sumber usulan Kanwil/PTKIN/Unit Eselon I lain. Jangan menyatukan dua SOP menjadi satu definisi yang menghilangkan perbedaan tersebut. Penetapan actor per lane mengikuti diagram PDF Penerjemah.
+Catatan: SOP Penerjemah memiliki urutan 12 langkah yang sangat mirip dengan Pustakawan, tetapi langkah penerimaan menyebut sumber usulan Kanwil/PTKIN/Unit Eselon I lain. Jangan menyatukan dua SOP menjadi satu definisi yang menghilangkan perbedaan tersebut. Penetapan actor per lane mengikuti diagram PDF Penerjemah. Jika pengajuan dikembalikan, pemohon memperbaiki lalu mengajukan ulang; proses dimulai lagi dari langkah 1.
 
 ### 3.3 Hukum — SOP Telaah Surat Keputusan Direktur Jenderal Pendidikan Islam
 
@@ -112,7 +112,7 @@ Urutan paraf Direktur, paraf Sekretaris, pengesahan Direktur Jenderal, pemberian
 | 8 | Menyetujui rancangan final | Sekretaris Direktorat Jenderal | 30 menit | Draft diparaf Sekretaris |
 | 9 | Mengirim dan mendokumentasikan MoU/PKS kepada unit terkait | Pelaksana/Fungsional | 5 menit | Dokumen manual/digital |
 
-SOP menyebut pelibatan unit kerja terkait dan Biro HKLN pada langkah 5. PENDIS tidak boleh mengklaim pihak-pihak tersebut telah menyetujui kecuali terdapat tindakan/konfirmasi yang memang dilakukan. Penolakan pada langkah 6 kembali ke tahap sebelumnya sesuai keterangan SOP; rute teknis spesifik perlu dikonfirmasi sebelum dikodekan jika "tahap sebelumnya" tidak cukup menentukan target.
+SOP menyebut pelibatan unit kerja terkait dan Biro HKLN pada langkah 5. PENDIS tidak boleh mengklaim pihak-pihak tersebut telah menyetujui kecuali terdapat tindakan/konfirmasi yang memang dilakukan. Ketentuan operasional PENDIS yang telah dikonfirmasi menetapkan bahwa jika langkah 6 mengembalikan rancangan, pengajuan dikembalikan kepada pemohon; setelah diperbaiki dan diajukan ulang, proses dimulai lagi dari langkah 1.
 
 ### 3.5 Ortala — SOP Pengusulan Perubahan Ortaker PTKIN
 
@@ -131,7 +131,7 @@ SOP menyebut pelibatan unit kerja terkait dan Biro HKLN pada langkah 5. PENDIS t
 | 7 | Sekretaris mengesahkan hasil asesmen | 30 menit | Hasil asesmen |
 | 8 | Mengirim/mendokumentasikan hasil asesmen kepada Biro Ortala | 5 menit | Hasil asesmen |
 
-**Keputusan tertunda:** pada langkah 5, sumber menyatakan usulan yang tidak memenuhi syarat dikembalikan, tetapi target pengembalian/rute lane harus dipastikan dari diagram SOP atau pemilik proses sebelum implementasi cabang. Jangan mengarang target kembali.
+Jika langkah 5 menyatakan usulan tidak memenuhi syarat, PENDIS mengembalikan pengajuan kepada pemohon. Setelah diperbaiki dan diajukan ulang, proses dimulai kembali dari langkah 1.
 
 ### 3.6 Ortala — SOP Pelaksanaan Survei Kepuasan Masyarakat (SKM)
 
@@ -146,7 +146,7 @@ SOP menyebut pelibatan unit kerja terkait dan Biro HKLN pada langkah 5. PENDIS t
 | 3 | Memerintahkan Pelaksana/Fungsional mengolah jawaban pada platform SKM yang dipublikasikan | Kasubtim | 5 menit | Arahan/disposisi |
 | 4 | Mengolah jawaban responden pada platform SKM yang dipublikasikan | Pelaksana/Fungsional | 2 jam | Data jawaban terolah |
 | 5 | Menyusun draft laporan hasil SKM | Pelaksana/Fungsional | 2 jam | Draft laporan |
-| 6 | Memeriksa draft laporan | Kasubtim | 30 menit | Tidak disetujui: kembali ke tahap sebelumnya; disetujui: lanjut |
+| 6 | Memeriksa draft laporan | Kasubtim | 30 menit | Tidak disetujui: dikembalikan kepada pemohon; setelah diajukan ulang, proses dimulai dari langkah 1 |
 | 7 | Menyetujui draft laporan | Ketua Tim | 5 menit | Draft diparaf |
 | 8 | Menyetujui draft laporan | Sekretaris Direktorat Jenderal | 5 menit | Draft diparaf |
 | 9 | Mengesahkan laporan hasil SKM | Direktur Jenderal | 1 jam | Laporan ditandatangani |
@@ -180,7 +180,7 @@ Pada export, master jenis pengajuan hanya berisi dua pilihan lama: "Telaah dan P
 4. Pelaksana/aktor harus dibatasi oleh role dan divisi sesuai SOP; role berasal dari `menu_group`, divisi berasal dari penugasan akun.
 5. Setiap langkah digital yang benar-benar dilakukan di PENDIS dapat direkam sebagai aktivitas. Aktivitas manual/eksternal tidak boleh dibuat sebagai event palsu.
 6. Dokumen sumber, output antara, draft final, paraf, dan dokumen hasil akhir perlu dipetakan ke checkpoint unggah/unduh yang sesuai. Jangan menyatakan tanda tangan/paraf elektronik tersedia sebelum diputuskan.
-7. Cabang kembali harus mengarah ke langkah yang ditentukan SOP. Jika PDF hanya mengatakan "tahap sebelumnya" tanpa target yang dapat ditentukan secara pasti, tandai sebagai keputusan yang perlu konfirmasi pemilik proses.
+7. Ketentuan pengembalian yang berlaku untuk keenam SOP: setiap pengembalian dikirim kepada pemohon disertai catatan perbaikan. Setelah pemohon memperbaiki dan mengajukan ulang, proses SOP direset ke langkah 1. Tidak ada pengembalian ke langkah sebelumnya atau melanjutkan dari langkah yang terakhir diproses. Riwayat putaran sebelumnya tetap disimpan.
 8. Durasi pada SOP adalah mutu baku yang dicantumkan dokumen; jangan otomatis mengubahnya menjadi SLA sistem atau notifikasi tenggat sebelum ada keputusan bisnis.
 
 ## 6. Keputusan teknis implementasi minimum
@@ -197,8 +197,7 @@ Desain ini dipilih untuk menjaga biaya dan pemeliharaan tetap rendah. Tidak ada 
 
 ## 7. Keputusan yang perlu dikonfirmasi sebelum implementasi cabang
 
-- Ortaker PTKIN: ke mana usulan yang tidak memenuhi syarat dikembalikan pada langkah 5?
-- MoU/PKS: pada langkah 6, apakah "tahap sebelumnya" berarti kembali ke langkah 5 (Pelaksana/Fungsional) sebagaimana interpretasi flowchart?
+- Tidak ada lagi ambiguitas target pengembalian: seluruh pengembalian diarahkan kepada pemohon dan pengajuan ulang memulai proses dari langkah 1.
 - Apakah persetujuan/paraf/pengesahan yang dilakukan pimpinan tetap dilakukan di luar PENDIS dan dokumen hasilnya diunggah, atau ada titik persetujuan yang secara eksplisit dilakukan dalam PENDIS?
 - Untuk SOP yang melibatkan Direktur/Direktur Jenderal, akun dan role aktual mana yang mewakili aktor tersebut? Jangan menyimpulkan hanya dari label role yang ada pada snapshot.
 
