@@ -1,0 +1,104 @@
+# Checklist Pengujian PENDIS
+
+Dokumen induk untuk seluruh pengujian perubahan PENDIS. Pengujian ditunda sampai tahap implementasi selesai sesuai instruksi user. Setiap task implementasi yang selesai wajib menambahkan skenario pengujian ke bagian **Riwayat Penambahan Checklist** sebelum pekerjaan berikutnya dinyatakan selesai.
+
+## Aturan penggunaan
+
+- Checklist ini adalah daftar skenario, bukan bukti bahwa pengujian telah dijalankan.
+- Status awal setiap skenario adalah **Belum diuji**.
+- Jangan mengubah status menjadi lulus/gagal tanpa hasil pengujian aktual.
+- Pengujian dilakukan pada tahap akhir setelah seluruh implementasi dan review selesai.
+- Catat lingkungan, akun/role, data uji, hasil aktual, bukti, dan tanggal saat pengujian dilaksanakan.
+- Pengujian database dilakukan setelah backup dan setelah SQL disetujui untuk dieksekusi.
+- Jangan menggunakan data pribadi atau kredensial produksi sebagai data uji.
+
+## A. Database dan skrip SQL
+
+- [ ] DB-001 — Backup database sebelum menjalankan skrip SQL. **Belum diuji**
+- [ ] DB-002 — Jalankan skrip SQL pada database uji dan pastikan tabel `master_divisi` berisi empat divisi yang disepakati. **Belum diuji**
+- [ ] DB-003 — Pastikan kolom `users.id_divisi` tersedia dan nullable untuk akun lama. **Belum diuji**
+- [ ] DB-004 — Pastikan kolom `submissions.id_divisi_tujuan` tersedia dan nullable untuk pengajuan lama. **Belum diuji**
+- [ ] DB-005 — Pastikan indeks yang didefinisikan SQL terbentuk dan tidak ada kolom/tabel existing yang terhapus atau tertimpa. **Belum diuji**
+- [ ] DB-006 — Jalankan ulang skrip untuk memeriksa perilaku idempotensi pada MariaDB versi target. **Belum diuji**
+- [ ] DB-007 — Pastikan data lama tidak otomatis dipetakan dari `unit_pemohon` ke divisi tujuan. **Belum diuji**
+
+## B. Manajemen user, role, dan divisi
+
+- [ ] USER-001 — Form tambah user memuat pilihan role yang bersumber dari `menu_group`, bukan daftar hardcoded. **Belum diuji**
+- [ ] USER-002 — Role yang dipilih tersimpan pada `users.role_id` sesuai ID dari `menu_group`. **Belum diuji**
+- [ ] USER-003 — Pembuatan user petugas tanpa divisi ditolak dengan pesan validasi yang sesuai. **Belum diuji**
+- [ ] USER-004 — Pembuatan user dengan divisi valid berhasil. **Belum diuji**
+- [ ] USER-005 — Superadmin dapat dibuat tanpa divisi sesuai kebijakan yang telah disepakati. **Belum diuji**
+- [ ] USER-006 — Admin dapat mengubah role dan divisi user lama. **Belum diuji**
+- [ ] USER-007 — User non-Superadmin tidak dapat membuka halaman atau endpoint manajemen user. **Belum diuji**
+- [ ] USER-008 — Role ID dan nama role yang digunakan sebagai Superadmin diverifikasi terhadap data `menu_group` aktual sebelum pengujian otorisasi. **Belum diuji**
+
+## C. Divisi tujuan pengajuan
+
+- [ ] DIV-001 — Form pengajuan menampilkan Unit Pemohon dan Divisi Tujuan sebagai dua data berbeda. **Belum diuji**
+- [ ] DIV-002 — Divisi Tujuan default mengikuti divisi akun yang sedang login. **Belum diuji**
+- [ ] DIV-003 — Pemohon dapat memilih salah satu dari empat divisi tujuan. **Belum diuji**
+- [ ] DIV-004 — Reset form mengembalikan Divisi Tujuan ke default akun. **Belum diuji**
+- [ ] DIV-005 — Backend menolak ID divisi tujuan yang tidak valid. **Belum diuji**
+- [ ] DIV-006 — Nilai `unit_pemohon` tidak berubah menjadi divisi pemroses. **Belum diuji**
+- [ ] DIV-007 — Superadmin dapat menetapkan divisi tujuan pada pengajuan lama yang masih NULL. **Belum diuji**
+- [ ] DIV-008 — Penetapan divisi pada pengajuan yang sudah memiliki divisi ditolak dan tidak menimpa nilai lama. **Belum diuji**
+
+## D. Pembatasan akses internal dan tracking publik
+
+- [ ] ACL-001 — Petugas divisi hanya melihat antrean pengajuan untuk divisinya. **Belum diuji**
+- [ ] ACL-002 — Petugas divisi tidak dapat membuka detail pengajuan milik divisi lain melalui URL langsung. **Belum diuji**
+- [ ] ACL-003 — Petugas divisi tidak dapat memproses atau mengubah status pengajuan milik divisi lain melalui request langsung. **Belum diuji**
+- [ ] ACL-004 — Petugas divisi tidak dapat melihat atau mengunduh dokumen internal milik divisi lain. **Belum diuji**
+- [ ] ACL-005 — Petugas tanpa divisi tidak memperoleh akses pemrosesan lintas divisi. **Belum diuji**
+- [ ] ACL-006 — Superadmin tetap dapat melihat dan mengelola pengajuan lintas divisi. **Belum diuji**
+- [ ] ACL-007 — Detail notifikasi internal tidak membuka pengajuan lintas divisi kepada petugas. **Belum diuji**
+- [ ] ACL-008 — Tracking publik tetap dapat mencari/menampilkan pengajuan lintas divisi sesuai perilaku publik existing. **Belum diuji**
+- [ ] ACL-009 — Pembatasan akses tidak membocorkan dokumen atau riwayat internal melalui endpoint alternatif. **Belum diuji**
+
+## E. Kesesuaian enam SOP dan workflow
+
+- [ ] SOP-001 — SOP Mutasi Jabatan Fungsional Pustakawan: alur 12 langkah, validasi kelengkapan kembali ke Pengusul, pemeriksaan draft yang tidak disetujui kembali ke tahap penyusunan draft. **Belum diuji**
+- [ ] SOP-002 — SOP Mutasi Jabatan Fungsional Penerjemah: alur 12 langkah dan cabang sesuai dokumen SOP. **Belum diuji**
+- [ ] SOP-003 — SOP Telaah Surat Keputusan Direktur Jenderal Pendidikan Islam: alur 11 langkah dan urutan paraf/pengesahan sesuai SOP. **Belum diuji**
+- [ ] SOP-004 — SOP Telaah Nota Kesepahaman (MoU) dan Perjanjian Kerja Sama: alur 9 langkah; penolakan pemeriksaan kembali ke tahap sebelumnya sesuai SOP. **Belum diuji**
+- [ ] SOP-005 — SOP Pengusulan Perubahan Ortaker PTKIN: alur 8 langkah; cabang hasil verifikasi yang tidak memenuhi syarat ditangani sesuai keputusan rute yang dikonfirmasi. **Belum diuji**
+- [ ] SOP-006 — SOP Pelaksanaan Survei Kepuasan Masyarakat (SKM): alur 11 langkah; pengolahan data pada platform SKM eksternal tidak direkayasa sebagai proses internal PENDIS. **Belum diuji**
+- [ ] SOP-007 — Peran pelaksana, Ketua Tim, Kasubtim, Sekretaris, Direktur, dan Direktur Jenderal mengikuti lane SOP yang relevan. **Belum diuji**
+- [ ] SOP-008 — Waktu proses, kelengkapan, output, dan dokumen tiap langkah sesuai SOP yang dipilih. **Belum diuji**
+- [ ] SOP-009 — Titik persetujuan, paraf, pengesahan, dan tanda tangan tidak diasumsikan digital jika SOP/keputusan bisnis belum menetapkannya. **Belum diuji**
+- [ ] SOP-010 — Langkah manual atau eksternal tidak dicatat sebagai status PENDIS palsu; dokumen hasilnya dapat dilampirkan pada titik digital berikutnya jika diperlukan. **Belum diuji**
+- [ ] SOP-011 — Jenis pengajuan tambahan tidak otomatis menghasilkan SOP/workflow baru tanpa dasar SOP yang masuk ruang lingkup. **Belum diuji**
+
+## F. Regresi workflow existing
+
+- [ ] REG-001 — Pengajuan existing di luar enam SOP tetap menggunakan workflow lama tanpa perubahan perilaku. **Belum diuji**
+- [ ] REG-002 — Verifikasi OKH, Reviu Substansi, Legal Drafting, dan Approval Pimpinan existing tetap berfungsi sesuai hak aksesnya. **Belum diuji**
+- [ ] REG-003 — Upload, preview, dan download dokumen berjalan untuk alur existing. **Belum diuji**
+- [ ] REG-004 — Notifikasi dan riwayat existing tetap terbentuk dengan benar. **Belum diuji**
+- [ ] REG-005 — Tracking publik existing tidak berubah akibat pembatasan akses internal. **Belum diuji**
+
+## G. Pengujian keamanan dan penerimaan
+
+- [ ] SEC-001 — Uji akses langsung ke setiap route internal dengan akun dari divisi berbeda. **Belum diuji**
+- [ ] SEC-002 — Uji manipulasi parameter ID divisi, ID pengajuan, dan ID dokumen. **Belum diuji**
+- [ ] SEC-003 — Uji otorisasi pada request POST/AJAX, bukan hanya tampilan menu atau tombol. **Belum diuji**
+- [ ] UAT-001 — Perwakilan empat divisi menyetujui alur dan hak akses yang diterapkan. **Belum diuji**
+- [ ] UAT-002 — Pemilik proses menyetujui kesesuaian enam workflow terhadap dokumen SOP. **Belum diuji**
+- [ ] UAT-003 — Admin menyetujui mekanisme penetapan divisi untuk pengajuan lama. **Belum diuji**
+
+## Riwayat Penambahan Checklist
+
+### 12 Desember 2026 — Implementasi awal pembatasan divisi
+
+Task yang selesai dan skenario yang ditambahkan (belum dijalankan):
+- Manajemen role/divisi user: USER-001 s.d. USER-008.
+- Divisi tujuan pengajuan dan pengajuan lama: DIV-001 s.d. DIV-008.
+- Pembatasan akses internal dan tracking publik: ACL-001 s.d. ACL-009.
+- Perubahan SQL langsung: DB-001 s.d. DB-007.
+
+### 12 Desember 2026 — Audit enam SOP
+
+Task yang selesai: inventarisasi enam SOP sumber dan pemetaan perbedaan alur terhadap workflow empat tahap existing.
+- Tambahkan cakupan pengujian SOP-001 s.d. SOP-011.
+- Belum ada pengujian yang dijalankan.
