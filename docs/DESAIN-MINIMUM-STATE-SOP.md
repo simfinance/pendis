@@ -67,3 +67,17 @@ Skrip tidak menggunakan Laravel migration, tidak mengisi data lama, dan dirancan
 - Penetapan akun aktual untuk aktor tiap lane, termasuk pejabat pimpinan.
 
 Desain ini hanya menyiapkan struktur minimum; tidak menyatakan enam workflow sudah selesai diimplementasikan.
+
+
+## 8. Ketentuan pengembalian dan pengajuan ulang
+
+Ketentuan ini telah dikonfirmasi untuk seluruh enam SOP:
+
+1. Setiap tindakan pengembalian pada langkah SOP mengembalikan pengajuan kepada pemohon, disertai catatan perbaikan.
+2. Pengajuan yang dikembalikan menunggu perbaikan dari pemohon; tidak diteruskan ke aktor langkah sebelumnya.
+3. Setelah pemohon memperbaiki dan mengajukan ulang, proses SOP dimulai kembali dari langkah 1.
+4. State langkah aktif direset menjadi `sop_step = 1`. Penanggung jawab langkah pertama ditetapkan kembali sesuai lane langkah 1 pada SOP terkait; jangan mempertahankan penanggung jawab dari putaran sebelumnya.
+5. Riwayat pengembalian, catatan, dokumen, dan tindakan putaran sebelumnya tidak dihapus. Pengajuan ulang dicatat sebagai tindakan baru pada `history` untuk submission yang sama.
+6. Ketentuan ini berlaku untuk semua jenis pengembalian pada keenam SOP, termasuk verifikasi kelengkapan, pemeriksaan draft, dan hasil yang tidak memenuhi syarat. Ini menggantikan interpretasi teknis "kembali ke tahap sebelumnya" untuk alur aplikasi PENDIS.
+
+Reset langkah dan penugasan awal harus dilakukan dalam satu transaksi database saat pemohon mengajukan ulang. Perubahan ini hanya berlaku untuk submission yang memiliki `sop_code`; pengajuan non-SOP tetap mengikuti workflow existing.
