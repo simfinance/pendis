@@ -492,7 +492,7 @@ class WorkflowController extends Controller
                 'message' => 'Pengajuan berhasil diperbaiki dan diajukan ulang.'
             ]);
         }
-        catch (\\Throwable $exception)
+        catch (\Throwable $exception)
         {
             DB::rollBack();
             report($exception);
