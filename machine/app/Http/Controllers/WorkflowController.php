@@ -77,7 +77,6 @@ class WorkflowController extends Controller
         $submission = Submission::select(
             'submissions.*',
             'master_jenis_dokumen.nama_dokumen',
-            'master_jenis_dokumen.nama_dokumen as nama_dokumen',
             'master_jenis_pengajuan.nama_pengajuan',
             DB::raw("master_divisi.nama_divisi AS nama_divisi_pemohon")
         )
