@@ -41,7 +41,7 @@ Keputusan implementasi yang disarankan: pertahankan workflow lama untuk pengajua
 | 5 | Menugaskan Pelaksana/Fungsional | Kasubtim | 5 menit | Berkas usulan dan arahan |
 | 6 | Memverifikasi dan memvalidasi berkas usulan | Pelaksana/Fungsional | 30 menit | Tidak lengkap: dikembalikan kepada Pengusul; lengkap: lanjut |
 | 7 | Menyusun draft surat rekomendasi mutasi | Pelaksana/Fungsional | 10 menit | Draft surat rekomendasi |
-| 8 | Memeriksa draft surat rekomendasi | Kasubtim | 5 menit | Tidak disetujui: kembali ke tahap sebelumnya; disetujui: lanjut |
+| 8 | Memeriksa draft surat rekomendasi | Kasubtim | 5 menit | Tidak disetujui: dikembalikan kepada pemohon; setelah diajukan ulang, proses dimulai dari langkah 1 |
 | 9 | Menyetujui draft surat rekomendasi | Ketua Tim | 5 menit | Draft yang diparaf |
 | 10 | Menyetujui draft surat rekomendasi | Sekretaris Direktorat Jenderal | 30 menit | Draft yang diparaf |
 | 11 | Mengesahkan draft surat rekomendasi | Direktur Jenderal | 2 hari | Surat rekomendasi |
@@ -64,7 +64,7 @@ Catatan: diagram lane dan tabel SOP menjadi acuan final untuk actor per langkah.
 | 5 | Menugaskan Pelaksana/Fungsional | 5 menit | Berkas usulan dan arahan |
 | 6 | Memverifikasi dan memvalidasi berkas usulan | 30 menit | Tidak lengkap: dikembalikan kepada Pengusul; lengkap: lanjut |
 | 7 | Menyusun draft surat rekomendasi mutasi | 10 menit | Draft surat rekomendasi |
-| 8 | Memeriksa draft surat rekomendasi | 5 menit | Tidak disetujui: kembali ke tahap sebelumnya; disetujui: lanjut |
+| 8 | Memeriksa draft surat rekomendasi | 5 menit | Tidak disetujui: dikembalikan kepada pemohon; setelah diajukan ulang, proses dimulai dari langkah 1 |
 | 9 | Menyetujui draft surat rekomendasi | 5 menit | Draft diparaf |
 | 10 | Menyetujui draft surat rekomendasi | 30 menit | Draft diparaf |
 | 11 | Mengesahkan draft surat rekomendasi | 2 hari | Surat rekomendasi |
