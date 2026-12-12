@@ -173,6 +173,8 @@ class SystemController extends Controller
                     (int) $requestedConfig->division_id !== (int) $validated['division_id'] ||
                     (int) $requestedConfig->master_layanan_id !== (int) $validated['master_layanan_id']
                 ) {
+                    DB::rollBack();
+
                     return response()->json([
                         'status' => 'error',
                         'message' => 'Data konfigurasi tidak sesuai.'
@@ -230,7 +232,9 @@ class SystemController extends Controller
                 'message' => 'Konfigurasi alur pengajuan berhasil disimpan.',
                 'redirect' => route('system.workflow-config.data')
             ]);
-        } catch (\\Throwable $th) {
+        }
+        catch (\Throwable $th)
+        {
             DB::rollBack();
 
             return response()->json([
