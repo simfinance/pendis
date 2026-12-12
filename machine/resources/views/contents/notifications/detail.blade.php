@@ -310,17 +310,17 @@
                                     @endif
 
 
-                                    @if(isset($submission->nama_mitra))
+                                    @if(isset($submission->nama_pemohon))
 
                                         <div class="col-md-6 mb-3">
 
                                             <div class="info-label">
-                                                Nama Mitra
+                                                Nama Pemohon
                                             </div>
 
                                             <div class="info-value">
 
-                                                {{ $submission->nama_mitra ?: '-' }}
+                                                {{ $submission->nama_pemohon ?: '-' }}
 
                                             </div>
 
@@ -329,7 +329,7 @@
                                     @endif
 
 
-                                    @if(isset($submission->nama_divisi_pemohon) || isset($submission->unit_pemohon))
+                                    @if(isset($submission->nama_divisi_pemohon))
 
                                         <div class="col-md-6 mb-3">
 
@@ -339,7 +339,7 @@
 
                                             <div class="info-value">
 
-                                                {{ $submission->nama_divisi_pemohon ?? $submission->unit_pemohon ?? '-' }}
+                                                {{ $submission->nama_divisi_pemohon ?? '-' }}
 
                                             </div>
 
@@ -348,7 +348,7 @@
                                     @endif
 
 
-                                    @if(isset($submission->status))
+                                    @if(isset($submission->submission_state))
 
                                         <div class="col-md-6">
 
@@ -359,27 +359,16 @@
                                             <div class="info-value">
 
                                                 @php
-                                                    $status = (string) $submission->status;
-
-                                                    $statusText = [
-                                                        '0' => 'Draft',
-                                                        '1' => 'Pengajuan Baru / Verifikasi OKH',
-                                                        '2' => 'Reviu Substansi',
-                                                        '3' => 'Legal Drafting',
-                                                        '4' => 'Persetujuan Pimpinan',
-                                                        '5' => 'Repository / Selesai'
-                                                    ];
-
-                                                    $statusLabel = $statusText[$status] ?? 'Status Pengajuan';
+                                                    $statusLabel = $submission->submission_state === 'completed'
+                                                        ? 'Selesai'
+                                                        : ($submission->submission_state === 'rejected'
+                                                            ? 'Ditolak'
+                                                            : ($submission->nama_tahapan ?? 'Dalam Proses'));
                                                 @endphp
 
                                                 <span class="status-badge bg-light text-success">
-
-                                                    <i class="fas fa-circle mr-1"
-                                                       style="font-size:6px;"></i>
-
+                                                    <i class="fas fa-circle mr-1" style="font-size:6px;"></i>
                                                     {{ $statusLabel }}
-
                                                 </span>
 
                                             </div>
