@@ -154,3 +154,19 @@
 - Tidak ada Laravel migration; setiap perubahan struktur tetap berupa SQL langsung. Tidak ada perubahan staging.
 - Pengujian tidak dijalankan sesuai instruksi. Semua skenario checklist tetap berstatus Belum diuji.
 - Waktu pencatatan: **12 Desember 2026, 08:21:01 WIB**.
+
+
+## 12 Desember 2026 — Tahap berikutnya: master jenis pengajuan dan audit pemetaan layanan
+
+- Meninjau kembali export database `pent6488_pendisconnect.sql` tanggal 09 Desember 2026, khusus tabel `master_layanan`, `master_jenis_dokumen`, `master_jenis_pengajuan`, `submissions`, dan `history`.
+- Export menunjukkan master jenis pengajuan lama hanya memiliki dua pilihan: "Telaah dan Penyusunan" serta "Permohonan Surat Pengantar". Disiapkan skrip SQL langsung `machine/database/sql/2026-12-12_master_jenis_pengajuan.sql` untuk menambahkan sembilan pilihan tambahan yang telah disepakati.
+- Skrip menggunakan `INSERT ... SELECT ... WHERE NOT EXISTS` agar dapat dijalankan ulang tanpa membuat duplikasi nama. Tidak mengubah ID pilihan lama, tidak menghapus data, dan tidak memasangkan sembilan jenis baru ke SOP.
+- Pemetaan layanan pada dokumen SOP diperbarui berdasarkan bukti export: layanan ID 5 (Sekretariat Pustakawan dan Penerjemah), ID 6 (Perubahan Ortaket PTKIN), ID 7 (Penyusunan/Telaah SK), ID 9 (Kerja Sama) merupakan kandidat relevan dengan batas masing-masing. Layanan ID 8 dan ID 10 belum dapat dipastikan kaitannya. Relasi jenis dokumen MoU/PKS pada export masih menunjuk layanan ID 1 yang berstatus dihapus; tidak diubah tanpa konfirmasi data aktif.
+- Ditambahkan skenario checklist DB-008 dan DB-009 untuk hasil penambahan sembilan pilihan dan idempotensi skrip.
+- File yang ditambahkan/diperbarui:
+  - `machine/database/sql/2026-12-12_master_jenis_pengajuan.sql`
+  - `docs/PEMETAAN-ENAM-SOP-WORKFLOW.md`
+  - `docs/CHECKLIST-PENGUJIAN-PENDIS.md`
+- SQL belum dieksekusi pada database. Pengujian tidak dijalankan sesuai instruksi dan seluruh skenario tetap Belum diuji.
+- Tidak ada Laravel migration dan tidak ada perubahan staging.
+- Waktu pencatatan: **12 Desember 2026, 09:00:31 WIB**.
