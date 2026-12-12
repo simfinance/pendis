@@ -259,4 +259,4 @@
 - Menambahkan service `SopWorkflowAuthorization` untuk memeriksa state SOP, status aktif user, kecocokan `role_id`, dan divisi tujuan sebelum aksi tahap. Service ini menjadi guard backend untuk endpoint SOP; belum dihubungkan ke endpoint workflow karena pemetaan resmi role `menu_group` ke lane SOP dan pemetaan layanan/jenis dokumen belum disetujui. Workflow legacy tidak diubah.
 - Data export 09 Desember 2026 menunjukkan `menu_group` berisi Superadmin, Operator Unit, Verifikator, Reviewer, dan Pimpinan. Export belum membuktikan pemetaan formal lima role tersebut ke seluruh jabatan/lane enam SOP; tidak dibuat pemetaan asumsi.
 - Checklist ditambah DB-013 dan ACT-009; semua skenario tetap Belum diuji. Tidak menjalankan test, tidak mengeksekusi SQL, tidak mengubah staging, dan tidak mengubah `main`.
-- Waktu pencatatan: **12 Desember 2026, 13:52:31 WIB**.
+- Waktu pencatatan: **12 Desember 2026, 13:53:48 WIB**.
