@@ -181,3 +181,18 @@ Task yang selesai: mengganti referensi penanggung jawab akun menjadi role aplika
 - [ ] DB-013 — Kolom `sop_required_role_id` tersedia dan indeks state SOP menggunakan role, bukan ID akun. **Belum diuji**
 - [ ] ACT-009 — User aktif dengan role yang disyaratkan dapat memproses langkah tanpa terikat pada satu akun; user nonaktif atau role tidak cocok ditolak. **Belum diuji**
 - Semua skenario baru berstatus Belum diuji; pengujian tetap ditunda sampai tahap akhir.
+
+
+### 12 Desember 2026 — Keputusan model ticketing sederhana
+
+Keputusan final: PENDIS adalah aplikasi ticketing dengan eskalasi lurus sesuai SOP. Satu tiket dimiliki satu divisi tujuan; hanya user aktif divisi tersebut yang dapat menangani tiket. Tidak ada penugasan role per langkah.
+
+- [ ] TKT-001 — Tiket hanya muncul pada antrean divisi tujuan dan tidak dapat dibuka user divisi lain melalui URL langsung. **Belum diuji**
+- [ ] TKT-002 — User aktif dalam divisi tujuan dapat membuka, mencatat tindakan, mengunggah dokumen, dan meneruskan tiket sesuai hak akses aplikasi. **Belum diuji**
+- [ ] TKT-003 — Eskalasi tiket mengikuti urutan aktivitas SOP yang dipilih, tanpa workflow engine atau konfigurasi role per langkah. **Belum diuji**
+- [ ] TKT-004 — Approval pejabat dilakukan melalui aksi approval di aplikasi tanpa paraf digital atau tanda tangan elektronik. **Belum diuji**
+- [ ] TKT-005 — Pengembalian tiket mengirimkannya kepada pemohon; pengajuan ulang memulai urutan dari langkah pertama dan mempertahankan riwayat/dokumen sebelumnya. **Belum diuji**
+- [ ] TKT-006 — Setelah seluruh eskalasi SOP selesai, tiket berstatus selesai dan tidak lagi berada dalam antrean penanganan aktif. **Belum diuji**
+- [ ] TKT-007 — User divisi lain ditolak pada seluruh endpoint tindakan, dokumen, dan riwayat; admin lintas divisi tetap sesuai kewenangan administrasinya. **Belum diuji**
+
+Catatan penyelarasan: DB-010/DB-011 dan ACT-001 s.d. ACT-009 berasal dari rancangan role/state per langkah sebelumnya. Butir tersebut tidak menjadi kriteria implementasi ticketing final jika bertentangan dengan TKT-001 s.d. TKT-007. Jangan menganggap skenario lama sebagai persetujuan untuk menerapkan role per langkah.
