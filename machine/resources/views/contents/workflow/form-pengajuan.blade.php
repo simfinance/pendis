@@ -207,15 +207,15 @@
 
                                 <div class="form-group">
 
-                                    <label for="partner_name">
+                                    <label for="nama_pemohon">
                                         Nama Pemohon/Pengusul
                                     </label>
 
 
                                     <input
                                         type="text"
-                                        name="partner_name"
-                                        id="partner_name"
+                                        name="nama_pemohon"
+                                        id="nama_pemohon"
                                         class="form-control"
                                         placeholder="Nama pemohon/pengusul">
 
@@ -227,15 +227,15 @@
 
                                 <div class="form-group">
 
-                                    <label for="partner_email">
+                                    <label for="email_pemohon">
                                         Email Pemohon/Pengusul
                                     </label>
 
 
                                     <input
                                         type="email"
-                                        name="partner_email"
-                                        id="partner_email"
+                                        name="email_pemohon"
+                                        id="email_pemohon"
                                         class="form-control"
                                         placeholder="Email pemohon/pengusul">
 
