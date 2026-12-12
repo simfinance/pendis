@@ -296,3 +296,11 @@
 - Checklist ditambah TKT-012; belum diuji.
 - SQL tidak dieksekusi. Tidak ada perubahan database aktif, staging, atau branch `main`.
 - Waktu pencatatan: **12 Desember 2026, 14:15:54 WIB**.
+
+
+## 12 Desember 2026 — Konsistensi respons penolakan akses tiket
+
+- Memastikan exception otorisasi HTTP 403 pada endpoint tindakan tiket diteruskan sebagai 403, bukan tertangkap sebagai error umum 500.
+- Perubahan berlaku pada endpoint perubahan status, verifikasi, reviu substansi, legal drafting, dan approval.
+- Checklist ditambah TKT-013; belum diuji.
+- Waktu pencatatan: **12 Desember 2026, 14:17:06 WIB**.
