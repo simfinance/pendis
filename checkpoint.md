@@ -174,3 +174,17 @@
 
 - Pemeriksaan perbandingan branch setelah task: `feature/division-access-sql` tercatat 43 commit ahead dan 2 commit behind terhadap `main`. Branch mengalami divergensi; dua commit terbaru pada `main` belum diintegrasikan. Tidak dilakukan merge/rebase otomatis. Perlu meninjau dua commit tersebut sebelum integrasi agar tidak menimpa perubahan terbaru.
 - Waktu pemeriksaan: **12 Desember 2026, 09:00:53 WIB**.
+
+
+## 12 Desember 2026 — Review divergensi branch dan sinkronisasi checklist
+
+- Review terhadap dua commit yang ada di `main` tetapi belum menjadi ancestor branch kerja:
+  - `83d9996e600eeb4ad26ed2c30156473c9b0ed79a` — menambahkan pemetaan enam SOP.
+  - `f4c0cd1e3b6064a4c52074d8eabff945b9df785a` — menambahkan checklist pengujian dan skenario DB-008/DB-009.
+- Dokumen pemetaan enam SOP pada branch kerja sudah memuat pengembangan lanjutan berupa bukti pemeriksaan master layanan dari export database; versi branch dipertahankan dan tidak ditimpa versi awal dari `main`.
+- Checklist pada branch ternyata belum memuat butir DB-008/DB-009 dan riwayat penambahan master jenis pengajuan. Kedua butir tersebut disalin secara manual ke branch agar cakupan uji SQL sembilan pilihan master dan idempotensi tidak hilang.
+- Skrip `machine/database/sql/2026-12-12_master_jenis_pengajuan.sql` diperiksa: sembilan perintah INSERT menggunakan `WHERE NOT EXISTS`; tidak memetakan jenis pengajuan ke SOP. SQL belum dieksekusi.
+- Tidak dilakukan merge, rebase, atau perubahan pada `main`. Tidak ada perubahan pada staging.
+- Pemeriksaan compare saat mulai task: branch `feature/division-access-sql` 44 commit ahead dan 2 commit behind terhadap `main`. Divergensi tetap perlu ditangani terpisah setelah seluruh perubahan dua sisi direview.
+- Pengujian aplikasi/database tidak dijalankan sesuai instruksi; DB-008 dan DB-009 tetap berstatus **Belum diuji**.
+- Waktu pencatatan: **12 Desember 2026, 09:13:18 WIB**.
