@@ -16,6 +16,8 @@ class SystemController extends Controller
 
     public function viewUsers()
     {
+        abort_unless((int) auth()->user()->role_id === 1, 403);
+
         $title  = "Users";
 
         $menuGroups = DB::table('menu_group')->orderBy('nama')->get();
