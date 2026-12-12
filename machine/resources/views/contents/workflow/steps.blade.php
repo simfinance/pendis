@@ -46,22 +46,22 @@
 @section('js')
 <script>
     $(function ()
-    {
+{
         loadWorkflowSteps();
     });
 
     function loadWorkflowSteps()
-    {
+{
         $.post('{{ route('workflow.steps.data') }}', {
             _token: '{{ csrf_token() }}'
         }, function (rows)
-        {
+{
             var table = $('#workflow-steps-table');
 
             table.find('tbody').empty();
 
             $.each(rows, function (index, row)
-            {
+{
                 table.find('tbody').append(
                     '<tr>' +
                         '<td>' + $('<div>').text(row.code).html() + '</td>' +
