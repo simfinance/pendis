@@ -106,9 +106,25 @@ use Illuminate\Support\Facades\Mail;
 
     function getNamaStatus($status_id, $column)
     {
-        $status = Status::where('id', $status_id)->first();
-        
-        return $status->$column;
+        if ($status_id === 'completed' || $status_id === '0') {
+            return $column === 'color' ? '#198754' : 'Selesai';
+        }
+
+        if ($status_id === 'rejected') {
+            return $column === 'color' ? '#dc3545' : 'Ditolak';
+        }
+
+        $step = \\Illuminate\\Support\\Facades\\DB::table('workflow_config_steps')
+            ->where('id', $status_id)
+            ->first();
+
+        if (!$step) {
+            return $column === 'color' ? '#6c757d' : 'Tahap tidak tersedia';
+        }
+
+        return $column === 'color'
+            ? '#0c6b3f'
+            : $step->nama_tahapan;
     }
 
     function getJenisDokumen($id)
