@@ -36,8 +36,10 @@ class WorkflowController extends Controller
 
         $workflowConfigMap = $workflowConfigs
             ->groupBy('master_layanan_id')
-            ->map(function ($configs) {
-                return $configs->pluck('division_id')->map(function ($divisionId) {
+            ->map(function ($configs)
+            {
+                return $configs->pluck('division_id')->map(function ($divisionId)
+                {
                     return (string) $divisionId;
                 })->values()->all();
             })
@@ -63,7 +65,7 @@ class WorkflowController extends Controller
     public function viewVerifikasi()
     {
         $title              = "Verifikasi OKH";
-        $divisi = DB::table('master_divisi')->orderBy('nama_divisi')->get();
+        $divisi             = DB::table('master_divisi')->orderBy('nama_divisi')->get();
         $jenis_dokumen      = JenisDokumen::where('is_deleted', 0)->get();
         $jenis_pengajuan    = JenisPengajuan::where('is_deleted', 0)->get();
 
@@ -391,7 +393,8 @@ class WorkflowController extends Controller
                 ->where('master_layanan_id', $request->jenis_layanan)
                 ->exists();
 
-            if (!$workflowConfigured) {
+            if (!$workflowConfigured)
+            {
                 return response()->json([
                     'status' => 'error',
                     'message' => 'Kombinasi Divisi Pemohon dan Jenis Layanan belum memiliki konfigurasi alur.'
