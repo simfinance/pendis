@@ -1,6 +1,0 @@
--- FILE INI SUDAH TIDAK DIGUNAKAN.
--- Jangan jalankan file ini karena proses instalasi menu dan tabel
--- konfigurasi alur pengajuan sudah digabung ke:
--- docs/sql/20261212-workflow-config-storage.sql
---
--- Jalankan satu kali file SQL tersebut pada database aplikasi PENDIS.
