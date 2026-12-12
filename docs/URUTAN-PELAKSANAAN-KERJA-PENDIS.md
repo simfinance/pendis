@@ -160,3 +160,14 @@ Catat lingkungan dan hasil pengujian secara jujur. Jangan menyatakan lulus untuk
 9. Perbarui checklist pengujian setelah setiap task. Seluruh pengujian tetap ditunda sampai implementasi selesai.
 
 **Gerbang selesai:** desain tidak menambah kompleksitas di luar kebutuhan enam SOP, dan seluruh tindakan digital dibatasi pada yang diperlukan.
+
+
+## Tahap 8 — Master jenis pengajuan tambahan
+
+1. Tambahkan sembilan jenis pengajuan yang telah disepakati melalui skrip SQL langsung.
+2. Pertahankan dua jenis pengajuan existing dan semua ID lama.
+3. Buat skrip idempotent agar pengulangan tidak membuat nama duplikat.
+4. Jangan memasangkan sembilan jenis baru ke enam SOP tanpa dasar pemetaan yang disetujui.
+5. Tambahkan skenario SQL ke checklist; eksekusi dan pengujian tetap menunggu tahap akhir.
+
+**Gerbang selesai:** sembilan jenis tersedia sebagai pilihan master tanpa mengubah workflow existing atau data pengajuan lama.
