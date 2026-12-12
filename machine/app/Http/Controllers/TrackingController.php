@@ -27,7 +27,7 @@ class TrackingController extends Controller
 
         /*
          * Cari submission berdasarkan code atau judul.
-         * Join status menggunakan kolom status yang ada di tabel submissions.
+         * Status aktif diambil dari workflow_config_steps.
          * Divisi pemohon dihubungkan melalui divisi_pemohon_id.
          * Status pengajuan mengikuti tahap aktif dari konfigurasi workflow.
          */
