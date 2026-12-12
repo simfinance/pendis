@@ -49,7 +49,9 @@
                                             <th class="text-center align-middle" style="width: 5%">Actions</th>
                                             <th class="text-center align-middle" style="width: 15%">Username</th>
                                             <th class="text-center align-middle" style="width: 35%">Nama</th>
-                                            <th class="text-center align-middle" style="width: 25%">Email</th>
+                                            <th class="text-center align-middle" style="width: 18%">Email</th>
+                                            <th class="text-center align-middle">Role</th>
+                                            <th class="text-center align-middle">Divisi</th>
                                             <th class="text-center align-middle" style="width: 20%">Tanggal Register</th>
                                         </tr>
                                     </thead>
@@ -90,9 +92,31 @@
                                 </div>
                             </div>
                             <div class="form-group row">
+                                <label for="add-role-id" class="col-sm-12 col-form-label">Role</label>
+                                <div class="col-sm-12">
+                                    <select id="add-role-id" class="form-control" required>
+                                        <option value="">-- Pilih Role --</option>
+                                        @foreach($menuGroups as $menuGroup)
+                                            <option value="{{ $menuGroup->id }}">{{ $menuGroup->nama }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group row" id="add-division-wrap">
+                                <label for="add-id-divisi" class="col-sm-12 col-form-label">Divisi</label>
+                                <div class="col-sm-12">
+                                    <select id="add-id-divisi" class="form-control">
+                                        <option value="">-- Pilih Divisi --</option>
+                                        @foreach($divisions as $division)
+                                            <option value="{{ $division->id }}">{{ $division->nama_divisi }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group row">
                                 <label for="add-password" class="col-sm-12 col-form-label">Password</label>
                                 <div class="col-sm-12">
-                                    <input type="text" id="add-password" class="form-control">
+                                    <input type="password" id="add-password" class="form-control" required>
                                 </div>
                             </div>
                             <div class="form-group row">
@@ -108,6 +132,45 @@
         </div>
     </div>
 </div>
+<div class="modal fade" id="modal-edit-user-access">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Atur Role dan Divisi</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="edit-user-id">
+
+                <div class="form-group">
+                    <label for="edit-role-id">Role</label>
+                    <select id="edit-role-id" class="form-control" required>
+                        @foreach($menuGroups as $menuGroup)
+                            <option value="{{ $menuGroup->id }}">{{ $menuGroup->nama }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="form-group" id="edit-division-wrap">
+                    <label for="edit-id-divisi">Divisi</label>
+                    <select id="edit-id-divisi" class="form-control">
+                        <option value="">-- Pilih Divisi --</option>
+                        @foreach($divisions as $division)
+                            <option value="{{ $division->id }}">{{ $division->nama_divisi }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-success" onclick="saveUserAccess()">Simpan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 @endsection
 
 @section('footer')
@@ -130,6 +193,28 @@
     <script>
         $(function() {
             loadDataUsers()
+
+            $('#add-role-id').on('change', function() {
+                toggleDivisionField(
+                    '#add-role-id',
+                    '#add-id-divisi',
+                    '#add-division-wrap'
+                )
+            })
+
+            $('#edit-role-id').on('change', function() {
+                toggleDivisionField(
+                    '#edit-role-id',
+                    '#edit-id-divisi',
+                    '#edit-division-wrap'
+                )
+            })
+
+            toggleDivisionField(
+                '#add-role-id',
+                '#add-id-divisi',
+                '#add-division-wrap'
+            )
         })
 
         function loadDataUsers()
@@ -154,6 +239,8 @@
                             { data: 'user', className:"align-middle"},
                             { data: 'nama', className:"align-middle"},
                             { data: 'email', className:"align-middle"},
+                            { data: 'role_name', className:"align-middle"},
+                            { data: 'nama_divisi', className:"align-middle"},
                             { data: 'tanggal_register', className:"text-center align-middle"},
                     ],
                     buttons: ["csv", "excel", "pdf", "print"],
@@ -165,6 +252,87 @@
                 $('#loader-users').hide()
 
             });
+        }
+
+        function toggleDivisionField(roleSelector, divisionSelector, wrapperSelector)
+        {
+            var isSuperadmin = parseInt($(roleSelector).val(), 10) === 1
+
+            if (isSuperadmin)
+            {
+                $(divisionSelector).val('')
+                $(divisionSelector).prop('required', false)
+                $(wrapperSelector).hide()
+            }
+            else
+            {
+                $(divisionSelector).prop('required', true)
+                $(wrapperSelector).show()
+            }
+        }
+
+        function editUserAccess(userId, roleId, divisionId)
+        {
+            $('#edit-user-id').val(userId)
+            $('#edit-role-id').val(roleId)
+            $('#edit-id-divisi').val(divisionId || '')
+
+            toggleDivisionField(
+                '#edit-role-id',
+                '#edit-id-divisi',
+                '#edit-division-wrap'
+            )
+
+            $('#modal-edit-user-access').modal('show')
+        }
+
+        function saveUserAccess()
+        {
+            var user_id = $('#edit-user-id').val()
+            var role_id = $('#edit-role-id').val()
+            var id_divisi = $('#edit-id-divisi').val()
+
+            if (parseInt(role_id, 10) !== 1 && !id_divisi)
+            {
+                Toast.fire({
+                    icon: 'error',
+                    title: 'Divisi wajib dipilih untuk user selain Superadmin.'
+                })
+
+                return
+            }
+
+            $.post('{{ route('users.update-access') }}', {
+                user_id,
+                role_id,
+                id_divisi,
+                _token: '{{csrf_token()}}'
+            }, function(e) {
+                if (e.status == "success")
+                {
+                    Toast.fire({
+                        icon: 'success',
+                        title: e.message
+                    })
+
+                    $('#modal-edit-user-access').modal('hide')
+                    loadDataUsers()
+                }
+                else
+                {
+                    Toast.fire({
+                        icon: 'error',
+                        title: e.message
+                    })
+                }
+            }).fail(function(xhr) {
+                Toast.fire({
+                    icon: 'error',
+                    title: xhr.responseJSON && xhr.responseJSON.message
+                        ? xhr.responseJSON.message
+                        : 'Gagal memperbarui role dan divisi.'
+                })
+            })
         }
 
         function suspendUser(username)
@@ -251,8 +419,22 @@
             var email       = $('#add-email').val()
             var username    = $('#add-username').val()
             var password    = $('#add-password').val()
+            var role_id     = $('#add-role-id').val()
+            var id_divisi   = $('#add-id-divisi').val()
 
-            $.post('{{ route('users.submit') }}', {nama, email, username, password, _token: '{{csrf_token()}}'}, function(e){
+            if (parseInt(role_id, 10) !== 1 && !id_divisi)
+            {
+                $('#loader-form-users').hide()
+
+                Toast.fire({
+                    icon: 'error',
+                    title: 'Divisi wajib dipilih untuk user selain Superadmin.'
+                })
+
+                return
+            }
+
+            $.post('{{ route('users.submit') }}', {nama, email, username, password, role_id, id_divisi, _token: '{{csrf_token()}}'}, function(e){
 
                 $('#loader-form-users').hide()
 
@@ -264,6 +446,7 @@
                     })
 
                     loadDataUsers()
+                    resetForm()
                 }
                 else
                 {
@@ -273,9 +456,16 @@
                     })
                 }
 
-            });    
-
-            
+            }).fail(function(xhr) {
+                Toast.fire({
+                    icon: 'error',
+                    title: xhr.responseJSON && xhr.responseJSON.message
+                        ? xhr.responseJSON.message
+                        : 'Gagal menambahkan user.'
+                })
+            }).always(function() {
+                $('#loader-form-users').hide()
+            })
         }
 
         function resetForm()
@@ -286,6 +476,14 @@
             $('#add-email').val("")
             $('#add-username').val("")
             $('#add-password').val("")
+            $('#add-role-id').val("")
+            $('#add-id-divisi').val("")
+
+            toggleDivisionField(
+                '#add-role-id',
+                '#add-id-divisi',
+                '#add-division-wrap'
+            )
 
             $('#loader-form-users').hide()
         }
