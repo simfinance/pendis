@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use Auth;
 use App\User;
-use App\Status;
 use App\History;
 use App\Submission;
+use App\MasterSmtpConfig;
 use App\JenisDokumen;
 use App\VerifikasiOkh;
 use App\MasterLayanan;
@@ -28,20 +28,21 @@ class WorkflowController extends Controller
 
     public function viewPengajuan()
     {
-        $title              = "Pengajuan";
-        $status             = Status::get();
+        $title = "Pengajuan";
+
         $workflowConfigs = DB::table('workflow_configs')
             ->select('division_id', 'master_layanan_id')
             ->get();
 
         $workflowConfigMap = $workflowConfigs
             ->groupBy('master_layanan_id')
-            ->map(function ($configs)
-            {
-                return $configs->pluck('division_id')->map(function ($divisionId)
-                {
-                    return (string) $divisionId;
-                })->values()->all();
+            ->map(function ($configs) {
+                return $configs->pluck('division_id')
+                    ->map(function ($divisionId) {
+                        return (string) $divisionId;
+                    })
+                    ->values()
+                    ->all();
             })
             ->toArray();
 
@@ -56,10 +57,23 @@ class WorkflowController extends Controller
             ->whereIn('id', array_keys($workflowConfigMap))
             ->orderBy('nama_layanan')
             ->get();
-        $jenis_dokumen      = JenisDokumen::where('is_deleted', 0)->orderBy('nama_dokumen')->get();
-        $jenis_pengajuan    = JenisPengajuan::where('is_deleted', 0)->orderBy('nama_pengajuan')->get();
 
-        return view('contents.workflow.pengajuan', compact('title', 'divisi', 'jenis_dokumen', 'jenis_pengajuan', 'status', 'jenis_layanan', 'workflowConfigMap'));
+        $jenis_dokumen = JenisDokumen::where('is_deleted', 0)
+            ->orderBy('nama_dokumen')
+            ->get();
+
+        $jenis_pengajuan = JenisPengajuan::where('is_deleted', 0)
+            ->orderBy('nama_pengajuan')
+            ->get();
+
+        return view('contents.workflow.pengajuan', compact(
+            'title',
+            'divisi',
+            'jenis_dokumen',
+            'jenis_pengajuan',
+            'jenis_layanan',
+            'workflowConfigMap'
+        ));
     }
 
     public function viewVerifikasi()
@@ -327,207 +341,211 @@ class WorkflowController extends Controller
 
     public function dataPengajuan(Request $request)
     {
-        $i      = 0;
-        $data   = Submission::select('*', 'submissions.id as id', 'submissions.updated_at as updated_at');
+        $query = Submission::query()
+            ->select(
+                'submissions.*',
+                'master_jenis_dokumen.nama_dokumen',
+                'master_jenis_pengajuan.nama_pengajuan',
+                'master_divisi.nama_divisi as nama_divisi_pemohon',
+                'workflow_config_steps.nama_tahapan as nama_tahapan'
+            )
+            ->leftJoin(
+                'master_jenis_dokumen',
+                'submissions.jenis_dokumen',
+                '=',
+                'master_jenis_dokumen.id'
+            )
+            ->leftJoin(
+                'master_jenis_pengajuan',
+                'submissions.tipe_pengajuan',
+                '=',
+                'master_jenis_pengajuan.id'
+            )
+            ->leftJoin(
+                'master_divisi',
+                'submissions.divisi_pemohon_id',
+                '=',
+                'master_divisi.id'
+            )
+            ->leftJoin(
+                'workflow_config_steps',
+                'submissions.current_workflow_step_id',
+                '=',
+                'workflow_config_steps.id'
+            );
 
-        if (Auth::user()->role_id != 1) {
-            $data   = $data->where('created_by', Auth::user()->id);
+        if ((int) Auth::user()->role_id !== 1) {
+            $query->where('submissions.created_by', Auth::id());
         }
 
-        if (!empty($request->status)) {
-            $data   = $data->where('status', $request->status);
+        if ($request->filled('status')) {
+            $query->where('submissions.submission_state', $request->status);
         }
 
-        if (!empty($request->divisi_pemohon_id)) {
-            $data   = $data->where('divisi_pemohon_id', $request->divisi_pemohon_id);
+        if ($request->filled('divisi_pemohon_id')) {
+            $query->where('submissions.divisi_pemohon_id', $request->divisi_pemohon_id);
         }
 
-        if (!empty($request->jenis_dokumen)) {
-            $data   = $data->where('jenis_dokumen', $request->jenis_dokumen);
+        if ($request->filled('jenis_dokumen')) {
+            $query->where('submissions.jenis_dokumen', $request->jenis_dokumen);
         }
 
-        $data   = $data
-            ->leftJoin('master_jenis_dokumen', 'submissions.jenis_dokumen', '=', 'master_jenis_dokumen.id')
-            ->leftJoin('master_jenis_pengajuan', 'submissions.tipe_pengajuan', '=', 'master_jenis_pengajuan.id')
-            ->leftJoin('master_divisi', 'submissions.divisi_pemohon_id', '=', 'master_divisi.id')
-            ->leftJoin('master_status', 'submissions.status', '=', 'master_status.id')
-            ->get();
+        $data = $query->orderByDesc('submissions.updated_at')->get();
 
         foreach ($data as $value) {
-            $btn            = '<a href="' . route('workflow.detail-pengajuan', ['id' => $value->id]) . '">Lihat Detail</a>';
-            $status_style   = '<span style="color: ' . $value->color . '; background-color: ' . $value->color . '20; padding: 4px 10px; border-radius: 12px;font-size: 12px; font-weight: 600;
-            ">' . $value->nama_status . '</span>';
+            $label = $value->submission_state === 'in_progress'
+                ? ($value->nama_tahapan ?: 'Menunggu konfigurasi tahap')
+                : ($value->submission_state === 'completed'
+                    ? 'Selesai'
+                    : ($value->submission_state === 'rejected' ? 'Ditolak' : 'Draft'));
 
-            $data[$i]->btn          = $btn;
-            $data[$i]->status_style = $status_style;
-            $data[$i]->last_updated = date("d/m/Y H:i", strtotime($value->updated_at));
+            $color = $value->submission_state === 'completed'
+                ? '#198754'
+                : ($value->submission_state === 'rejected' ? '#dc3545' : '#0c6b3f');
 
-            $i++;
+            $value->status_style = '<span style="color: ' . $color . '; background-color: ' . $color . '20; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">' . e($label) . '</span>';
+            $value->last_updated = date('d/m/Y H:i', strtotime($value->updated_at));
+            $value->btn = '<a href="' . route('workflow.detail-pengajuan', ['id' => $value->id]) . '">Lihat Detail</a>';
         }
 
-        return $data;
+        return response()->json($data);
     }
 
-    public function submitPengajuan(Request $request,  NotificationService $notificationService)
+    public function submitPengajuan(Request $request, NotificationService $notificationService)
     {
+        $request->validate([
+            'jenis_layanan' => 'required|integer|exists:master_layanan,id',
+            'service_type_id' => 'required|integer|exists:master_jenis_dokumen,id',
+            'submission_type' => 'required|integer|exists:master_jenis_pengajuan,id',
+            'title' => 'required|string|max:255',
+            'nama_pemohon' => 'required|string|max:255',
+            'email_pemohon' => 'required|email|max:255',
+            'applicant_division_id' => 'required|integer|exists:master_divisi,id',
+            'scope' => 'nullable|string',
+            'document' => 'nullable|file|mimes:pdf,doc,docx|max:10240',
+        ]);
+
+        $workflowConfig = DB::table('workflow_configs')
+            ->where('division_id', $request->applicant_division_id)
+            ->where('master_layanan_id', $request->jenis_layanan)
+            ->first();
+
+        if (!$workflowConfig) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Kombinasi Divisi Pemohon dan Jenis Layanan belum memiliki konfigurasi alur.'
+            ], 422);
+        }
+
+        $firstStep = DB::table('workflow_config_steps')
+            ->where('workflow_config_id', $workflowConfig->id)
+            ->orderBy('urutan')
+            ->first();
+
+        if (!$firstStep) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Konfigurasi alur belum memiliki tahapan.'
+            ], 422);
+        }
+
         try {
-            /*
-            |--------------------------------------------------------------------------
-            | Validasi
-            |--------------------------------------------------------------------------
-            */
-            $request->validate([
-                'jenis_layanan'       => 'required|integer|exists:master_layanan,id',
-                'service_type_id'     => 'required|integer|exists:master_jenis_dokumen,id',
-                'submission_type'     => 'required|integer|exists:master_jenis_pengajuan,id',
-                'title'               => 'required|string|max:255',
-                'partner_name'        => 'nullable|string|max:255',
-                'partner_email'       => 'required',
-                'applicant_division_id' => 'required|integer|exists:master_divisi,id',
-                'scope'               => 'nullable|string',
-                'document'            => 'nullable|file|mimes:pdf,doc,docx|max:10240',
-            ]);
-
-            $workflowConfigured = DB::table('workflow_configs')
-                ->where('division_id', $request->applicant_division_id)
-                ->where('master_layanan_id', $request->jenis_layanan)
-                ->exists();
-
-            if (!$workflowConfigured)
-            {
-                return response()->json([
-                    'status' => 'error',
-                    'message' => 'Kombinasi Divisi Pemohon dan Jenis Layanan belum memiliki konfigurasi alur.'
-                ], 422);
-            }
-
-
-            /*
-            |--------------------------------------------------------------------------
-            | Upload Dokumen
-            |--------------------------------------------------------------------------
-            */
+            DB::beginTransaction();
 
             $documentPath = null;
 
             if ($request->hasFile('document')) {
-                $file = $request->file('document');
-
-                // Simpan ke storage/app/public/documents/submissions
-                $documentPath = $file->store(
-                    'documents/submissions',
-                    'public'
-                );
+                $documentPath = $request->file('document')
+                    ->store('documents/submissions', 'public');
             }
 
+            $lastSubmission = Submission::lockForUpdate()
+                ->orderByDesc('id')
+                ->first();
 
-            /*
-            |--------------------------------------------------------------------------
-            | Generate Code Pengajuan
-            |--------------------------------------------------------------------------
-            */
+            $lastNumber = $lastSubmission && $lastSubmission->code
+                ? (int) str_replace('SUB-', '', $lastSubmission->code)
+                : 0;
 
-            $lastSubmission = Submission::orderBy('id', 'desc')->first();
+            $code = 'SUB-' . str_pad($lastNumber + 1, 5, '0', STR_PAD_LEFT);
 
-            if ($lastSubmission && !empty($lastSubmission->code)) {
-                $lastNumber = (int) str_replace(
-                    'SUB-',
-                    '',
-                    $lastSubmission->code
-                );
-
-                $nextNumber = $lastNumber + 1;
-            } else {
-                $nextNumber = 1;
-            }
-
-            $code = 'SUB-' . str_pad(
-                $nextNumber,
-                5,
-                '0',
-                STR_PAD_LEFT
-            );
-
-
-            /*
-            |--------------------------------------------------------------------------
-            | Simpan ke Database
-            |--------------------------------------------------------------------------
-            */
-
-            $id_submission  = Submission::create([
-                'code'              => $code,
+            $submissionId = Submission::create([
+                'code' => $code,
                 'id_master_layanan' => $request->jenis_layanan,
-                'jenis_dokumen'     => $request->service_type_id,
-                'tipe_pengajuan'    => $request->submission_type,
-                'judul'             => $request->title,
-                'nama_mitra'        => $request->partner_name,
-                'email_mitra'       => $request->partner_email,
-                'divisi_pemohon_id'      => $request->applicant_division_id,
-                'ruang_lingkup'     => $request->scope,
-                'dokumen_awal'      => $documentPath,
-                'status'            => $request->status,
-                'created_by'        => auth()->id(),
+                'jenis_dokumen' => $request->service_type_id,
+                'tipe_pengajuan' => $request->submission_type,
+                'judul' => $request->title,
+                'nama_pemohon' => $request->nama_pemohon,
+                'email_pemohon' => $request->email_pemohon,
+                'divisi_pemohon_id' => $request->applicant_division_id,
+                'workflow_config_id' => $workflowConfig->id,
+                'current_workflow_step_id' => $firstStep->id,
+                'submission_state' => 'in_progress',
+                'ruang_lingkup' => $request->scope,
+                'dokumen_awal' => $documentPath,
+                'created_by' => Auth::id(),
             ])->id;
 
-            if($request->status == 0)
-            {
-                $activity   = "Membuat draft pengajuan baru dengan kode: " . $code;
-            }
-            else
-            {
-                $activity   = "Membuat pengajuan baru dengan kode: " . $code;
-            }
+            $submission = Submission::findOrFail($submissionId);
 
-            recordHistory($id_submission, $activity, $request->status, "", Auth::user()->id);
-            
-            $submission = Submission::where('id', $id_submission)->first();
+            recordHistory(
+                $submissionId,
+                'Pengajuan dibuat dan diteruskan ke tahap: ' . $firstStep->nama_tahapan,
+                (string) $firstStep->id,
+                '',
+                Auth::id()
+            );
 
-            if ((int) $request->status === 1) {
+            $recipients = DB::table('users')
+                ->join('menu_akses', 'menu_akses.userid', '=', 'users.user')
+                ->where('users.is_active', 1)
+                ->where('users.id_divisi', $submission->divisi_pemohon_id)
+                ->where('menu_akses.menu_group_id', $firstStep->menu_group_id)
+                ->select('users.id', 'users.email')
+                ->get();
 
-                // Sesuaikan role_id dengan role Verifikator OKH
-                $verifikatorIds = User::where('role_id', 3)->orWhere('role_id', 1)
-                    ->pluck('id')
-                    ->toArray();
+            $recipientIds = $recipients->pluck('id')->all();
 
-                sendSubmissionStatusEmail($submission->email_mitra, [
-                    'kode_pengajuan'  => $submission->code,
+            $notificationService->sendToUsers(
+                $recipientIds,
+                'Pengajuan Baru',
+                'Pengajuan ' . $submission->code . ' memerlukan tindak lanjut pada tahap ' . $firstStep->nama_tahapan . '.',
+                route('workflow.steps'),
+                $submission->id,
+                'WORKFLOW_ASSIGNMENT'
+            );
+
+            $serviceName = DB::table('master_jenis_pengajuan')
+                ->where('id', $submission->tipe_pengajuan)
+                ->value('nama_pengajuan') ?: 'Pengajuan';
+
+            foreach ($recipients as $recipient) {
+                sendSubmissionStatusEmail($recipient->email, [
+                    'kode_pengajuan' => $submission->code,
                     'judul_pengajuan' => $submission->judul,
-                    'jenis_pengajuan' => $submission->tipe_pengajuan,
-                    'status'          => "Pengajuan Baru",
+                    'jenis_pengajuan' => $serviceName,
+                    'status' => $firstStep->nama_tahapan,
                     'waktu_pembaruan' => now()->format('d/m/Y H:i') . ' WIB',
                 ]);
-
-                $notificationService->sendToUsers(
-                    $verifikatorIds,
-                    'Pengajuan Baru',
-                    'Pengajuan ' . $submission->code . ' memerlukan verifikasi OKH.',
-                    route('workflow.detail-pengajuan', [
-                        'id' => $submission->id
-                    ]),
-                    $submission->id,
-                    'PENGAJUAN_BARU'
-                );
             }
 
-
-            /*
-            |--------------------------------------------------------------------------
-            | Response AJAX
-            |--------------------------------------------------------------------------
-            */
+            DB::commit();
 
             return response()->json([
-                'status'    => 'success',
-                'message'   => 'Pengajuan berhasil disimpan',
-                'title'     => 'Proses Sukses',
-                'code'      => $code
+                'status' => 'success',
+                'message' => 'Pengajuan berhasil disimpan dan diteruskan ke tahap pertama.',
+                'title' => 'Proses Sukses',
+                'code' => $code
             ]);
         } catch (\Throwable $th) {
+            DB::rollBack();
+
+            report($th);
+
             return response()->json([
-                'status'    => 'error',
-                'message'   => $th->getMessage(),
-                'title'     => 'Oopps.. Gagal Memproses Data'
+                'status' => 'error',
+                'message' => 'Gagal menyimpan pengajuan.',
+                'title' => 'Oopps.. Gagal Memproses Data'
             ], 500);
         }
     }
@@ -1448,4 +1466,249 @@ class WorkflowController extends Controller
             basename($path)
         );
     }
+
+    public function viewSteps()
+    {
+        return view('contents.workflow.steps', [
+            'title' => 'Tugas Workflow'
+        ]);
+    }
+
+    public function dataSteps()
+    {
+        $user = Auth::user();
+
+        $query = DB::table('submissions')
+            ->join(
+                'workflow_config_steps',
+                'submissions.current_workflow_step_id',
+                '=',
+                'workflow_config_steps.id'
+            )
+            ->leftJoin('master_divisi', 'submissions.divisi_pemohon_id', '=', 'master_divisi.id')
+            ->leftJoin('master_jenis_pengajuan', 'submissions.tipe_pengajuan', '=', 'master_jenis_pengajuan.id')
+            ->select(
+                'submissions.id',
+                'submissions.code',
+                'submissions.judul',
+                'submissions.nama_pemohon',
+                'submissions.updated_at',
+                'workflow_config_steps.nama_tahapan',
+                'master_divisi.nama_divisi',
+                'master_jenis_pengajuan.nama_pengajuan'
+            )
+            ->where('submissions.submission_state', 'in_progress');
+
+        if ((int) $user->role_id !== 1) {
+            $query->where('submissions.divisi_pemohon_id', $user->id_divisi)
+                ->whereExists(function ($accessQuery) use ($user) {
+                    $accessQuery->select(DB::raw(1))
+                        ->from('menu_akses')
+                        ->whereColumn('menu_akses.userid', 'users.user')
+                        ->whereColumn('menu_akses.menu_group_id', 'workflow_config_steps.menu_group_id')
+                        ->where('menu_akses.userid', $user->user);
+                })
+                ->join('users', 'users.id', '=', DB::raw((int) $user->id));
+        }
+
+        $rows = $query->orderByDesc('submissions.updated_at')->get();
+
+        foreach ($rows as $row) {
+            $row->updated_label = date('d/m/Y H:i', strtotime($row->updated_at));
+            $row->button = '<a class="btn btn-sm btn-primary" href="' . route('workflow.steps.process', $row->id) . '">Buka Tugas</a>';
+        }
+
+        return response()->json($rows);
+    }
+
+    public function processStep($id)
+    {
+        $submission = DB::table('submissions')
+            ->join('workflow_config_steps', 'submissions.current_workflow_step_id', '=', 'workflow_config_steps.id')
+            ->leftJoin('master_divisi', 'submissions.divisi_pemohon_id', '=', 'master_divisi.id')
+            ->leftJoin('master_jenis_dokumen', 'submissions.jenis_dokumen', '=', 'master_jenis_dokumen.id')
+            ->leftJoin('master_jenis_pengajuan', 'submissions.tipe_pengajuan', '=', 'master_jenis_pengajuan.id')
+            ->select(
+                'submissions.*',
+                'workflow_config_steps.nama_tahapan',
+                'workflow_config_steps.menu_group_id',
+                'master_divisi.nama_divisi',
+                'master_jenis_dokumen.nama_dokumen',
+                'master_jenis_pengajuan.nama_pengajuan'
+            )
+            ->where('submissions.id', $id)
+            ->where('submissions.submission_state', 'in_progress')
+            ->first();
+
+        abort_unless($submission, 404);
+        abort_unless($this->canProcessStep($submission), 403);
+
+        $histories = History::where('id_submission', $id)
+            ->orderBy('created_at')
+            ->get();
+
+        return view('contents.workflow.process-step', [
+            'title' => 'Proses Pengajuan',
+            'submission' => $submission,
+            'histories' => $histories
+        ]);
+    }
+
+    public function submitStep(Request $request, $id, NotificationService $notificationService)
+    {
+        $validated = $request->validate([
+            'decision' => 'required|in:approve,reject',
+            'catatan' => 'nullable|string|max:5000'
+        ]);
+
+        try {
+            DB::beginTransaction();
+
+            $submission = DB::table('submissions')
+                ->where('id', $id)
+                ->lockForUpdate()
+                ->first();
+
+            abort_unless($submission, 404);
+            abort_unless($submission->submission_state === 'in_progress', 422);
+
+            $currentStep = DB::table('workflow_config_steps')
+                ->where('id', $submission->current_workflow_step_id)
+                ->where('workflow_config_id', $submission->workflow_config_id)
+                ->first();
+
+            abort_unless($currentStep, 422);
+            abort_unless($this->canProcessStep((object) array_merge((array) $submission, [
+                'menu_group_id' => $currentStep->menu_group_id
+            ])), 403);
+
+            $nextStep = null;
+            $state = 'in_progress';
+            $historyTarget = (string) $currentStep->id;
+            $activity = 'Tahap ' . $currentStep->nama_tahapan . ' disetujui.';
+
+            if ($validated['decision'] === 'reject') {
+                $state = 'rejected';
+                $historyTarget = 'rejected';
+                $activity = 'Pengajuan ditolak pada tahap ' . $currentStep->nama_tahapan . '.';
+            } else {
+                $nextStep = DB::table('workflow_config_steps')
+                    ->where('workflow_config_id', $submission->workflow_config_id)
+                    ->where('urutan', '>', $currentStep->urutan)
+                    ->orderBy('urutan')
+                    ->first();
+
+                if ($nextStep) {
+                    $historyTarget = (string) $nextStep->id;
+                    $activity .= ' Pengajuan diteruskan ke tahap ' . $nextStep->nama_tahapan . '.';
+                } else {
+                    $state = 'completed';
+                    $historyTarget = 'completed';
+                    $activity .= ' Seluruh tahapan workflow telah selesai.';
+                }
+            }
+
+            DB::table('submissions')
+                ->where('id', $id)
+                ->update([
+                    'current_workflow_step_id' => $nextStep ? $nextStep->id : null,
+                    'submission_state' => $state,
+                    'updated_at' => now()
+                ]);
+
+            History::create([
+                'id_submission' => $id,
+                'activity' => $activity,
+                'status_tujuan' => $historyTarget,
+                'catatan' => $validated['catatan'] ?? null,
+                'userid' => Auth::id()
+            ]);
+
+            if ($nextStep) {
+                $recipients = $this->workflowStepRecipients(
+                    $nextStep->menu_group_id,
+                    $submission->divisi_pemohon_id
+                );
+
+                $recipientIds = $recipients->pluck('id')->all();
+
+                $notificationService->sendToUsers(
+                    $recipientIds,
+                    'Tugas Workflow Baru',
+                    'Pengajuan ' . $submission->code . ' memerlukan tindak lanjut pada tahap ' . $nextStep->nama_tahapan . '.',
+                    route('workflow.steps'),
+                    $submission->id,
+                    'WORKFLOW_ASSIGNMENT'
+                );
+
+                $serviceName = DB::table('master_jenis_pengajuan')
+                    ->where('id', $submission->tipe_pengajuan)
+                    ->value('nama_pengajuan') ?: 'Pengajuan';
+
+                foreach ($recipients as $recipient) {
+                    sendSubmissionStatusEmail($recipient->email, [
+                        'kode_pengajuan' => $submission->code,
+                        'judul_pengajuan' => $submission->judul,
+                        'jenis_pengajuan' => $serviceName,
+                        'status' => $nextStep->nama_tahapan,
+                        'waktu_pembaruan' => now()->format('d/m/Y H:i') . ' WIB',
+                    ]);
+                }
+            }
+
+            DB::commit();
+
+            return response()->json([
+                'status' => 'success',
+                'message' => $state === 'completed'
+                    ? 'Pengajuan telah menyelesaikan seluruh tahapan.'
+                    : ($state === 'rejected' ? 'Pengajuan telah ditolak.' : 'Pengajuan diteruskan ke tahap berikutnya.')
+            ]);
+        } catch (\Symfony\Component\HttpKernel\Exception\HttpException $exception) {
+            DB::rollBack();
+
+            return response()->json([
+                'status' => 'error',
+                'message' => $exception->getMessage()
+            ], $exception->getStatusCode());
+        } catch (\Throwable $exception) {
+            DB::rollBack();
+            report($exception);
+
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Gagal memproses tahapan workflow.'
+            ], 500);
+        }
+    }
+
+    private function canProcessStep($submission)
+    {
+        $user = Auth::user();
+
+        if ((int) $user->role_id === 1) {
+            return true;
+        }
+
+        if ((int) $user->id_divisi !== (int) $submission->divisi_pemohon_id) {
+            return false;
+        }
+
+        return DB::table('menu_akses')
+            ->where('userid', $user->user)
+            ->where('menu_group_id', $submission->menu_group_id)
+            ->exists();
+    }
+
+    private function workflowStepRecipients($menuGroupId, $divisionId)
+    {
+        return DB::table('users')
+            ->join('menu_akses', 'menu_akses.userid', '=', 'users.user')
+            ->where('users.is_active', 1)
+            ->where('users.id_divisi', $divisionId)
+            ->where('menu_akses.menu_group_id', $menuGroupId)
+            ->select('users.id', 'users.email')
+            ->get();
+    }
+
 }
