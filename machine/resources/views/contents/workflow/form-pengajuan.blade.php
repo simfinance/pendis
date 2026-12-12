@@ -805,6 +805,8 @@
                 .val(null)
                 .trigger('change');
         }
+
+        $('#applicant_division_id').trigger('change.select2');
     }
 
 
