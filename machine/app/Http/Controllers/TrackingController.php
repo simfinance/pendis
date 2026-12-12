@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Submission;
 use App\History;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class TrackingController extends Controller
 {
@@ -27,18 +28,15 @@ class TrackingController extends Controller
         /*
          * Cari submission berdasarkan code atau judul.
          * Join status menggunakan kolom status yang ada di tabel submissions.
-         * Unit kerja dihubungkan melalui unit_pemohon, karena kolom tersebut
-         * tersedia di submissions dan nama kolom master adalah nama_unit_kerja.
-         *
-         * Join unit kerja dibuat LEFT JOIN agar hasil tetap tampil jika
-         * unit_pemohon bukan ID master_unit_kerja.
+         * Divisi pemohon dihubungkan melalui divisi_pemohon_id.
+         * Data lama tetap ditampilkan dari teks historis unit_pemohon.
          */
         $submissions = Submission::query()
             ->select(
                 'submissions.*',
                 'master_status.nama_status as nama_status',
                 'master_status.deskripsi as deskripsi',
-                'master_unit_kerja.nama_unit_kerja as nama_unit_kerja'
+                DB::raw('COALESCE(master_divisi.nama_divisi, submissions.unit_pemohon) AS nama_divisi_pemohon')
             )
             ->leftJoin(
                 'master_status',
@@ -47,10 +45,10 @@ class TrackingController extends Controller
                 'master_status.id'
             )
             ->leftJoin(
-                'master_unit_kerja',
-                'submissions.unit_pemohon',
+                'master_divisi',
+                'submissions.divisi_pemohon_id',
                 '=',
-                'master_unit_kerja.id'
+                'master_divisi.id'
             )
             ->where(function ($query) use ($searchTerm) {
                 $query->where('submissions.code', 'like', '%' . $searchTerm . '%')
