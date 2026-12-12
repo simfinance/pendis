@@ -123,7 +123,7 @@ class WorkflowController extends Controller
             'master_jenis_dokumen.nama_dokumen',
             'master_jenis_dokumen.nama_dokumen as nama_dokumen',
             'master_jenis_pengajuan.nama_pengajuan',
-            DB::raw("COALESCE(master_divisi.nama_divisi, CONCAT(submissions.unit_pemohon, ' (data lama)')) AS nama_divisi_pemohon")
+            DB::raw("master_divisi.nama_divisi AS nama_divisi_pemohon")
         )
             ->leftJoin(
                 'master_jenis_dokumen',
@@ -150,12 +150,16 @@ class WorkflowController extends Controller
             abort(404);
         }
 
-        $histories  = History::where(['id_submission' => $id])->orderBy('created_at', 'desc')->get();
+        $histories = History::where(['id_submission' => $id])->orderBy('created_at', 'desc')->get();
+        $currentStep = DB::table('workflow_config_steps')
+            ->where('id', $submission->current_workflow_step_id)
+            ->first();
 
         return view('contents.workflow.detail-pengajuan', [
             'title'      => 'Detail Pengajuan',
             'histories'  => $histories,
-            'submission' => $submission
+            'submission' => $submission,
+            'currentStep' => $currentStep
         ]);
     }
 
@@ -165,7 +169,7 @@ class WorkflowController extends Controller
             'submissions.*',
             'master_jenis_dokumen.nama_dokumen',
             'master_jenis_pengajuan.nama_pengajuan',
-            DB::raw("COALESCE(master_divisi.nama_divisi, CONCAT(submissions.unit_pemohon, ' (data lama)')) AS nama_divisi_pemohon")
+            DB::raw("master_divisi.nama_divisi AS nama_divisi_pemohon")
         )
             ->leftJoin(
                 'master_jenis_dokumen',
@@ -207,7 +211,7 @@ class WorkflowController extends Controller
             'submissions.*',
             'master_jenis_dokumen.nama_dokumen',
             'master_jenis_pengajuan.nama_pengajuan',
-            DB::raw("COALESCE(master_divisi.nama_divisi, CONCAT(submissions.unit_pemohon, ' (data lama)')) AS nama_divisi_pemohon")
+            DB::raw("master_divisi.nama_divisi AS nama_divisi_pemohon")
         )
             ->leftJoin(
                 'master_jenis_dokumen',
@@ -251,7 +255,7 @@ class WorkflowController extends Controller
             'submissions.*',
             'master_jenis_dokumen.nama_dokumen',
             'master_jenis_pengajuan.nama_pengajuan',
-            DB::raw("COALESCE(master_divisi.nama_divisi, CONCAT(submissions.unit_pemohon, ' (data lama)')) AS nama_divisi_pemohon")
+            DB::raw("master_divisi.nama_divisi AS nama_divisi_pemohon")
         )
             ->leftJoin(
                 'master_jenis_dokumen',
@@ -297,7 +301,7 @@ class WorkflowController extends Controller
             'submissions.*',
             'master_jenis_dokumen.nama_dokumen',
             'master_jenis_pengajuan.nama_pengajuan',
-            DB::raw("COALESCE(master_divisi.nama_divisi, CONCAT(submissions.unit_pemohon, ' (data lama)')) AS nama_divisi_pemohon")
+            DB::raw("master_divisi.nama_divisi AS nama_divisi_pemohon")
         )
             ->leftJoin(
                 'master_jenis_dokumen',
@@ -607,7 +611,7 @@ class WorkflowController extends Controller
         $data = Submission::select(
             'submissions.*',
             'master_jenis_dokumen.nama_dokumen',
-            DB::raw("COALESCE(master_divisi.nama_divisi, CONCAT(submissions.unit_pemohon, ' (data lama)')) AS nama_divisi_pemohon")
+            DB::raw("master_divisi.nama_divisi AS nama_divisi_pemohon")
         )
             ->leftJoin(
                 'master_jenis_dokumen',
@@ -682,7 +686,7 @@ class WorkflowController extends Controller
         $data = Submission::select(
             'submissions.*',
             'master_jenis_dokumen.nama_dokumen',
-            DB::raw("COALESCE(master_divisi.nama_divisi, CONCAT(submissions.unit_pemohon, ' (data lama)')) AS nama_divisi_pemohon")
+            DB::raw("master_divisi.nama_divisi AS nama_divisi_pemohon")
         )
             ->leftJoin(
                 'master_jenis_dokumen',
@@ -757,7 +761,7 @@ class WorkflowController extends Controller
         $data = Submission::select(
             'submissions.*',
             'master_jenis_dokumen.nama_dokumen',
-            DB::raw("COALESCE(master_divisi.nama_divisi, CONCAT(submissions.unit_pemohon, ' (data lama)')) AS nama_divisi_pemohon")
+            DB::raw("master_divisi.nama_divisi AS nama_divisi_pemohon")
         )
             ->leftJoin(
                 'master_jenis_dokumen',
@@ -832,7 +836,7 @@ class WorkflowController extends Controller
         $data = Submission::select(
             'submissions.*',
             'master_jenis_dokumen.nama_dokumen',
-            DB::raw("COALESCE(master_divisi.nama_divisi, CONCAT(submissions.unit_pemohon, ' (data lama)')) AS nama_divisi_pemohon")
+            DB::raw("master_divisi.nama_divisi AS nama_divisi_pemohon")
         )
             ->leftJoin(
                 'master_jenis_dokumen',
