@@ -1,7 +1,6 @@
 <?php
 
 use App\User;
-use App\Status;
 use App\History;
 use App\MenuAkses;
 use App\MasterMenu;
@@ -114,7 +113,7 @@ use Illuminate\Support\Facades\Mail;
             return $column === 'color' ? '#dc3545' : 'Ditolak';
         }
 
-        $step = \\Illuminate\\Support\\Facades\\DB::table('workflow_config_steps')
+        $step = \Illuminate\Support\Facades\DB::table('workflow_config_steps')
             ->where('id', $status_id)
             ->first();
 
