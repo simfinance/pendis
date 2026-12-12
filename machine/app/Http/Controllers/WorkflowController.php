@@ -118,11 +118,30 @@ class WorkflowController extends Controller
             ->where('id', $submission->current_workflow_step_id)
             ->first();
 
+        $jenis_layanan = MasterLayanan::where('is_deleted', 0)
+            ->orderBy('nama_layanan')
+            ->get();
+
+        $jenis_dokumen = JenisDokumen::where('is_deleted', 0)
+            ->orderBy('nama_dokumen')
+            ->get();
+
+        $jenis_pengajuan = JenisPengajuan::where('is_deleted', 0)
+            ->orderBy('nama_pengajuan')
+            ->get();
+
+        $canEditSubmission = in_array($submission->submission_state, ['draft', 'rejected'], true)
+            && (int) $submission->created_by === (int) Auth::id();
+
         return view('contents.workflow.detail-pengajuan', [
-            'title'      => 'Detail Pengajuan',
-            'histories'  => $histories,
+            'title' => 'Detail Pengajuan',
+            'histories' => $histories,
             'submission' => $submission,
-            'currentStep' => $currentStep
+            'currentStep' => $currentStep,
+            'jenis_layanan' => $jenis_layanan,
+            'jenis_dokumen' => $jenis_dokumen,
+            'jenis_pengajuan' => $jenis_pengajuan,
+            'canEditSubmission' => $canEditSubmission
         ]);
     }
 
@@ -355,6 +374,132 @@ class WorkflowController extends Controller
                 'status' => 'error',
                 'message' => 'Gagal menyimpan pengajuan.',
                 'title' => 'Oopps.. Gagal Memproses Data'
+            ], 500);
+        }
+    }
+
+    public function resubmitPengajuan(Request $request, $id, NotificationService $notificationService)
+    {
+        $submission = Submission::where('id', $id)->firstOrFail();
+
+        $this->ensureSubmissionAccess($submission);
+
+        abort_unless(
+            in_array($submission->submission_state, ['draft', 'rejected'], true)
+            && (int) $submission->created_by === (int) Auth::id(),
+            403,
+            'Pengajuan yang sudah diajukan tidak dapat diubah.'
+        );
+
+        $validated = $request->validate([
+            'jenis_layanan' => 'required|integer|exists:master_layanan,id',
+            'service_type_id' => 'required|integer|exists:master_jenis_dokumen,id',
+            'submission_type' => 'required|integer|exists:master_jenis_pengajuan,id',
+            'title' => 'required|string|max:255',
+            'nama_pemohon' => 'required|string|max:255',
+            'email_pemohon' => 'required|email|max:255',
+            'applicant_division_id' => 'required|integer|exists:master_divisi,id',
+            'scope' => 'nullable|string',
+            'document' => 'nullable|file|mimes:pdf,doc,docx|max:10240'
+        ]);
+
+        $workflowConfig = DB::table('workflow_configs')
+            ->where('division_id', $validated['applicant_division_id'])
+            ->where('master_layanan_id', $validated['jenis_layanan'])
+            ->first();
+
+        abort_unless($workflowConfig, 422, 'Konfigurasi alur untuk divisi dan layanan tersebut belum tersedia.');
+
+        $firstStep = DB::table('workflow_config_steps')
+            ->where('workflow_config_id', $workflowConfig->id)
+            ->orderBy('urutan')
+            ->first();
+
+        abort_unless($firstStep, 422, 'Konfigurasi alur belum memiliki tahapan.');
+
+        try
+        {
+            DB::beginTransaction();
+
+            $documentPath = $submission->dokumen_awal;
+
+            if ($request->hasFile('document'))
+            {
+                $newDocumentPath = $request->file('document')
+                    ->store('documents/submissions', 'local');
+
+                if ($documentPath && Storage::disk('local')->exists($documentPath))
+                {
+                    Storage::disk('local')->delete($documentPath);
+                }
+
+                $documentPath = $newDocumentPath;
+            }
+
+            Submission::where('id', $id)->update([
+                'id_master_layanan' => $validated['jenis_layanan'],
+                'jenis_dokumen' => $validated['service_type_id'],
+                'tipe_pengajuan' => $validated['submission_type'],
+                'judul' => $validated['title'],
+                'nama_pemohon' => $validated['nama_pemohon'],
+                'email_pemohon' => $validated['email_pemohon'],
+                'divisi_pemohon_id' => $validated['applicant_division_id'],
+                'workflow_config_id' => $workflowConfig->id,
+                'current_workflow_step_id' => $firstStep->id,
+                'submission_state' => 'in_progress',
+                'ruang_lingkup' => $validated['scope'] ?? null,
+                'dokumen_awal' => $documentPath,
+                'updated_at' => now()
+            ]);
+
+            History::create([
+                'id_submission' => $id,
+                'activity' => 'Pemohon memperbaiki pengajuan dan mengajukan ulang. Pengajuan diteruskan ke tahap ' . $firstStep->nama_tahapan . '.',
+                'status_tujuan' => (string) $firstStep->id,
+                'catatan' => null,
+                'userid' => Auth::id()
+            ]);
+
+            $recipients = $this->workflowStepRecipients(
+                $firstStep->menu_group_id,
+                $validated['applicant_division_id']
+            );
+
+            $notificationService->sendToUsers(
+                $recipients->pluck('id')->all(),
+                'Pengajuan Diajukan Ulang',
+                'Pengajuan ' . $submission->code . ' telah diperbaiki dan memerlukan tindak lanjut pada tahap ' . $firstStep->nama_tahapan . '.',
+                route('workflow.steps'),
+                $submission->id,
+                'WORKFLOW_ASSIGNMENT'
+            );
+
+            foreach ($recipients as $recipient)
+            {
+                sendSubmissionStatusEmail($recipient->email, [
+                    'kode_pengajuan' => $submission->code,
+                    'judul_pengajuan' => $validated['title'],
+                    'jenis_pengajuan' => JenisPengajuan::where('id', $validated['submission_type'])->value('nama_pengajuan') ?: 'Pengajuan',
+                    'status' => $firstStep->nama_tahapan,
+                    'waktu_pembaruan' => now()->format('d/m/Y H:i') . ' WIB'
+                ]);
+            }
+
+            DB::commit();
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Pengajuan berhasil diperbaiki dan diajukan ulang.'
+            ]);
+        }
+        catch (\\Throwable $exception)
+        {
+            DB::rollBack();
+            report($exception);
+
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Gagal mengajukan ulang pengajuan.'
             ], 500);
         }
     }
