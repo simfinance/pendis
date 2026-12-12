@@ -73,6 +73,14 @@ class NotificationController extends Controller
                 )
                 ->where('submissions.id', $notification->submission_id)
                 ->first();
+
+            if ($submission && (int) Auth::user()->role_id !== 1) {
+                abort_unless(
+                    !empty(Auth::user()->id_divisi)
+                    && (int) $submission->id_divisi_tujuan === (int) Auth::user()->id_divisi,
+                    403
+                );
+            }
         }
 
         return view(
