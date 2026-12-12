@@ -79,7 +79,8 @@ class HomeController extends Controller
         | Terapkan Filter Divisi
         |--------------------------------------------------------------------------
         */
-        if ($selectedDivisiId !== null && $selectedDivisiId !== 'all') {
+        if ($selectedDivisiId !== null && $selectedDivisiId !== 'all')
+        {
             $baseQuery->where('submissions.divisi_pemohon_id', $selectedDivisiId);
         }
 
