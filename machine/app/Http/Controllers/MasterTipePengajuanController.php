@@ -134,6 +134,16 @@ class MasterTipePengajuanController extends Controller
         {
             if (!empty($validated['id']))
             {
+                $isActive = DB::table('master_jenis_pengajuan')
+                    ->where('id', $validated['id'])
+                    ->where('is_deleted', 0)
+                    ->exists();
+
+                if (!$isActive)
+                {
+                    return $this->responseError('Data tipe pengajuan tidak ditemukan atau sudah dihapus.', 404);
+                }
+
                 DB::table('master_jenis_pengajuan')
                     ->where('id', $validated['id'])
                     ->where('is_deleted', 0)
