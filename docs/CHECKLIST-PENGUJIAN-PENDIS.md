@@ -71,6 +71,7 @@ Dokumen induk untuk seluruh pengujian perubahan PENDIS. Pengujian ditunda sampai
 - [ ] SOP-007 — Peran pelaksana, Ketua Tim, Kasubtim, Sekretaris, Direktur, dan Direktur Jenderal mengikuti lane SOP yang relevan. **Belum diuji**
 - [ ] SOP-008 — Waktu proses, kelengkapan, output, dan dokumen tiap langkah sesuai SOP yang dipilih. **Belum diuji**
 - [ ] SOP-009 — Titik persetujuan, paraf, pengesahan, dan tanda tangan tidak diasumsikan digital jika SOP/keputusan bisnis belum menetapkannya. **Belum diuji**
+- [ ] SOP-017 — Langkah persetujuan/pengesahan pejabat dilakukan melalui approval di aplikasi; tidak ada kebutuhan paraf digital atau tanda tangan elektronik. **Belum diuji**
 - [ ] SOP-010 — Langkah manual atau eksternal tidak dicatat sebagai status PENDIS palsu; dokumen hasilnya dapat dilampirkan pada titik digital berikutnya jika diperlukan. **Belum diuji**
 - [ ] SOP-011 — Jenis pengajuan tambahan tidak otomatis menghasilkan SOP/workflow baru tanpa dasar SOP yang masuk ruang lingkup. **Belum diuji**
 - [ ] SOP-012 — Pengajuan non-SOP dan data lama dengan `sop_code` NULL tetap menggunakan workflow existing tanpa perubahan. **Belum diuji**
@@ -100,6 +101,7 @@ Dokumen induk untuk seluruh pengujian perubahan PENDIS. Pengujian ditunda sampai
 - [ ] ACT-004 — Pengguna yang bukan penanggung jawab langkah aktif tidak dapat menjalankan aksi langkah tersebut. **Belum diuji**
 - [ ] ACT-005 — Perpindahan langkah mencatat pelaku dan aktivitas digital melalui tabel `history` existing tanpa membuat riwayat palsu untuk aktivitas offline/eksternal. **Belum diuji**
 - [ ] ACT-006 — Persetujuan/paraf/pengesahan eksternal hanya dicatat melalui dokumen hasil yang diunggah; aplikasi tidak mengklaim menyediakan tanda tangan elektronik. **Belum diuji**
+- [ ] ACT-008 — Penugasan aktor SOP menggunakan akun pengguna existing sesuai lane dan divisi berdasarkan aturan akun yang berlaku; tidak membuat role jabatan baru atau menetapkan lane otomatis dari `menu_group`. **Belum diuji**
 - [ ] ACT-007 — Penanggung jawab langkah aktif dapat berganti secara atomik saat langkah SOP berpindah; pengguna yang tidak ditugaskan tidak dapat mengambil alih tindakan. **Belum diuji**
 
 ## Riwayat Penambahan Checklist
@@ -166,3 +168,9 @@ Task yang selesai: memperbarui whitelist `Submission::$fillable` agar kolom divi
 Task yang selesai: menghapus dua butir keputusan pengembalian yang sudah digantikan oleh keputusan final user dan menyelaraskan urutan kerja dengan aturan pengembalian universal.
 - Tambahkan DOC-001 untuk pemeriksaan konsistensi dokumen; status tetap Belum diuji.
 - Tidak ada pengujian aplikasi atau database yang dijalankan.
+
+### 12 Desember 2026 — Keputusan approval aplikasi dan akun existing
+
+Task yang selesai: mencatat bahwa paraf digital/tanda tangan elektronik tidak diperlukan; pengesahan dilakukan melalui approval di aplikasi. Penugasan aktor menggunakan akun existing sesuai aturan akun dan pembagian divisi yang berlaku, tanpa role jabatan baru.
+- Tambahkan SOP-017 untuk approval pejabat di aplikasi dan ACT-008 untuk penugasan akun existing; status keduanya Belum diuji.
+- Pengujian tetap ditunda sampai tahap akhir.
