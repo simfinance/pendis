@@ -1,5 +1,6 @@
 -- PENDIS: migrasi sumber divisi pemohon ke master_divisi.
--- Jalankan setelah backup database dan setelah kode baru dideploy.
+-- Jalankan setelah backup, dalam maintenance mode, sebelum deploy kode baru.
+-- Pastikan master_divisi sudah dibuat dan diisi oleh skrip role/divisi.
 -- MariaDB 10.11.x.
 --
 -- Data lama dipertahankan sebagai teks historis pada submissions.unit_pemohon.
