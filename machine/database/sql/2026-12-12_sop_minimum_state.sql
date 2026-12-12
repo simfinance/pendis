@@ -8,9 +8,9 @@
 ALTER TABLE submissions
     ADD COLUMN IF NOT EXISTS sop_code VARCHAR(40) NULL AFTER id_divisi_tujuan,
     ADD COLUMN IF NOT EXISTS sop_step SMALLINT UNSIGNED NULL AFTER sop_code,
-    ADD COLUMN IF NOT EXISTS sop_assigned_user_id INT(11) NULL AFTER sop_step,
+    ADD COLUMN IF NOT EXISTS sop_required_role_id INT(11) NULL AFTER sop_step,
     ADD INDEX IF NOT EXISTS idx_submissions_sop_assignment (
-        sop_assigned_user_id,
+        sop_required_role_id,
         sop_code,
         sop_step
     );
