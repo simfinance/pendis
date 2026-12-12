@@ -132,7 +132,13 @@ class HomeController extends Controller
         }
         elseif ((int) $user->role_id !== 1)
         {
-            $workflowStepsQuery->whereRaw('1 = 0');
+            $workflowStepsQuery->whereExists(function ($query) use ($user)
+            {
+                $query->select(DB::raw(1))
+                    ->from('submissions')
+                    ->whereColumn('submissions.workflow_config_id', 'workflow_configs.id')
+                    ->where('submissions.created_by', $user->id);
+            });
         }
 
         $workflow_steps = $workflowStepsQuery->get();
