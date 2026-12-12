@@ -1372,13 +1372,13 @@
 
                             <i class="fas fa-filter mr-2"></i>
 
-                            Filter Unit Kerja
+                            Filter Divisi
 
                         </div>
 
                         <small class="text-muted">
 
-                            Pilih unit kerja untuk melihat data pengajuan
+                            Pilih divisi untuk melihat data pengajuan
 
                         </small>
 
@@ -1390,19 +1390,19 @@
 
                             <option value="">
 
-                                Semua Unit Kerja
+                                Semua Divisi
 
                             </option>
 
-                            @foreach ($unit_kerja as $unit)
+                            @foreach ($divisi as $unit)
 
                                 <option
                                     value="{{ $unit->id }}"
-                                    data-unit-name="{{ $unit->nama_unit_kerja }}"
-                                    {{ isset($selectedUnitKerjaId) && (string) $selectedUnitKerjaId === (string) $unit->id ? 'selected' : '' }}
+                                    data-unit-name="{{ $unit->nama_divisi }}"
+                                    {{ isset($selectedDivisiId) && (string) $selectedDivisiId === (string) $unit->id ? 'selected' : '' }}
                                 >
 
-                                    {{ $unit->nama_unit_kerja }}
+                                    {{ $unit->nama_divisi }}
 
                                 </option>
 
@@ -3008,10 +3008,10 @@
 
                     data: {
 
-                        unit_kerja_id:
+                        divisi_id:
                             unitId,
 
-                        unit_kerja_name:
+                        divisi_name:
                             unitName
 
                     },
