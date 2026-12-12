@@ -185,12 +185,14 @@ class SystemController extends Controller
 
             $now = now();
 
-            if ($config) {
+            if ($config)
+            {
                 $hasSubmissions = DB::table('submissions')
                     ->where('workflow_config_id', $config->id)
                     ->exists();
 
-                if ($hasSubmissions) {
+                if ($hasSubmissions)
+                {
                     DB::rollBack();
 
                     return response()->json([
