@@ -111,13 +111,13 @@
 @section('js')
 <script>
     function submitWorkflowStep(decision)
-    {
+{
         var confirmation = decision === 'approve'
             ? 'Setujui tahapan ini dan teruskan pengajuan?'
             : 'Tolak pengajuan ini?';
 
         if (!confirm(confirmation))
-        {
+{
             return;
         }
 
@@ -130,12 +130,12 @@
                 catatan: $('#catatan').val()
             },
             success: function (response)
-            {
+{
                 alert(response.message);
                 window.location.href = '{{ route('workflow.steps') }}';
             },
             error: function (xhr)
-            {
+{
                 var message = xhr.responseJSON && xhr.responseJSON.message
                     ? xhr.responseJSON.message
                     : 'Gagal memproses tahapan workflow.';
