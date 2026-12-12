@@ -159,6 +159,7 @@
 
 @section('content')
 <div class="content-wrapper workflow-config-page">
+    <input type="hidden" id="workflow-config-id" value="{{ $workflowConfig->id ?? '' }}">
     <div class="content-header">
         <div class="container-fluid">
             <div class="row align-items-center mb-2">
@@ -193,7 +194,7 @@
                                 <select id="workflow-division" class="form-control">
                                     <option value="">Pilih divisi</option>
                                     @foreach($divisions as $division)
-                                        <option value="{{ $division->id }}">{{ $division->nama_divisi }}</option>
+                                        <option value="{{ $division->id }}" {{ isset($workflowConfig) && (int) $workflowConfig->division_id === (int) $division->id ? 'selected' : '' }}>{{ $division->nama_divisi }}</option>
                                     @endforeach
                                 </select>
                                 <div class="helper-text mt-1">Alur ini berlaku untuk divisi yang dipilih.</div>
@@ -204,7 +205,7 @@
                                 <select id="workflow-service" class="form-control">
                                     <option value="">Pilih jenis layanan</option>
                                     @foreach($services as $service)
-                                        <option value="{{ $service->id }}">{{ $service->nama_layanan }}</option>
+                                        <option value="{{ $service->id }}" {{ isset($workflowConfig) && (int) $workflowConfig->master_layanan_id === (int) $service->id ? 'selected' : '' }}>{{ $service->nama_layanan }}</option>
                                     @endforeach
                                 </select>
                                 <div class="helper-text mt-1">Jenis pengajuan mengacu pada data Master Layanan.</div>
@@ -229,17 +230,23 @@
                             <div id="workflow-steps"></div>
                             <div class="helper-text mt-3">
                                 <i class="fas fa-info-circle mr-1"></i>
-                                Perubahan pada halaman ini masih berupa rancangan UI dan belum disimpan ke database.
+                                Setiap konfigurasi disimpan ke database dan dapat diperbarui kembali melalui halaman Data Alur Pengajuan.
                             </div>
                         </div>
                     </div>
 
                     <div class="d-flex justify-content-end mt-3 mb-4">
+                        <a href="{{ route('system.workflow-config.data') }}" class="btn btn-light mr-2">
+                            <i class="fas fa-list mr-1"></i> Data Tersimpan
+                        </a>
                         <button type="button" class="btn btn-light mr-2" onclick="resetWorkflowEditor()">
                             Reset Tampilan
                         </button>
-                        <button type="button" class="btn btn-primary" onclick="showWorkflowPreview()">
-                            <i class="fas fa-eye mr-1"></i> Pratinjau Alur
+                        <button type="button" class="btn btn-light mr-2" onclick="showWorkflowPreview()">
+                            <i class="fas fa-eye mr-1"></i> Pratinjau
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="saveWorkflowConfig()">
+                            <i class="fas fa-save mr-1"></i> Simpan Alur
                         </button>
                     </div>
                 </div>
@@ -293,20 +300,7 @@
         ];
     })->values());
 
-    var workflowInitialSteps = [
-        {
-            nama: 'Pengajuan',
-            menu_group_id: ''
-        },
-        {
-            nama: 'Pengecekan Data',
-            menu_group_id: ''
-        },
-        {
-            nama: 'Approval Pimpinan',
-            menu_group_id: ''
-        }
-    ];
+    var workflowInitialSteps = @json($workflowSteps);
 
     $(function()
     {
@@ -545,8 +539,74 @@
         });
     }
 
+    function saveWorkflowConfig()
+    {
+        var divisionId = $('#workflow-division').val();
+        var serviceId = $('#workflow-service').val();
+        var steps = getWorkflowStepData();
+
+        if (!divisionId || !serviceId)
+        {
+            Toast.fire({
+                icon: 'warning',
+                title: 'Divisi dan jenis layanan wajib dipilih.'
+            });
+
+            return;
+        }
+
+        var invalidStep = steps.some(function(step)
+        {
+            return !$.trim(step.nama) || !step.menu_group_id;
+        });
+
+        if (!steps.length || invalidStep)
+        {
+            Toast.fire({
+                icon: 'warning',
+                title: 'Lengkapi nama tahapan dan kelompok penanggung jawab.'
+            });
+
+            return;
+        }
+
+        $.ajax({
+            url: "{{ route('system.workflow-config.save') }}",
+            type: 'POST',
+            dataType: 'json',
+            data: {
+                _token: "{{ csrf_token() }}",
+                id: $('#workflow-config-id').val(),
+                division_id: divisionId,
+                master_layanan_id: serviceId,
+                steps: steps
+            },
+            success: function(response)
+            {
+                Toast.fire({
+                    icon: 'success',
+                    title: response.message
+                });
+
+                window.location.href = response.redirect;
+            },
+            error: function(xhr)
+            {
+                var message = xhr.responseJSON && xhr.responseJSON.message
+                    ? xhr.responseJSON.message
+                    : 'Terjadi kesalahan saat menyimpan data.';
+
+                Toast.fire({
+                    icon: 'error',
+                    title: message
+                });
+            }
+        });
+    }
+
     function resetWorkflowEditor()
     {
+        $('#workflow-config-id').val('');
         $('#workflow-division').val('');
         $('#workflow-service').val('');
         renderWorkflowSteps(workflowInitialSteps);
