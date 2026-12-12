@@ -42,6 +42,20 @@ class WorkflowController extends Controller
         );
     }
 
+    private function authorizeDivisionHandling(Submission $submission)
+    {
+        $user = Auth::user();
+
+        abort_unless((int) $user->is_active === 1, 403);
+
+        abort_unless(
+            !empty($user->id_divisi)
+            && !empty($submission->id_divisi_tujuan)
+            && (int) $submission->id_divisi_tujuan === (int) $user->id_divisi,
+            403
+        );
+    }
+
     public function viewPengajuan()
     {
         $title              = "Pengajuan";
@@ -483,7 +497,8 @@ class WorkflowController extends Controller
             if ((int) $request->status === 1) {
 
                 // Sesuaikan role_id dengan role Verifikator OKH
-                $verifikatorIds = User::where('role_id', 3)->orWhere('role_id', 1)
+                $verifikatorIds = User::where('id_divisi', $submission->id_divisi_tujuan)
+                    ->where('is_active', 1)
                     ->pluck('id')
                     ->toArray();
 
@@ -563,7 +578,7 @@ class WorkflowController extends Controller
     {
         try {
             $submission = Submission::findOrFail($request->id);
-            $this->authorizeDivisionAccess($submission);
+            $this->authorizeDivisionHandling($submission);
             $submission->update(['status' => $request->status]);
 
             $data_status    = Status::where('id', $request->status)->first();
@@ -573,7 +588,8 @@ class WorkflowController extends Controller
             if ((int) $request->status === 1) {
 
                 // Sesuaikan role_id dengan role Verifikator OKH
-                $verifikatorIds = User::where('role_id', 3)->orWhere('role_id', 1)
+                $verifikatorIds = User::where('id_divisi', $submission->id_divisi_tujuan)
+                    ->where('is_active', 1)
                     ->pluck('id')
                     ->toArray();
 
@@ -939,7 +955,7 @@ class WorkflowController extends Controller
             ]);
 
             $submission = Submission::findOrFail($id);
-            $this->authorizeDivisionAccess($submission);
+            $this->authorizeDivisionHandling($submission);
 
             /*
             * Hanya pengajuan yang sudah dikirim
@@ -993,7 +1009,8 @@ class WorkflowController extends Controller
             if ((int) $status === 1) {
 
                 // Sesuaikan role_id dengan role Reviu
-                $verifikatorIds = User::where('role_id', 4)->orWhere('role_id', 1)
+                $verifikatorIds = User::where('id_divisi', $submission->id_divisi_tujuan)
+                    ->where('is_active', 1)
                     ->pluck('id')
                     ->toArray();
 
@@ -1053,7 +1070,7 @@ class WorkflowController extends Controller
             ]);
 
             $submission = Submission::findOrFail($id);
-            $this->authorizeDivisionAccess($submission);
+            $this->authorizeDivisionHandling($submission);
 
             /*
             * Hanya pengajuan yang sudah diverifikasi
@@ -1107,7 +1124,8 @@ class WorkflowController extends Controller
             if ((int) $status === 1) {
 
                 // Sesuaikan role_id dengan role Pimpinan
-                $verifikatorIds = User::where('role_id', 5)->orWhere('role_id', 1)
+                $verifikatorIds = User::where('id_divisi', $submission->id_divisi_tujuan)
+                    ->where('is_active', 1)
                     ->pluck('id')
                     ->toArray();
 
@@ -1167,7 +1185,7 @@ class WorkflowController extends Controller
             ]);
 
             $submission = Submission::findOrFail($id);
-            $this->authorizeDivisionAccess($submission);
+            $this->authorizeDivisionHandling($submission);
 
             /*
             * Hanya pengajuan yang sudah direviu
@@ -1254,7 +1272,7 @@ class WorkflowController extends Controller
             ]);
 
             $submission = Submission::findOrFail($id);
-            $this->authorizeDivisionAccess($submission);
+            $this->authorizeDivisionHandling($submission);
 
             /*
             * Hanya pengajuan yang sudah diproses legal drafting
