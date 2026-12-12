@@ -100,3 +100,14 @@
 - Masih perlu: audit penuh seluruh endpoint dan file dokumen, penanganan admin untuk menetapkan divisi pengajuan lama yang masih aktif (unit tujuan NULL), pengujian regresi, serta pencocokan implementasi terhadap enam SOP.
 - Catatan penting: ID Superadmin diasumsikan 1 sesuai data export `menu_group`; pastikan data role tidak berubah sebelum deployment.
 - Waktu pembaruan: **12 Desember 2026, 08:06:27 WIB**.
+
+## 12 Desember 2026 — Audit tambahan akses internal
+
+- Pemeriksaan per-method pada `WorkflowController` mengonfirmasi guard divisi telah dipasang pada halaman detail, halaman proses, perubahan status, empat aksi proses, serta endpoint preview/unduh dokumen untuk pengajuan, verifikasi, reviu, dan legal drafting.
+- Antrean Verifikasi OKH, Reviu Substansi, Legal Drafting, dan Approval Pimpinan masing-masing memiliki filter `id_divisi_tujuan` untuk akun non-Superadmin.
+- `dataPengajuan` internal dibatasi pada unit tujuan divisi akun untuk non-Superadmin; akses detail milik divisi lain tetap ditolak di backend.
+- Detail notifikasi internal juga memeriksa divisi pengajuan. Endpoint tracking publik tetap tidak diberi filter divisi.
+- Halaman dan endpoint manajemen user dibatasi ke Superadmin. Role dan divisi akun lama dapat diubah melalui modal manajemen user.
+- Audit ini merupakan pembacaan statis kode. Belum ada PHP lint, test otomatis, browser test, atau uji penetrasi; belum ada koneksi database untuk mengeksekusi SQL.
+- Branch kerja dibandingkan dengan `main`: 23 commit ahead, 0 behind pada saat pemeriksaan. Belum digabungkan ke `main`.
+- Waktu audit: **12 Desember 2026, 08:07:21 WIB**.
