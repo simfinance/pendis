@@ -236,14 +236,18 @@ class UserController extends Controller
                 'message' => 'Role dan divisi user berhasil diperbarui.',
                 'title' => 'Proses Sukses'
             ]);
+        } catch (\\Symfony\\Component\\HttpKernel\\Exception\\HttpException $th) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $th->getMessage(),
+                'title' => 'Validasi Gagal'
+            ], $th->getStatusCode());
         } catch (\\Throwable $th) {
             return response()->json([
                 'status' => 'error',
-                'message' => $th instanceof \\Illuminate\\Http\\Exceptions\\HttpResponseException
-                    ? 'Perubahan role tidak dapat dilakukan.'
-                    : 'Gagal memperbarui role dan divisi user.',
+                'message' => 'Gagal memperbarui role dan divisi user.',
                 'title' => 'Oopps.. Gagal Memproses Data'
-            ], 422);
+            ], 500);
         }
     }
 
@@ -284,12 +288,18 @@ class UserController extends Controller
                 'message' => 'User dan relasi aksesnya berhasil dihapus.',
                 'title' => 'Proses Sukses'
             ]);
+        } catch (\\Symfony\\Component\\HttpKernel\\Exception\\HttpException $th) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $th->getMessage(),
+                'title' => 'Validasi Gagal'
+            ], $th->getStatusCode());
         } catch (\\Throwable $th) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Gagal menghapus user dan relasi aksesnya.',
                 'title' => 'Oopps.. Gagal Memproses Data'
-            ], 422);
+            ], 500);
         }
     }
 }
