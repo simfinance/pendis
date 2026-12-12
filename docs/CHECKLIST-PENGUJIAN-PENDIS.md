@@ -62,12 +62,12 @@ Dokumen induk untuk seluruh pengujian perubahan PENDIS. Pengujian ditunda sampai
 
 ## E. Kesesuaian enam SOP dan workflow
 
-- [ ] SOP-001 — SOP Mutasi Jabatan Fungsional Pustakawan: alur 12 langkah, validasi kelengkapan kembali ke Pengusul, pemeriksaan draft yang tidak disetujui kembali ke tahap penyusunan draft. **Belum diuji**
-- [ ] SOP-002 — SOP Mutasi Jabatan Fungsional Penerjemah: alur 12 langkah dan cabang sesuai dokumen SOP. **Belum diuji**
+- [ ] SOP-001 — SOP Mutasi Jabatan Fungsional Pustakawan: alur 12 langkah; setiap pengembalian kembali ke pemohon dan pengajuan ulang memulai lagi dari langkah 1. **Belum diuji**
+- [ ] SOP-002 — SOP Mutasi Jabatan Fungsional Penerjemah: alur 12 langkah; setiap pengembalian kembali ke pemohon dan pengajuan ulang memulai lagi dari langkah 1. **Belum diuji**
 - [ ] SOP-003 — SOP Telaah Surat Keputusan Direktur Jenderal Pendidikan Islam: alur 11 langkah dan urutan paraf/pengesahan sesuai SOP. **Belum diuji**
-- [ ] SOP-004 — SOP Telaah Nota Kesepahaman (MoU) dan Perjanjian Kerja Sama: alur 9 langkah; penolakan pemeriksaan kembali ke tahap sebelumnya sesuai SOP. **Belum diuji**
-- [ ] SOP-005 — SOP Pengusulan Perubahan Ortaker PTKIN: alur 8 langkah; cabang hasil verifikasi yang tidak memenuhi syarat ditangani sesuai keputusan rute yang dikonfirmasi. **Belum diuji**
-- [ ] SOP-006 — SOP Pelaksanaan Survei Kepuasan Masyarakat (SKM): alur 11 langkah; pengolahan data pada platform SKM eksternal tidak direkayasa sebagai proses internal PENDIS. **Belum diuji**
+- [ ] SOP-004 — SOP Telaah Nota Kesepahaman (MoU) dan Perjanjian Kerja Sama: alur 9 langkah; pengembalian pada pemeriksaan kembali ke pemohon dan pengajuan ulang memulai lagi dari langkah 1. **Belum diuji**
+- [ ] SOP-005 — SOP Pengusulan Perubahan Ortaker PTKIN: alur 8 langkah; hasil verifikasi yang tidak memenuhi syarat dikembalikan ke pemohon dan pengajuan ulang memulai lagi dari langkah 1. **Belum diuji**
+- [ ] SOP-006 — SOP Pelaksanaan Survei Kepuasan Masyarakat (SKM): alur 11 langkah; jika draft dikembalikan, pemohon memperbaiki dan pengajuan ulang memulai lagi dari langkah 1; pengolahan data eksternal tidak direkayasa sebagai proses internal. **Belum diuji**
 - [ ] SOP-007 — Peran pelaksana, Ketua Tim, Kasubtim, Sekretaris, Direktur, dan Direktur Jenderal mengikuti lane SOP yang relevan. **Belum diuji**
 - [ ] SOP-008 — Waktu proses, kelengkapan, output, dan dokumen tiap langkah sesuai SOP yang dipilih. **Belum diuji**
 - [ ] SOP-009 — Titik persetujuan, paraf, pengesahan, dan tanda tangan tidak diasumsikan digital jika SOP/keputusan bisnis belum menetapkannya. **Belum diuji**
@@ -140,3 +140,13 @@ Task yang selesai: pemeriksaan struktur `submissions` dan `history` pada schema 
 - Tambahkan ACT-007 untuk konsistensi penanggung jawab saat perpindahan langkah.
 - Tambahkan SOP-012 untuk regresi pengajuan non-SOP/legacy.
 - SQL belum dieksekusi; semua skenario tetap Belum diuji.
+
+
+### 12 Desember 2026 — Aturan pengembalian dan pengajuan ulang enam SOP
+
+Task yang selesai: mencatat keputusan bahwa seluruh pengembalian pada enam SOP kembali kepada pemohon; setelah diperbaiki dan diajukan ulang, proses dimulai kembali dari langkah 1.
+- [ ] SOP-013 — Pada setiap langkah pengembalian keenam SOP, pengajuan kembali ke pemohon dengan catatan perbaikan dan tidak dapat diproses petugas sebelum diajukan ulang. **Belum diuji**
+- [ ] SOP-014 — Setelah pemohon mengajukan ulang, `sop_step` kembali ke 1 dan penanggung jawab langkah pertama ditetapkan sesuai lane SOP. **Belum diuji**
+- [ ] SOP-015 — Pengajuan ulang tidak menghapus riwayat/catatan/dokumen putaran sebelumnya dan dicatat pada submission yang sama. **Belum diuji**
+- [ ] SOP-016 — Pengajuan non-SOP (`sop_code` NULL) tetap mengikuti workflow existing saat dikembalikan/diajukan ulang. **Belum diuji**
+- Semua skenario baru berstatus Belum diuji; tidak ada pengujian dijalankan pada task ini.
