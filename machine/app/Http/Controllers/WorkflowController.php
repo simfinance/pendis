@@ -257,7 +257,7 @@ class WorkflowController extends Controller
             if ($request->hasFile('document'))
             {
                 $documentPath = $request->file('document')
-                    ->store('documents/submissions', 'public');
+                    ->store('documents/submissions', 'local');
             }
 
             $lastSubmission = Submission::lockForUpdate()
@@ -366,12 +366,12 @@ class WorkflowController extends Controller
 
         $path = $submission->dokumen_awal;
 
-        if (!Storage::disk('public')->exists($path))
+        if (!Storage::disk('local')->exists($path))
         {
             abort(404);
         }
 
-        $fullPath = Storage::disk('public')->path($path);
+        $fullPath = Storage::disk('local')->path($path);
 
         return response()->file($fullPath);
     }
@@ -388,12 +388,12 @@ class WorkflowController extends Controller
 
         $path = $submission->dokumen_awal;
 
-        if (!Storage::disk('public')->exists($path))
+        if (!Storage::disk('local')->exists($path))
         {
             abort(404);
         }
 
-        return Storage::disk('public')->download(
+        return Storage::disk('local')->download(
             $path,
             basename($path)
         );
