@@ -194,3 +194,16 @@
 - Commit pembaruan checklist: `d041997c160592c6aca27698cd7bfa3e4d570e71`.
 - Commit checkpoint review: `7ec57279f4e666fff98dfeec05d8b9293a787b08`.
 - Waktu verifikasi: **12 Desember 2026, 09:13:43 WIB**.
+
+
+## 12 Desember 2026 — Penyelarasan branch dan desain minimum status SOP
+
+- Menyelaraskan `feature/division-access-sql` dengan `main` melalui merge commit `67aa496f8f731225fb9e8a8473001dc9a29fa787`. Arah integrasi adalah `main` masuk ke feature; tidak ada perubahan yang didorong dari feature ke `main`.
+- Pull request sinkronisasi #2 tercatat merged. Compare setelah integrasi: **48 commit ahead, 0 commit behind**; merge base sama dengan HEAD `main` (`f4c0cd1e3b6064a4c52074d8eabff945b9df785a`).
+- Konflik dokumentasi diselesaikan dengan mempertahankan versi feature yang sudah dikembangkan. Saat review pascamerge ditemukan bagian bukti pemetaan master layanan pada versi `main` belum ada di dokumen feature; bagian tersebut dikembalikan dan heading bagian berikutnya disesuaikan.
+- Memeriksa schema reference 09 Desember 2026: `submissions` belum memiliki penanda SOP/tahap/penanggung jawab; `history` existing memiliki kolom aktivitas, status tujuan, catatan, user, dan timestamp.
+- Menetapkan desain minimum tiga kolom nullable pada `submissions`: `sop_code`, `sop_step`, `sop_assigned_user_id`. Tidak menambah tabel baru, foreign key, role jabatan, atau workflow engine. `history` existing tetap digunakan untuk aktivitas digital.
+- Menyiapkan `docs/DESAIN-MINIMUM-STATE-SOP.md` dan SQL langsung `machine/database/sql/2026-12-12_sop_minimum_state.sql`. SQL bergantung pada kolom `id_divisi_tujuan`, sehingga urutan SQL adalah division access lebih dahulu, lalu minimum state SOP.
+- Checklist ditambah DB-010/DB-011, ACT-007, dan SOP-012. Seluruh skenario tetap **Belum diuji**.
+- Tidak ada SQL yang dieksekusi, tidak ada pengujian yang dijalankan, tidak ada perubahan staging, dan tidak ada merge feature ke `main`.
+- Waktu pencatatan: **12 Desember 2026, 09:16:28 WIB**.
