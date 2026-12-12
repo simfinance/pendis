@@ -149,6 +149,7 @@ Task yang selesai: mencatat keputusan bahwa seluruh pengembalian pada enam SOP k
 - [ ] SOP-014 — Setelah pemohon mengajukan ulang, `sop_step` kembali ke 1 dan penanggung jawab langkah pertama ditetapkan sesuai lane SOP. **Belum diuji**
 - [ ] SOP-015 — Pengajuan ulang tidak menghapus riwayat/catatan/dokumen putaran sebelumnya dan dicatat pada submission yang sama. **Belum diuji**
 - [ ] SOP-016 — Pengajuan non-SOP (`sop_code` NULL) tetap mengikuti workflow existing saat dikembalikan/diajukan ulang. **Belum diuji**
+- [ ] DOC-001 — Dokumen desain minimum dan urutan kerja konsisten dengan keputusan final bahwa seluruh pengembalian enam SOP kembali ke pemohon dan pengajuan ulang dimulai dari langkah 1; tidak ada lagi instruksi tertunda yang bertentangan. **Belum diuji**
 - Semua skenario baru berstatus Belum diuji; tidak ada pengujian dijalankan pada task ini.
 
 
@@ -158,3 +159,10 @@ Task yang selesai: memperbarui whitelist `Submission::$fillable` agar kolom divi
 - [ ] DB-012 — Setelah SQL divisi dan minimum state SOP diterapkan, simpan submission dengan `id_divisi_tujuan`, `sop_code`, `sop_step`, dan `sop_assigned_user_id`; pastikan seluruh nilai tersimpan sesuai input. **Belum diuji**
 - [ ] REG-006 — Buat/perbarui submission non-SOP tanpa tiga atribut SOP; pastikan ketiganya tetap NULL dan alur existing tidak berubah. **Belum diuji**
 - [ ] DB-012 dan REG-006 belum dijalankan; tidak ada SQL atau pengujian yang dilakukan pada task ini.
+
+
+### 12 Desember 2026 — Penyelarasan dokumen keputusan pengembalian SOP
+
+Task yang selesai: menghapus dua butir keputusan pengembalian yang sudah digantikan oleh keputusan final user dan menyelaraskan urutan kerja dengan aturan pengembalian universal.
+- Tambahkan DOC-001 untuk pemeriksaan konsistensi dokumen; status tetap Belum diuji.
+- Tidak ada pengujian aplikasi atau database yang dijalankan.
