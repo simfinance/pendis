@@ -171,3 +171,15 @@ Catat lingkungan dan hasil pengujian secara jujur. Jangan menyatakan lulus untuk
 5. Tambahkan skenario SQL ke checklist; eksekusi dan pengujian tetap menunggu tahap akhir.
 
 **Gerbang selesai:** sembilan jenis tersedia sebagai pilihan master tanpa mengubah workflow existing atau data pengajuan lama.
+
+
+## Tahap 9 — Penyimpanan minimum status enam SOP
+
+- Menyiapkan desain tiga kolom nullable pada `submissions`: `sop_code`, `sop_step`, dan `sop_assigned_user_id`.
+- Menggunakan `history` existing untuk aktivitas digital; tidak menambah tabel riwayat atau tabel konfigurasi langkah.
+- Skrip SQL langsung: `machine/database/sql/2026-12-12_sop_minimum_state.sql`.
+- Urutan eksekusi setelah backup: `2026-12-12_division_access.sql` terlebih dahulu, kemudian `2026-12-12_sop_minimum_state.sql`. Skrip master jenis pengajuan terpisah dan tidak memetakan SOP.
+- Semua kolom baru nullable; tidak ada backfill atau pemetaan SOP otomatis pada data lama.
+- Sebelum SQL dijalankan, cocokkan ulang dengan schema database aktif. Schema reference berasal dari export 09 Desember 2026, bukan koneksi live.
+- Implementasi controller/view enam alur belum dimulai. Pemetaan layanan/dokumen dan cabang SOP yang belum dikonfirmasi tetap menjadi prasyarat untuk mengaktifkan alur terkait.
+- Pengujian tetap ditunda sampai tahap akhir.
