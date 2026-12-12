@@ -66,7 +66,7 @@
                                 </div>
 
                                 <div class="col-md-4 text-right">
-                                    <span class="px-3 py-2 font-weight-bolder" style="color:{{ $submission->submission_state === 'completed' ? '#198754' : ($submission->submission_state === 'rejected' ? '#dc3545' : '#0c6b3f') }}; background-color: {{ getNamaStatus($submission->status, "color") }}20; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">{{ $submission->submission_state === 'completed' ? 'Selesai' : ($submission->submission_state === 'rejected' ? 'Ditolak' : ($currentStep->nama_tahapan ?? 'Dalam Proses')) }}</span>
+                                    <span class="px-3 py-2 font-weight-bolder" style="color:{{ $submission->submission_state === 'completed' ? '#198754' : ($submission->submission_state === 'rejected' ? '#dc3545' : '#0c6b3f') }}; background-color: {{ $submission->submission_state === 'completed' ? '#198754' : ($submission->submission_state === 'rejected' ? '#dc3545' : '#0c6b3f') }}20; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">{{ $submission->submission_state === 'completed' ? 'Selesai' : ($submission->submission_state === 'rejected' ? 'Ditolak' : ($currentStep->nama_tahapan ?? 'Dalam Proses')) }}</span>
 
                                 </div>
 
