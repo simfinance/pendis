@@ -130,6 +130,10 @@ class WorkflowController extends Controller
             ->orderBy('nama_pengajuan')
             ->get();
 
+        $divisi = DB::table('master_divisi')
+            ->orderBy('nama_divisi')
+            ->get();
+
         $canEditSubmission = in_array($submission->submission_state, ['draft', 'rejected'], true)
             && (int) $submission->created_by === (int) Auth::id();
 
@@ -141,6 +145,7 @@ class WorkflowController extends Controller
             'jenis_layanan' => $jenis_layanan,
             'jenis_dokumen' => $jenis_dokumen,
             'jenis_pengajuan' => $jenis_pengajuan,
+            'divisi' => $divisi,
             'canEditSubmission' => $canEditSubmission
         ]);
     }
@@ -509,21 +514,11 @@ class WorkflowController extends Controller
         $submission = Submission::findOrFail($id);
         $this->ensureSubmissionAccess($submission);
 
-        if (!$submission->dokumen_awal)
-        {
-            abort(404);
-        }
+        $document = $this->resolveSubmissionDocument($submission->dokumen_awal);
 
-        $path = $submission->dokumen_awal;
+        abort_unless($document, 404, 'Dokumen pengajuan tidak ditemukan.');
 
-        if (!Storage::disk('local')->exists($path))
-        {
-            abort(404);
-        }
-
-        $fullPath = Storage::disk('local')->path($path);
-
-        return response()->file($fullPath);
+        return response()->file($document['full_path']);
     }
 
     public function downloadDocument($id)
@@ -531,22 +526,83 @@ class WorkflowController extends Controller
         $submission = Submission::findOrFail($id);
         $this->ensureSubmissionAccess($submission);
 
-        if (!$submission->dokumen_awal)
-        {
-            abort(404);
-        }
+        $document = $this->resolveSubmissionDocument($submission->dokumen_awal);
 
-        $path = $submission->dokumen_awal;
+        abort_unless($document, 404, 'Dokumen pengajuan tidak ditemukan.');
 
-        if (!Storage::disk('local')->exists($path))
-        {
-            abort(404);
-        }
-
-        return Storage::disk('local')->download(
-            $path,
-            basename($path)
+        return response()->download(
+            $document['full_path'],
+            basename($document['path'])
         );
+    }
+
+    private function resolveSubmissionDocument($storedPath)
+    {
+        if (empty($storedPath))
+        {
+            return null;
+        }
+
+        $path = str_replace('\\\\', '/', trim($storedPath));
+        $path = ltrim($path, '/');
+
+        if (strpos($path, '..') !== false)
+        {
+            return null;
+        }
+
+        $candidates = [
+            [
+                'disk' => 'local',
+                'path' => $path
+            ],
+            [
+                'disk' => 'public',
+                'path' => $path
+            ]
+        ];
+
+        if (strpos($path, 'storage/') === 0)
+        {
+            $candidates[] = [
+                'disk' => 'public',
+                'path' => substr($path, strlen('storage/'))
+            ];
+        }
+
+        foreach ($candidates as $candidate)
+        {
+            $disk = Storage::disk($candidate['disk']);
+
+            if ($disk->exists($candidate['path']))
+            {
+                return [
+                    'disk' => $candidate['disk'],
+                    'path' => $candidate['path'],
+                    'full_path' => $disk->path($candidate['path'])
+                ];
+            }
+        }
+
+        $legacyPaths = [
+            public_path($path),
+            storage_path('app/public/' . $path),
+            storage_path('app/' . $path)
+        ];
+
+        foreach ($legacyPaths as $legacyPath)
+        {
+            if (is_file($legacyPath))
+            {
+                return [
+                    'disk' => null,
+                    'path' => $path,
+                    'full_path' => $legacyPath
+                ];
+            }
+        }
+
+        return null;
     }
 
     public function viewSteps()
