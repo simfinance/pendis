@@ -8,7 +8,7 @@ Tidak dibuat workflow engine, editor alur, tabel konfigurasi langkah, atau tabel
 
 ## 2. Temuan struktur existing
 
-Tabel `submissions` saat ini memiliki identitas layanan, jenis dokumen, jenis pengajuan, status umum, pembuat, dan timestamp. Belum ada penanda SOP, nomor langkah aktif, atau penanggung jawab langkah aktif.
+Tabel `submissions` saat ini memiliki identitas layanan, jenis dokumen, jenis pengajuan, status umum, pembuat, dan timestamp. Belum ada penanda SOP, nomor langkah aktif, atau role yang berwenang pada langkah aktif.
 
 Tabel `history` sudah menyimpan `id_submission`, `activity`, `status_tujuan`, `catatan`, `userid`, dan timestamp. Kolom `userid` bertipe `varchar(50)`, sedangkan ID user pada tabel `users` bertipe `int(11)`. Model `History` sudah mengizinkan kelima atribut tersebut.
 
