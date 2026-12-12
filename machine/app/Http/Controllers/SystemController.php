@@ -123,6 +123,7 @@ class SystemController extends Controller
             ->select(
                 'workflow_configs.id',
                 'workflow_configs.updated_at',
+                'workflow_configs.judul_alur',
                 'master_divisi.nama_divisi',
                 'master_layanan.nama_layanan'
             )
@@ -148,6 +149,7 @@ class SystemController extends Controller
 
         $validated = $request->validate([
             'id' => 'nullable|integer|exists:workflow_configs,id',
+            'judul_alur' => 'required|string|max:255',
             'division_id' => 'required|integer|exists:master_divisi,id',
             'master_layanan_id' => 'required|integer|exists:master_layanan,id',
             'steps' => 'required|array|min:1',
@@ -195,6 +197,7 @@ class SystemController extends Controller
                 DB::table('workflow_configs')
                     ->where('id', $config->id)
                     ->update([
+                        'judul_alur' => trim($validated['judul_alur']),
                         'division_id' => $validated['division_id'],
                         'master_layanan_id' => $validated['master_layanan_id'],
                         'updated_by' => auth()->id(),
@@ -208,6 +211,7 @@ class SystemController extends Controller
                     ->delete();
             } else {
                 $configId = DB::table('workflow_configs')->insertGetId([
+                    'judul_alur' => trim($validated['judul_alur']),
                     'division_id' => $validated['division_id'],
                     'master_layanan_id' => $validated['master_layanan_id'],
                     'created_by' => auth()->id(),
