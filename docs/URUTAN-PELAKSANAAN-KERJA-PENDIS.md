@@ -145,3 +145,18 @@ Catat lingkungan dan hasil pengujian secara jujur. Jangan menyatakan lulus untuk
 7. Setelah setiap task selesai, tambahkan skenario uji baru ke `docs/CHECKLIST-PENGUJIAN-PENDIS.md`. Jangan menjalankan pengujian sampai seluruh implementasi selesai.
 
 **Gerbang selesai:** keenam alur statis sesuai SOP, aktor dan cabang telah diputuskan, workflow lama tetap utuh, dan seluruh skenario uji sudah tercatat untuk pelaksanaan di tahap akhir.
+
+
+## Tahap 7 — Implementasi SOP dengan pendekatan minimum
+
+1. Pertahankan `menu_group` untuk hak akses aplikasi; jangan menambah role jabatan SOP.
+2. Tetapkan pelaksana langkah kepada akun pengguna tertentu dalam divisi pemroses.
+3. Implementasikan enam alur secara statis dan eksplisit; jangan membuat workflow engine/editor.
+4. Gunakan kolom pada pengajuan dan tabel `history` existing jika memadai. Hindari tabel tambahan kecuali struktur aktual membuktikan benar-benar diperlukan.
+5. Simpan hanya langkah aktif, penanggung jawab saat ini, dan riwayat tindakan digital yang relevan.
+6. Persetujuan/paraf/pengesahan eksternal direpresentasikan oleh dokumen hasil yang diunggah, bukan tanda tangan elektronik baru.
+7. Aktivitas manual dan platform eksternal tidak dibuat menjadi riwayat palsu PENDIS.
+8. Sebelum coding cabang, gunakan pemetaan jenis layanan pada export database sebagai petunjuk awal; jangan menetapkan jenis pengajuan baru ke SOP tanpa keputusan/pemetaan yang jelas.
+9. Perbarui checklist pengujian setelah setiap task. Seluruh pengujian tetap ditunda sampai implementasi selesai.
+
+**Gerbang selesai:** desain tidak menambah kompleksitas di luar kebutuhan enam SOP, dan seluruh tindakan digital dibatasi pada yang diperlukan.
