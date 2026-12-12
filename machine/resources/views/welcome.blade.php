@@ -1799,37 +1799,37 @@
                         </div>
 
                         <div id="reportWorkflowSteps">
-                        @forelse($workflow_steps as $step)
-                            <div class="pc-report-row">
-                                <div class="pc-report-left">
-                                    <div class="pc-report-icon">
-                                        <i class="fas fa-stream"></i>
-                                    </div>
-
-                                    <div>
-                                        <div class="pc-report-name">
-                                            {{ $step->nama_tahapan }}
+                            @forelse($workflow_steps as $step)
+                                <div class="pc-report-row">
+                                    <div class="pc-report-left">
+                                        <div class="pc-report-icon">
+                                            <i class="fas fa-stream"></i>
                                         </div>
 
-                                        <div class="pc-report-description">
-                                            Pengajuan pada tahap ini
+                                        <div>
+                                            <div class="pc-report-name">
+                                                {{ $step->nama_tahapan }}
+                                            </div>
+
+                                            <div class="pc-report-description">
+                                                Pengajuan pada tahap ini
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
 
-                                <div class="pc-report-number">
-                                    <span id="reportWorkflowStepValue-{{ $step->id }}">
-                                        {{ $step->jumlah }}
-                                    </span>
+                                    <div class="pc-report-number">
+                                        <span id="reportWorkflowStepValue-{{ $step->id }}">
+                                            {{ $step->jumlah }}
+                                        </span>
+                                    </div>
                                 </div>
-                            </div>
-                        @empty
-                            <div class="pc-report-row">
-                                <div class="pc-report-description">
-                                    Belum ada tahapan workflow yang dikonfigurasi.
+                            @empty
+                                <div class="pc-report-row">
+                                    <div class="pc-report-description">
+                                        Belum ada tahapan workflow yang dikonfigurasi.
+                                    </div>
                                 </div>
-                            </div>
-                        @endforelse
+                            @endforelse
                         </div>
                     </div>
                 </div>
