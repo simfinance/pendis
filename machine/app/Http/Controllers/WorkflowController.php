@@ -6,7 +6,6 @@ use Auth;
 use App\User;
 use App\Status;
 use App\History;
-use App\UnitKerja;
 use App\Submission;
 use App\JenisDokumen;
 use App\VerifikasiOkh;
@@ -16,6 +15,7 @@ use App\JenisPengajuan;
 use App\ReviewSubstansi;
 use App\ApprovalPimpinan;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use App\Services\NotificationService;
 use Illuminate\Support\Facades\Storage;
 
@@ -30,52 +30,52 @@ class WorkflowController extends Controller
     {
         $title              = "Pengajuan";
         $status             = Status::get();
-        $unit               = UnitKerja::where('is_deleted', 0)->get();
+        $divisi = DB::table('master_divisi')->orderBy('nama_divisi')->get();
         $jenis_layanan      = MasterLayanan::where('is_deleted', 0)->orderBy('nama_layanan')->get();
         $jenis_dokumen      = JenisDokumen::where('is_deleted', 0)->orderBy('nama_dokumen')->get();
         $jenis_pengajuan    = JenisPengajuan::where('is_deleted', 0)->orderBy('nama_pengajuan')->get();
 
-        return view('contents.workflow.pengajuan', compact('title', 'unit', 'jenis_dokumen', 'jenis_pengajuan', 'status', 'jenis_layanan'));
+        return view('contents.workflow.pengajuan', compact('title', 'divisi', 'jenis_dokumen', 'jenis_pengajuan', 'status', 'jenis_layanan'));
     }
 
     public function viewVerifikasi()
     {
         $title              = "Verifikasi OKH";
-        $unit               = UnitKerja::where('is_deleted', 0)->get();
+        $divisi = DB::table('master_divisi')->orderBy('nama_divisi')->get();
         $jenis_dokumen      = JenisDokumen::where('is_deleted', 0)->get();
         $jenis_pengajuan    = JenisPengajuan::where('is_deleted', 0)->get();
 
-        return view('contents.workflow.verifikasi-okh', compact('title', 'unit', 'jenis_dokumen', 'jenis_pengajuan'));
+        return view('contents.workflow.verifikasi-okh', compact('title', 'divisi', 'jenis_dokumen', 'jenis_pengajuan'));
     }
 
     public function viewReviewSubstansi()
     {
         $title              = "Reviu Substansi";
-        $unit               = UnitKerja::where('is_deleted', 0)->get();
+        $divisi = DB::table('master_divisi')->orderBy('nama_divisi')->get();
         $jenis_dokumen      = JenisDokumen::where('is_deleted', 0)->get();
         $jenis_pengajuan    = JenisPengajuan::where('is_deleted', 0)->get();
 
-        return view('contents.workflow.review-substansi', compact('title', 'unit', 'jenis_dokumen', 'jenis_pengajuan'));
+        return view('contents.workflow.review-substansi', compact('title', 'divisi', 'jenis_dokumen', 'jenis_pengajuan'));
     }
 
     public function viewLegalDrafting()
     {
         $title              = "Legal Drafting";
-        $unit               = UnitKerja::where('is_deleted', 0)->get();
+        $divisi = DB::table('master_divisi')->orderBy('nama_divisi')->get();
         $jenis_dokumen      = JenisDokumen::where('is_deleted', 0)->get();
         $jenis_pengajuan    = JenisPengajuan::where('is_deleted', 0)->get();
 
-        return view('contents.workflow.legal-drafting', compact('title', 'unit', 'jenis_dokumen', 'jenis_pengajuan'));
+        return view('contents.workflow.legal-drafting', compact('title', 'divisi', 'jenis_dokumen', 'jenis_pengajuan'));
     }
 
     public function viewApprovalPimpinan()
     {
         $title              = "Approval Pimpinan";
-        $unit               = UnitKerja::where('is_deleted', 0)->get();
+        $divisi = DB::table('master_divisi')->orderBy('nama_divisi')->get();
         $jenis_dokumen      = JenisDokumen::where('is_deleted', 0)->get();
         $jenis_pengajuan    = JenisPengajuan::where('is_deleted', 0)->get();
 
-        return view('contents.workflow.approval-pimpinan', compact('title', 'unit', 'jenis_dokumen', 'jenis_pengajuan'));
+        return view('contents.workflow.approval-pimpinan', compact('title', 'divisi', 'jenis_dokumen', 'jenis_pengajuan'));
     }
 
     public function detailPengajuan($id)
@@ -85,7 +85,7 @@ class WorkflowController extends Controller
             'master_jenis_dokumen.nama_dokumen',
             'master_jenis_dokumen.nama_dokumen as nama_dokumen',
             'master_jenis_pengajuan.nama_pengajuan',
-            'master_unit_kerja.nama_unit_kerja'
+            DB::raw('COALESCE(master_divisi.nama_divisi, submissions.unit_pemohon) AS nama_divisi_pemohon')
         )
             ->leftJoin(
                 'master_jenis_dokumen',
@@ -100,10 +100,10 @@ class WorkflowController extends Controller
                 'master_jenis_pengajuan.id'
             )
             ->leftJoin(
-                'master_unit_kerja',
-                'submissions.unit_pemohon',
+                'master_divisi',
+                'submissions.divisi_pemohon_id',
                 '=',
-                'master_unit_kerja.id'
+                'master_divisi.id'
             )
             ->where('submissions.id', $id)
             ->first();
@@ -127,7 +127,7 @@ class WorkflowController extends Controller
             'submissions.*',
             'master_jenis_dokumen.nama_dokumen',
             'master_jenis_pengajuan.nama_pengajuan',
-            'master_unit_kerja.nama_unit_kerja'
+            DB::raw('COALESCE(master_divisi.nama_divisi, submissions.unit_pemohon) AS nama_divisi_pemohon')
         )
             ->leftJoin(
                 'master_jenis_dokumen',
@@ -142,10 +142,10 @@ class WorkflowController extends Controller
                 'master_jenis_pengajuan.id'
             )
             ->leftJoin(
-                'master_unit_kerja',
-                'submissions.unit_pemohon',
+                'master_divisi',
+                'submissions.divisi_pemohon_id',
                 '=',
-                'master_unit_kerja.id'
+                'master_divisi.id'
             )
             ->where('submissions.id', $id)
             ->first();
@@ -169,7 +169,7 @@ class WorkflowController extends Controller
             'submissions.*',
             'master_jenis_dokumen.nama_dokumen',
             'master_jenis_pengajuan.nama_pengajuan',
-            'master_unit_kerja.nama_unit_kerja'
+            DB::raw('COALESCE(master_divisi.nama_divisi, submissions.unit_pemohon) AS nama_divisi_pemohon')
         )
             ->leftJoin(
                 'master_jenis_dokumen',
@@ -184,10 +184,10 @@ class WorkflowController extends Controller
                 'master_jenis_pengajuan.id'
             )
             ->leftJoin(
-                'master_unit_kerja',
-                'submissions.unit_pemohon',
+                'master_divisi',
+                'submissions.divisi_pemohon_id',
                 '=',
-                'master_unit_kerja.id'
+                'master_divisi.id'
             )
             ->where('submissions.id', $id)
             ->first();
@@ -213,7 +213,7 @@ class WorkflowController extends Controller
             'submissions.*',
             'master_jenis_dokumen.nama_dokumen',
             'master_jenis_pengajuan.nama_pengajuan',
-            'master_unit_kerja.nama_unit_kerja'
+            DB::raw('COALESCE(master_divisi.nama_divisi, submissions.unit_pemohon) AS nama_divisi_pemohon')
         )
             ->leftJoin(
                 'master_jenis_dokumen',
@@ -228,10 +228,10 @@ class WorkflowController extends Controller
                 'master_jenis_pengajuan.id'
             )
             ->leftJoin(
-                'master_unit_kerja',
-                'submissions.unit_pemohon',
+                'master_divisi',
+                'submissions.divisi_pemohon_id',
                 '=',
-                'master_unit_kerja.id'
+                'master_divisi.id'
             )
             ->where('submissions.id', $id)
             ->first();
@@ -259,7 +259,7 @@ class WorkflowController extends Controller
             'submissions.*',
             'master_jenis_dokumen.nama_dokumen',
             'master_jenis_pengajuan.nama_pengajuan',
-            'master_unit_kerja.nama_unit_kerja'
+            DB::raw('COALESCE(master_divisi.nama_divisi, submissions.unit_pemohon) AS nama_divisi_pemohon')
         )
             ->leftJoin(
                 'master_jenis_dokumen',
@@ -274,10 +274,10 @@ class WorkflowController extends Controller
                 'master_jenis_pengajuan.id'
             )
             ->leftJoin(
-                'master_unit_kerja',
-                'submissions.unit_pemohon',
+                'master_divisi',
+                'submissions.divisi_pemohon_id',
                 '=',
-                'master_unit_kerja.id'
+                'master_divisi.id'
             )
             ->where('submissions.id', $id)
             ->first();
@@ -314,8 +314,8 @@ class WorkflowController extends Controller
             $data   = $data->where('status', $request->status);
         }
 
-        if (!empty($request->unit_pemohon)) {
-            $data   = $data->where('unit_pemohon', $request->unit_pemohon);
+        if (!empty($request->divisi_pemohon_id)) {
+            $data   = $data->where('divisi_pemohon_id', $request->divisi_pemohon_id);
         }
 
         if (!empty($request->jenis_dokumen)) {
@@ -325,7 +325,7 @@ class WorkflowController extends Controller
         $data   = $data
             ->leftJoin('master_jenis_dokumen', 'submissions.jenis_dokumen', '=', 'master_jenis_dokumen.id')
             ->leftJoin('master_jenis_pengajuan', 'submissions.tipe_pengajuan', '=', 'master_jenis_pengajuan.id')
-            ->leftJoin('master_unit_kerja', 'submissions.unit_pemohon', '=', 'master_unit_kerja.id')
+            ->leftJoin('master_divisi', 'submissions.divisi_pemohon_id', '=', 'master_divisi.id')
             ->leftJoin('master_status', 'submissions.status', '=', 'master_status.id')
             ->get();
 
@@ -359,7 +359,7 @@ class WorkflowController extends Controller
                 'title'               => 'required|string|max:255',
                 'partner_name'        => 'nullable|string|max:255',
                 'partner_email'       => 'required',
-                'applicant_unit_id'   => 'required',
+                'applicant_division_id' => 'required|integer|exists:master_divisi,id',
                 'scope'               => 'nullable|string',
                 'document'            => 'nullable|file|mimes:pdf,doc,docx|max:10240',
             ]);
@@ -426,7 +426,7 @@ class WorkflowController extends Controller
                 'judul'             => $request->title,
                 'nama_mitra'        => $request->partner_name,
                 'email_mitra'       => $request->partner_email,
-                'unit_pemohon'      => $request->applicant_unit_id,
+                'divisi_pemohon_id'      => $request->applicant_division_id,
                 'ruang_lingkup'     => $request->scope,
                 'dokumen_awal'      => $documentPath,
                 'status'            => $request->status,
@@ -552,7 +552,7 @@ class WorkflowController extends Controller
         $data = Submission::select(
             'submissions.*',
             'master_jenis_dokumen.nama_dokumen',
-            'master_unit_kerja.nama_unit_kerja'
+            DB::raw('COALESCE(master_divisi.nama_divisi, submissions.unit_pemohon) AS nama_divisi_pemohon')
         )
             ->leftJoin(
                 'master_jenis_dokumen',
@@ -561,10 +561,10 @@ class WorkflowController extends Controller
                 'master_jenis_dokumen.id'
             )
             ->leftJoin(
-                'master_unit_kerja',
-                'submissions.unit_pemohon',
+                'master_divisi',
+                'submissions.divisi_pemohon_id',
                 '=',
-                'master_unit_kerja.id'
+                'master_divisi.id'
             )
             ->where('submissions.status', 1);
 
@@ -582,10 +582,10 @@ class WorkflowController extends Controller
             );
         }
 
-        if ($request->filled('unit_pemohon')) {
+        if ($request->filled('divisi_pemohon_id')) {
             $data->where(
-                'submissions.unit_pemohon',
-                $request->unit_pemohon
+                'submissions.divisi_pemohon_id',
+                $request->divisi_pemohon_id
             );
         }
 
@@ -627,7 +627,7 @@ class WorkflowController extends Controller
         $data = Submission::select(
             'submissions.*',
             'master_jenis_dokumen.nama_dokumen',
-            'master_unit_kerja.nama_unit_kerja'
+            DB::raw('COALESCE(master_divisi.nama_divisi, submissions.unit_pemohon) AS nama_divisi_pemohon')
         )
             ->leftJoin(
                 'master_jenis_dokumen',
@@ -636,10 +636,10 @@ class WorkflowController extends Controller
                 'master_jenis_dokumen.id'
             )
             ->leftJoin(
-                'master_unit_kerja',
-                'submissions.unit_pemohon',
+                'master_divisi',
+                'submissions.divisi_pemohon_id',
                 '=',
-                'master_unit_kerja.id'
+                'master_divisi.id'
             )
             ->where('submissions.status', 2);
 
@@ -657,10 +657,10 @@ class WorkflowController extends Controller
             );
         }
 
-        if ($request->filled('unit_pemohon')) {
+        if ($request->filled('divisi_pemohon_id')) {
             $data->where(
-                'submissions.unit_pemohon',
-                $request->unit_pemohon
+                'submissions.divisi_pemohon_id',
+                $request->divisi_pemohon_id
             );
         }
 
@@ -702,7 +702,7 @@ class WorkflowController extends Controller
         $data = Submission::select(
             'submissions.*',
             'master_jenis_dokumen.nama_dokumen',
-            'master_unit_kerja.nama_unit_kerja'
+            DB::raw('COALESCE(master_divisi.nama_divisi, submissions.unit_pemohon) AS nama_divisi_pemohon')
         )
             ->leftJoin(
                 'master_jenis_dokumen',
@@ -711,10 +711,10 @@ class WorkflowController extends Controller
                 'master_jenis_dokumen.id'
             )
             ->leftJoin(
-                'master_unit_kerja',
-                'submissions.unit_pemohon',
+                'master_divisi',
+                'submissions.divisi_pemohon_id',
                 '=',
-                'master_unit_kerja.id'
+                'master_divisi.id'
             )
             ->where('submissions.status', 3);
 
@@ -732,10 +732,10 @@ class WorkflowController extends Controller
             );
         }
 
-        if ($request->filled('unit_pemohon')) {
+        if ($request->filled('divisi_pemohon_id')) {
             $data->where(
-                'submissions.unit_pemohon',
-                $request->unit_pemohon
+                'submissions.divisi_pemohon_id',
+                $request->divisi_pemohon_id
             );
         }
 
@@ -777,7 +777,7 @@ class WorkflowController extends Controller
         $data = Submission::select(
             'submissions.*',
             'master_jenis_dokumen.nama_dokumen',
-            'master_unit_kerja.nama_unit_kerja'
+            DB::raw('COALESCE(master_divisi.nama_divisi, submissions.unit_pemohon) AS nama_divisi_pemohon')
         )
             ->leftJoin(
                 'master_jenis_dokumen',
@@ -786,10 +786,10 @@ class WorkflowController extends Controller
                 'master_jenis_dokumen.id'
             )
             ->leftJoin(
-                'master_unit_kerja',
-                'submissions.unit_pemohon',
+                'master_divisi',
+                'submissions.divisi_pemohon_id',
                 '=',
-                'master_unit_kerja.id'
+                'master_divisi.id'
             )
             ->where('submissions.status', 3);
 
@@ -807,10 +807,10 @@ class WorkflowController extends Controller
             );
         }
 
-        if ($request->filled('unit_pemohon')) {
+        if ($request->filled('divisi_pemohon_id')) {
             $data->where(
-                'submissions.unit_pemohon',
-                $request->unit_pemohon
+                'submissions.divisi_pemohon_id',
+                $request->divisi_pemohon_id
             );
         }
 
