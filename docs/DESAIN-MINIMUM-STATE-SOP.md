@@ -61,10 +61,10 @@ Skrip tidak menggunakan Laravel migration, tidak mengisi data lama, dan dirancan
 ## 7. Hal yang tetap menunggu keputusan
 
 - Pemetaan resmi kombinasi layanan/jenis dokumen ke masing-masing SOP.
-- Target pengembalian pada cabang Ortaker langkah 5.
-- Target langkah kembali untuk penolakan pemeriksaan MoU/PKS langkah 6.
 - Keputusan apakah paraf/pengesahan tertentu tetap eksternal atau ada yang dilakukan di PENDIS.
-- Penetapan akun aktual untuk aktor tiap lane, termasuk pejabat pimpinan.
+- Penetapan akun aktual untuk aktor tiap lane, termasuk penanggung jawab langkah pertama dan pejabat pimpinan.
+
+Aturan pengembalian untuk seluruh enam SOP sudah ditetapkan pada Bagian 8: setiap pengembalian kembali kepada pemohon dan pengajuan ulang memulai dari langkah 1. Karena itu, target kembali ke langkah sebelumnya bukan lagi keputusan yang tertunda.
 
 Desain ini hanya menyiapkan struktur minimum; tidak menyatakan enam workflow sudah selesai diimplementasikan.
 
