@@ -7,5 +7,5 @@ use Illuminate\Database\Eloquent\Model;
 class Submission extends Model
 {
     protected $table    = 'submissions';
-    protected $fillable = ['id_master_layanan', 'code', 'jenis_dokumen', 'tipe_pengajuan', 'judul', 'nama_mitra', 'email_mitra', 'unit_pemohon', 'id_divisi_tujuan', 'sop_code', 'sop_step', 'sop_assigned_user_id', 'ruang_lingkup', 'dokumen_awal', 'status', 'created_by'];
+    protected $fillable = ['id_master_layanan', 'code', 'jenis_dokumen', 'tipe_pengajuan', 'judul', 'nama_mitra', 'email_mitra', 'unit_pemohon', 'id_divisi_tujuan', 'sop_code', 'sop_step', 'sop_required_role_id', 'ruang_lingkup', 'dokumen_awal', 'status', 'created_by'];
 }
