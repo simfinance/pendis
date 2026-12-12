@@ -219,4 +219,5 @@
 - Dokumen diperbarui: `docs/PEMETAAN-ENAM-SOP-WORKFLOW.md`, `docs/DESAIN-MINIMUM-STATE-SOP.md`, dan `docs/CHECKLIST-PENGUJIAN-PENDIS.md`. Checklist ditambah SOP-013 s.d. SOP-016; seluruhnya Belum diuji.
 - Belum mengubah controller workflow existing karena implementasi enam alur SOP belum diaktifkan dan pemetaan layanan/jenis dokumen serta penugasan aktor langkah pertama masih perlu dipastikan. Mengubah endpoint legacy saat ini berisiko mengubah perilaku pengajuan non-SOP yang telah disepakati tetap dipertahankan.
 - Tidak menjalankan pengujian, tidak mengeksekusi SQL, tidak mengubah staging, dan tidak mengubah branch `main`.
-- Waktu pencatatan: **12 Desember 2026, 09:24:10 WIB**.
+- Baris cabang penolakan pemeriksaan pada tabel SOP Pustakawan dan Penerjemah juga diselaraskan secara eksplisit: pengembalian kepada pemohon dan pengajuan ulang dari langkah 1.
+- Waktu pencatatan akhir pembaruan dokumen: **12 Desember 2026, 09:24:47 WIB**.
