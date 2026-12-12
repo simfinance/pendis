@@ -208,3 +208,6 @@ Task yang selesai: memisahkan akses lintas divisi untuk kebutuhan administrasi d
 - [ ] TKT-011 — Notifikasi tiket baru dan eskalasi hanya dikirim kepada user aktif pada divisi tujuan, bukan seluruh user berdasarkan role global. **Belum diuji**
 
 Semua skenario tetap Belum diuji. Tidak menjalankan pengujian pada task ini.
+
+
+- [ ] TKT-012 — Struktur ticketing tidak mensyaratkan `sop_required_role_id` atau otorisasi role per langkah; status SOP hanya menyimpan kode alur dan posisi eskalasi bila diperlukan. **Belum diuji**
