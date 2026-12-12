@@ -503,6 +503,7 @@
 
                     // Reset form
                     $('#formPengajuan')[0].reset();
+                    $('#id_divisi_tujuan').val('{{ Auth::user()->id_divisi }}').trigger('change');
 
 
                     // Reset Jenis Layanan
