@@ -118,3 +118,15 @@ Aktivitas manual, aktivitas pada aplikasi eksternal, dan aktivitas yang tidak me
 ---
 
 Dokumen ini mencatat keputusan teknis dan batas implementasi. Dokumen ini bukan pernyataan bahwa perubahan kode telah selesai atau telah diuji.
+
+
+## 11. Pemisahan role aplikasi dan aktor SOP
+
+- `menu_group` tetap digunakan untuk role dan hak akses aplikasi.
+- Jabatan/lane dalam SOP (Pelaksana/Fungsional, Kasubtim, Ketua Tim, Sekretaris, Direktur, dan Direktur Jenderal) bukan role aplikasi baru.
+- Untuk setiap pengajuan SOP, penanggung jawab langkah ditetapkan kepada akun pengguna tertentu dalam divisi pemroses yang sesuai.
+- Tidak dibuat tabel role khusus per jabatan SOP, editor workflow, atau workflow engine dinamis.
+- Enam alur ditulis statis dan eksplisit. Riwayat aktivitas menggunakan tabel `history` existing sejauh struktur aktual mendukung.
+- Persetujuan, paraf, dan pengesahan pejabat tidak dianggap sebagai tanda tangan digital PENDIS. Dokumen hasil proses diunggah pada checkpoint digital yang relevan; tidak membangun tanda tangan elektronik.
+- Aktivitas manual atau eksternal tidak dicatat sebagai event yang seolah-olah dilakukan di PENDIS.
+- Pilihan ini merupakan pendekatan implementasi minimum untuk menjaga biaya pengembangan dan pemeliharaan tetap rendah.
