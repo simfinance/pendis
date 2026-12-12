@@ -44,10 +44,12 @@ Kode tersebut adalah identifier teknis, bukan aturan pemetaan otomatis dari jeni
 
 - `sop_code`, `sop_step`, dan `sop_assigned_user_id` harus diisi hanya setelah jenis layanan/dokumen dipetakan secara resmi ke salah satu SOP.
 - Jangan memilih SOP otomatis berdasarkan sembilan jenis pengajuan tambahan.
-- Penanggung jawab harus merupakan akun aktif dalam divisi pemroses yang sesuai.
+- Penanggung jawab harus merupakan akun aktif dalam divisi pemroses yang sesuai dan ditetapkan berdasarkan aturan akun yang sudah berlaku.
+- Gunakan akun dan role aplikasi existing; jangan membuat role baru untuk Ketua Tim, Kasubtim, Sekretaris, Direktur, atau Pelaksana. Role aplikasi tidak otomatis dianggap sebagai lane SOP.
 - Backend harus memeriksa divisi dan kecocokan penanggung jawab pada setiap aksi; menyembunyikan tombol saja tidak cukup.
 - Perubahan langkah dan penanggung jawab dilakukan dalam satu transaksi database agar tidak ada langkah yang berpindah tanpa penugasan berikutnya.
-- Catat hanya tindakan yang dilakukan di PENDIS ke `history`. Aktivitas manual/eksternal tetap tidak dibuat sebagai riwayat aplikasi palsu.
+- Persetujuan/pengesahan dilakukan melalui aksi approval di aplikasi pada langkah pejabat yang relevan. Tidak diperlukan paraf digital atau tanda tangan elektronik.
+- Catat hanya tindakan yang benar-benar dilakukan di PENDIS ke `history`. Aktivitas manual/eksternal tetap tidak dibuat sebagai riwayat aplikasi palsu.
 - Cabang Ortaker dan MoU/PKS yang masih memerlukan konfirmasi tidak boleh diaktifkan atau ditebak.
 
 ## 6. Skrip SQL
@@ -61,8 +63,8 @@ Skrip tidak menggunakan Laravel migration, tidak mengisi data lama, dan dirancan
 ## 7. Hal yang tetap menunggu keputusan
 
 - Pemetaan resmi kombinasi layanan/jenis dokumen ke masing-masing SOP.
-- Keputusan apakah paraf/pengesahan tertentu tetap eksternal atau ada yang dilakukan di PENDIS.
-- Penetapan akun aktual untuk aktor tiap lane, termasuk penanggung jawab langkah pertama dan pejabat pimpinan.
+- Pemetaan resmi kombinasi layanan/jenis dokumen ke masing-masing SOP.
+- Penetapan akun pengguna aktual untuk setiap lane mengikuti aturan akun dan pembagian divisi yang sudah berlaku; tidak membuat role/jabatan baru.
 
 Aturan pengembalian untuk seluruh enam SOP sudah ditetapkan pada Bagian 8: setiap pengembalian kembali kepada pemohon dan pengajuan ulang memulai dari langkah 1. Karena itu, target kembali ke langkah sebelumnya bukan lagi keputusan yang tertunda.
 
