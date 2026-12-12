@@ -16,12 +16,12 @@ use Illuminate\Support\Facades\Storage;
 class WorkflowController extends Controller
 {
     public function __construct()
-{
+    {
         $this->middleware('auth');
     }
 
     public function viewPengajuan()
-{
+    {
         $title = "Pengajuan";
 
         $workflowConfigs = DB::table('workflow_configs')
@@ -31,10 +31,10 @@ class WorkflowController extends Controller
         $workflowConfigMap = $workflowConfigs
             ->groupBy('master_layanan_id')
             ->map(function ($configs)
-{
+            {
                 return $configs->pluck('division_id')
                     ->map(function ($divisionId)
-{
+                    {
                         return (string) $divisionId;
                     })
                     ->values()
@@ -73,7 +73,7 @@ class WorkflowController extends Controller
     }
 
     public function detailPengajuan($id)
-{
+    {
         $submission = Submission::select(
             'submissions.*',
             'master_jenis_dokumen.nama_dokumen',
@@ -103,7 +103,7 @@ class WorkflowController extends Controller
             ->first();
 
         if (!$submission)
-{
+        {
             abort(404);
         }
 
@@ -123,7 +123,7 @@ class WorkflowController extends Controller
     }
 
     public function dataPengajuan(Request $request)
-{
+    {
         $query = Submission::query()
             ->select(
                 'submissions.*',
@@ -158,29 +158,29 @@ class WorkflowController extends Controller
             );
 
         if ((int) Auth::user()->role_id !== 1)
-{
+        {
             $query->where('submissions.created_by', Auth::id());
         }
 
         if ($request->filled('status') && $request->status !== 'none')
-{
+        {
             $query->where('submissions.submission_state', $request->status);
         }
 
         if ($request->filled('divisi_pemohon_id') && $request->divisi_pemohon_id !== 'none')
-{
+        {
             $query->where('submissions.divisi_pemohon_id', $request->divisi_pemohon_id);
         }
 
         if ($request->filled('jenis_dokumen') && $request->jenis_dokumen !== 'none')
-{
+        {
             $query->where('submissions.jenis_dokumen', $request->jenis_dokumen);
         }
 
         $data = $query->orderByDesc('submissions.updated_at')->get();
 
         foreach ($data as $value)
-{
+        {
             $label = $value->submission_state === 'in_progress'
                 ? ($value->nama_tahapan ?: 'Menunggu konfigurasi tahap')
                 : ($value->submission_state === 'completed'
@@ -200,7 +200,7 @@ class WorkflowController extends Controller
     }
 
     public function submitPengajuan(Request $request, NotificationService $notificationService)
-{
+    {
         $request->validate([
             'jenis_layanan' => 'required|integer|exists:master_layanan,id',
             'service_type_id' => 'required|integer|exists:master_jenis_dokumen,id',
@@ -219,7 +219,7 @@ class WorkflowController extends Controller
             ->first();
 
         if (!$workflowConfig)
-{
+        {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Kombinasi Divisi Pemohon dan Jenis Layanan belum memiliki konfigurasi alur.'
@@ -232,7 +232,7 @@ class WorkflowController extends Controller
             ->first();
 
         if (!$firstStep)
-{
+        {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Konfigurasi alur belum memiliki tahapan.'
@@ -240,13 +240,13 @@ class WorkflowController extends Controller
         }
 
         try
-{
+        {
             DB::beginTransaction();
 
             $documentPath = null;
 
             if ($request->hasFile('document'))
-{
+            {
                 $documentPath = $request->file('document')
                     ->store('documents/submissions', 'public');
             }
@@ -312,7 +312,7 @@ class WorkflowController extends Controller
                 ->value('nama_pengajuan') ?: 'Pengajuan';
 
             foreach ($recipients as $recipient)
-{
+            {
                 sendSubmissionStatusEmail($recipient->email, [
                     'kode_pengajuan' => $submission->code,
                     'judul_pengajuan' => $submission->judul,
@@ -331,8 +331,8 @@ class WorkflowController extends Controller
                 'code' => $code
             ]);
         }
-catch (\Throwable $th)
-{
+        catch (\Throwable $th)
+        {
             DB::rollBack();
 
             report($th);
@@ -346,19 +346,19 @@ catch (\Throwable $th)
     }
 
     public function document($id)
-{
+    {
         $submission = Submission::findOrFail($id);
         $this->ensureSubmissionAccess($submission);
 
         if (!$submission->dokumen_awal)
-{
+        {
             abort(404);
         }
 
         $path = $submission->dokumen_awal;
 
         if (!Storage::disk('public')->exists($path))
-{
+        {
             abort(404);
         }
 
@@ -368,19 +368,19 @@ catch (\Throwable $th)
     }
 
     public function downloadDocument($id)
-{
+    {
         $submission = Submission::findOrFail($id);
         $this->ensureSubmissionAccess($submission);
 
         if (!$submission->dokumen_awal)
-{
+        {
             abort(404);
         }
 
         $path = $submission->dokumen_awal;
 
         if (!Storage::disk('public')->exists($path))
-{
+        {
             abort(404);
         }
 
@@ -391,14 +391,14 @@ catch (\Throwable $th)
     }
 
     public function viewSteps()
-{
+    {
         return view('contents.workflow.steps', [
             'title' => 'Tugas Workflow'
         ]);
     }
 
     public function dataSteps()
-{
+    {
         $user = Auth::user();
 
         $query = DB::table('submissions')
@@ -423,10 +423,10 @@ catch (\Throwable $th)
             ->where('submissions.submission_state', 'in_progress');
 
         if ((int) $user->role_id !== 1)
-{
+        {
             $query->where('submissions.divisi_pemohon_id', $user->id_divisi)
                 ->whereExists(function ($accessQuery) use ($user)
-{
+                {
                     $accessQuery->select(DB::raw(1))
                         ->from('menu_akses')
                         ->where('menu_akses.userid', $user->user)
@@ -437,7 +437,7 @@ catch (\Throwable $th)
         $rows = $query->orderByDesc('submissions.updated_at')->get();
 
         foreach ($rows as $row)
-{
+        {
             $row->updated_label = date('d/m/Y H:i', strtotime($row->updated_at));
             $row->button = '<a class="btn btn-sm btn-primary" href="' . route('workflow.steps.process', $row->id) . '">Buka Tugas</a>';
         }
@@ -446,7 +446,7 @@ catch (\Throwable $th)
     }
 
     public function processStep($id)
-{
+    {
         $submission = DB::table('submissions')
             ->join('workflow_config_steps', 'submissions.current_workflow_step_id', '=', 'workflow_config_steps.id')
             ->leftJoin('master_divisi', 'submissions.divisi_pemohon_id', '=', 'master_divisi.id')
@@ -479,14 +479,14 @@ catch (\Throwable $th)
     }
 
     public function submitStep(Request $request, $id, NotificationService $notificationService)
-{
+    {
         $validated = $request->validate([
             'decision' => 'required|in:approve,reject',
             'catatan' => 'nullable|string|max:5000'
         ]);
 
         try
-{
+        {
             DB::beginTransaction();
 
             $submission = DB::table('submissions')
@@ -513,13 +513,13 @@ catch (\Throwable $th)
             $activity = 'Tahap ' . $currentStep->nama_tahapan . ' disetujui.';
 
             if ($validated['decision'] === 'reject')
-{
+            {
                 $state = 'rejected';
                 $historyTarget = 'rejected';
                 $activity = 'Pengajuan ditolak pada tahap ' . $currentStep->nama_tahapan . '.';
             }
-else
-{
+            else
+            {
                 $nextStep = DB::table('workflow_config_steps')
                     ->where('workflow_config_id', $submission->workflow_config_id)
                     ->where('urutan', '>', $currentStep->urutan)
@@ -527,12 +527,12 @@ else
                     ->first();
 
                 if ($nextStep)
-{
+                {
                     $historyTarget = (string) $nextStep->id;
                     $activity .= ' Pengajuan diteruskan ke tahap ' . $nextStep->nama_tahapan . '.';
                 }
-else
-{
+                else
+                {
                     $state = 'completed';
                     $historyTarget = 'completed';
                     $activity .= ' Seluruh tahapan workflow telah selesai.';
@@ -556,7 +556,7 @@ else
             ]);
 
             if ($nextStep)
-{
+            {
                 $recipients = $this->workflowStepRecipients(
                     $nextStep->menu_group_id,
                     $submission->divisi_pemohon_id
@@ -578,7 +578,7 @@ else
                     ->value('nama_pengajuan') ?: 'Pengajuan';
 
                 foreach ($recipients as $recipient)
-{
+                {
                     sendSubmissionStatusEmail($recipient->email, [
                         'kode_pengajuan' => $submission->code,
                         'judul_pengajuan' => $submission->judul,
@@ -598,8 +598,8 @@ else
                     : ($state === 'rejected' ? 'Pengajuan telah ditolak.' : 'Pengajuan diteruskan ke tahap berikutnya.')
             ]);
         }
-catch (\Symfony\Component\HttpKernel\Exception\HttpException $exception)
-{
+        catch (\Symfony\Component\HttpKernel\Exception\HttpException $exception)
+        {
             DB::rollBack();
 
             return response()->json([
@@ -607,8 +607,8 @@ catch (\Symfony\Component\HttpKernel\Exception\HttpException $exception)
                 'message' => $exception->getMessage()
             ], $exception->getStatusCode());
         }
-catch (\Throwable $exception)
-{
+        catch (\Throwable $exception)
+        {
             DB::rollBack();
             report($exception);
 
@@ -620,11 +620,11 @@ catch (\Throwable $exception)
     }
 
     private function ensureSubmissionAccess($submission)
-{
+    {
         $user = Auth::user();
 
         if ((int) $user->role_id === 1)
-{
+        {
             return;
         }
 
@@ -632,22 +632,22 @@ catch (\Throwable $exception)
             (int) $user->id !== (int) $submission->created_by &&
             (int) $user->id_divisi !== (int) $submission->divisi_pemohon_id
         )
-{
+        {
             abort(403);
         }
     }
 
     private function canProcessStep($submission)
-{
+    {
         $user = Auth::user();
 
         if ((int) $user->role_id === 1)
-{
+        {
             return true;
         }
 
         if ((int) $user->id_divisi !== (int) $submission->divisi_pemohon_id)
-{
+        {
             return false;
         }
 
@@ -658,7 +658,7 @@ catch (\Throwable $exception)
     }
 
     private function workflowStepRecipients($menuGroupId, $divisionId)
-{
+    {
         return DB::table('users')
             ->join('menu_akses', 'menu_akses.userid', '=', 'users.user')
             ->where('users.is_active', 1)
