@@ -211,3 +211,6 @@ Semua skenario tetap Belum diuji. Tidak menjalankan pengujian pada task ini.
 
 
 - [ ] TKT-012 — Struktur ticketing tidak mensyaratkan `sop_required_role_id` atau otorisasi role per langkah; status SOP hanya menyimpan kode alur dan posisi eskalasi bila diperlukan. **Belum diuji**
+
+
+- [ ] TKT-013 — Request tindakan dari user yang tidak berhak menghasilkan HTTP 403 (bukan 500) dan tidak mengubah status, riwayat, atau dokumen tiket. **Belum diuji**
