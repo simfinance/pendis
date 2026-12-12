@@ -286,3 +286,13 @@
 - Tidak mengubah urutan workflow existing pada task ini. Penerapan enam urutan SOP sebagai eskalasi ticketing menjadi pekerjaan berikutnya setelah pemetaan layanan/dokumen yang sah dipastikan; tidak ada pemetaan yang ditebak.
 - Tidak menjalankan test, tidak mengeksekusi SQL, tidak mengubah staging, dan tidak mengubah branch `main`.
 - Waktu pencatatan: **12 Desember 2026, 14:15:07 WIB**.
+
+
+## 12 Desember 2026 — Pembersihan rancangan role per langkah
+
+- Menghapus `sop_required_role_id` dari whitelist model `Submission` dan dari skrip SQL minimum state. State yang disiapkan untuk ticketing cukup `sop_code` dan `sop_step`, setelah pemeriksaan schema aktif.
+- Menghapus service `SopWorkflowAuthorization` karena tidak sesuai keputusan ticketing sederhana dan tidak pernah dihubungkan ke endpoint.
+- Menambahkan penegasan pada dokumen desain, pemetaan enam SOP, dan urutan kerja bahwa penanganan tiket ditentukan oleh divisi tujuan, bukan role per langkah.
+- Checklist ditambah TKT-012; belum diuji.
+- SQL tidak dieksekusi. Tidak ada perubahan database aktif, staging, atau branch `main`.
+- Waktu pencatatan: **12 Desember 2026, 14:15:54 WIB**.
