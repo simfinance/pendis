@@ -197,7 +197,7 @@ class SystemController extends Controller
 
                     return response()->json([
                         'status' => 'error',
-                        'message' => 'Konfigurasi tidak dapat diubah karena sudah digunakan oleh pengajuan. Buat konfigurasi baru jika alur perlu berbeda.'
+                        'message' => 'Konfigurasi tidak dapat diubah karena sudah digunakan oleh pengajuan. Tahapan yang sudah dipakai dipertahankan agar riwayat pengajuan tidak berubah.'
                     ], 422);
                 }
 
