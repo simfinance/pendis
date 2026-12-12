@@ -38,7 +38,6 @@ class HomeController extends Controller
         |--------------------------------------------------------------------------
         */
         $divisi = DB::table('master_divisi')
-            ->where('is_deleted', 0)
             ->orderBy('nama_divisi', 'asc')
             ->get();
 
@@ -47,10 +46,8 @@ class HomeController extends Controller
         | Filter Divisi
         |--------------------------------------------------------------------------
         |
-        | submissions.divisi_pemohon_id bertipe VARCHAR.
-        |
-        | Karena data lama dapat tersimpan sebagai nama unit maupun ID,
-        | filter dibuat dapat mencocokkan keduanya.
+        | Pengajuan baru menyimpan ID master_divisi pada divisi_pemohon_id.
+        | Data lama tetap ditampilkan melalui teks historis unit_pemohon.
         |
         */
         $selectedDivisiId = $request->input('divisi_id');
@@ -63,7 +60,6 @@ class HomeController extends Controller
         ) {
             $selectedDivisi = DB::table('master_divisi')
                 ->where('id', $selectedDivisiId)
-                ->where('is_deleted', 0)
                 ->first();
 
             if ($selectedDivisi) {
@@ -83,31 +79,8 @@ class HomeController extends Controller
         | Terapkan Filter Divisi
         |--------------------------------------------------------------------------
         */
-        if (
-            $selectedDivisiName !== null &&
-            $selectedDivisiId !== null
-        ) {
-            $baseQuery->where(function ($query) use (
-                $selectedDivisiId,
-                $selectedDivisiName
-            ) {
-                /*
-                 * Cocokkan dengan nama divisi.
-                 * TRIM + LOWER agar tidak sensitif terhadap spasi/huruf.
-                 */
-                $query->whereRaw(
-                    'LOWER(TRIM(submissions.divisi_pemohon_id)) = LOWER(TRIM(?))',
-                    [$selectedDivisiName]
-                );
-
-                /*
-                 * Antisipasi jika divisi_pemohon_id menyimpan ID divisi.
-                 */
-                $query->orWhere(
-                    'submissions.divisi_pemohon_id',
-                    (string) $selectedDivisiId
-                );
-            });
+        if ($selectedDivisiId !== null && $selectedDivisiId !== 'all') {
+            $baseQuery->where('submissions.divisi_pemohon_id', $selectedDivisiId);
         }
 
         /*
