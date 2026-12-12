@@ -6,6 +6,7 @@ use App\Notification;
 use App\Submission;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class NotificationController extends Controller
 {
@@ -69,7 +70,14 @@ class NotificationController extends Controller
         if (!empty($notification->submission_id))
         {
             $submission = Submission::select(
-                    'submissions.*'
+                    'submissions.*',
+                    DB::raw('COALESCE(master_divisi.nama_divisi, submissions.unit_pemohon) AS nama_divisi_pemohon')
+                )
+                ->leftJoin(
+                    'master_divisi',
+                    'submissions.divisi_pemohon_id',
+                    '=',
+                    'master_divisi.id'
                 )
                 ->where('submissions.id', $notification->submission_id)
                 ->first();
