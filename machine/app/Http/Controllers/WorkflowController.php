@@ -17,6 +17,7 @@ use App\ReviewSubstansi;
 use App\ApprovalPimpinan;
 use Illuminate\Http\Request;
 use App\Services\NotificationService;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 class WorkflowController extends Controller
@@ -24,6 +25,21 @@ class WorkflowController extends Controller
     public function __construct()
     {
         $this->middleware('auth');
+    }
+
+    private function authorizeDivisionAccess(Submission $submission)
+    {
+        $user = Auth::user();
+
+        if ((int) $user->role_id === 1) {
+            return;
+        }
+
+        abort_unless(
+            !empty($user->id_divisi)
+            && (int) $submission->id_divisi_tujuan === (int) $user->id_divisi,
+            403
+        );
     }
 
     public function viewPengajuan()
@@ -34,8 +50,9 @@ class WorkflowController extends Controller
         $jenis_layanan      = MasterLayanan::where('is_deleted', 0)->orderBy('nama_layanan')->get();
         $jenis_dokumen      = JenisDokumen::where('is_deleted', 0)->orderBy('nama_dokumen')->get();
         $jenis_pengajuan    = JenisPengajuan::where('is_deleted', 0)->orderBy('nama_pengajuan')->get();
+        $divisions          = DB::table('master_divisi')->orderBy('id')->get();
 
-        return view('contents.workflow.pengajuan', compact('title', 'unit', 'jenis_dokumen', 'jenis_pengajuan', 'status', 'jenis_layanan'));
+        return view('contents.workflow.pengajuan', compact('title', 'unit', 'jenis_dokumen', 'jenis_pengajuan', 'status', 'jenis_layanan', 'divisions'));
     }
 
     public function viewVerifikasi()
@@ -111,6 +128,8 @@ class WorkflowController extends Controller
         if (!$submission) {
             abort(404);
         }
+
+        $this->authorizeDivisionAccess($submission);
 
         $histories  = History::where(['id_submission' => $id])->orderBy('created_at', 'desc')->get();
 
@@ -306,8 +325,14 @@ class WorkflowController extends Controller
         $i      = 0;
         $data   = Submission::select('*', 'submissions.id as id', 'submissions.updated_at as updated_at');
 
-        if (Auth::user()->role_id != 1) {
-            $data   = $data->where('created_by', Auth::user()->id);
+        if ((int) Auth::user()->role_id !== 1) {
+            $data->where(function ($query) {
+                $query->where('created_by', Auth::user()->id);
+
+                if (!empty(Auth::user()->id_divisi)) {
+                    $query->orWhere('id_divisi_tujuan', Auth::user()->id_divisi);
+                }
+            });
         }
 
         if (!empty($request->status)) {
@@ -360,6 +385,7 @@ class WorkflowController extends Controller
                 'partner_name'        => 'nullable|string|max:255',
                 'partner_email'       => 'required',
                 'applicant_unit_id'   => 'required',
+                'id_divisi_tujuan'   => 'required|integer|exists:master_divisi,id',
                 'scope'               => 'nullable|string',
                 'document'            => 'nullable|file|mimes:pdf,doc,docx|max:10240',
             ]);
@@ -427,6 +453,7 @@ class WorkflowController extends Controller
                 'nama_mitra'        => $request->partner_name,
                 'email_mitra'       => $request->partner_email,
                 'unit_pemohon'      => $request->applicant_unit_id,
+                'id_divisi_tujuan'  => $request->id_divisi_tujuan,
                 'ruang_lingkup'     => $request->scope,
                 'dokumen_awal'      => $documentPath,
                 'status'            => $request->status,
@@ -498,7 +525,9 @@ class WorkflowController extends Controller
     public function updateStatus(Request $request, NotificationService $notificationService)
     {
         try {
-            Submission::where('id', $request->id)->update(['status' => $request->status]);
+            $submission = Submission::findOrFail($request->id);
+            $this->authorizeDivisionAccess($submission);
+            $submission->update(['status' => $request->status]);
 
             $data_status    = Status::where('id', $request->status)->first();
 
@@ -567,6 +596,10 @@ class WorkflowController extends Controller
                 'master_unit_kerja.id'
             )
             ->where('submissions.status', 1);
+
+        if ((int) Auth::user()->role_id !== 1) {
+            $data->where('submissions.id_divisi_tujuan', Auth::user()->id_divisi ?: 0);
+        }
 
         if ($request->filled('status')) {
             $data->where(
@@ -643,6 +676,10 @@ class WorkflowController extends Controller
             )
             ->where('submissions.status', 2);
 
+        if ((int) Auth::user()->role_id !== 1) {
+            $data->where('submissions.id_divisi_tujuan', Auth::user()->id_divisi ?: 0);
+        }
+
         if ($request->filled('status')) {
             $data->where(
                 'submissions.status',
@@ -717,6 +754,14 @@ class WorkflowController extends Controller
                 'master_unit_kerja.id'
             )
             ->where('submissions.status', 3);
+
+        if ((int) Auth::user()->role_id !== 1) {
+            $data->where('submissions.id_divisi_tujuan', Auth::user()->id_divisi ?: 0);
+        }
+
+        if ((int) Auth::user()->role_id !== 1) {
+            $data->where('submissions.id_divisi_tujuan', Auth::user()->id_divisi ?: 0);
+        }
 
         if ($request->filled('status')) {
             $data->where(
@@ -857,6 +902,7 @@ class WorkflowController extends Controller
             ]);
 
             $submission = Submission::findOrFail($id);
+            $this->authorizeDivisionAccess($submission);
 
             /*
             * Hanya pengajuan yang sudah dikirim
@@ -1259,6 +1305,7 @@ class WorkflowController extends Controller
     public function document($id)
     {
         $submission = Submission::findOrFail($id);
+        $this->authorizeDivisionAccess($submission);
 
         if (!$submission->dokumen_awal) {
             abort(404);
@@ -1298,6 +1345,7 @@ class WorkflowController extends Controller
     public function documentVerifikasi($id)
     {
         $submission = VerifikasiOkh::findOrFail($id);
+        $this->authorizeDivisionAccess(Submission::findOrFail($submission->id_submission));
 
         if (!$submission->lampiran) {
             abort(404);
@@ -1337,6 +1385,7 @@ class WorkflowController extends Controller
     public function documentReview($id)
     {
         $submission = ReviewSubstansi::findOrFail($id);
+        $this->authorizeDivisionAccess(Submission::findOrFail($submission->id_submission));
 
         if (!$submission->lampiran) {
             abort(404);
@@ -1376,6 +1425,7 @@ class WorkflowController extends Controller
     public function documentLegalDrafting($id)
     {
         $submission = LegalDrafting::findOrFail($id);
+        $this->authorizeDivisionAccess(Submission::findOrFail($submission->id_submission));
 
         if (!$submission->lampiran) {
             abort(404);
