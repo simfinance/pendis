@@ -67,7 +67,10 @@
 
                                         @foreach($jenis_layanan as $layanan)
 
-                                            <option value="{{ $layanan->id }}">
+                                            <option
+                                                value="{{ $layanan->id }}"
+                                                data-divisions="{{ implode(',', $workflowConfigMap[$layanan->id] ?? []) }}"
+                                            >
                                                 {{ $layanan->nama_layanan }}
                                             </option>
 
@@ -770,6 +773,41 @@
 
 
 
+    const workflowConfigMap = @json($workflowConfigMap);
+
+    function filterApplicantDivisions()
+    {
+        const serviceId = $('#jenis_layanan').val();
+        const allowedDivisions = workflowConfigMap[serviceId] || [];
+
+        $('#applicant_division_id option').each(function()
+        {
+            if (!this.value)
+            {
+                return;
+            }
+
+            const isAllowed = allowedDivisions
+                .map(String)
+                .includes(String(this.value));
+
+            $(this).prop('disabled', !isAllowed);
+        });
+
+        const selectedDivision = $('#applicant_division_id').val();
+
+        if (
+            selectedDivision &&
+            !allowedDivisions.map(String).includes(String(selectedDivision))
+        )
+        {
+            $('#applicant_division_id')
+                .val(null)
+                .trigger('change');
+        }
+    }
+
+
     // =========================================================
     // INIT SELECT2
     // =========================================================
@@ -843,6 +881,14 @@
             dropdownParent: $('#modal-form-pengajuan')
 
         });
+
+        $('#jenis_layanan').on('change', function()
+        {
+            filterApplicantDivisions();
+            loadDataDokumen();
+        });
+
+        filterApplicantDivisions();
 
     });
 
