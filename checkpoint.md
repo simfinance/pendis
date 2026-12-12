@@ -230,3 +230,13 @@
 - Checklist ditambah DB-012 untuk memastikan mass-assignment tersimpan setelah SQL diterapkan dan REG-006 untuk memastikan submission non-SOP tetap NULL pada state SOP.
 - Tidak menjalankan pengujian, tidak mengeksekusi SQL, tidak mengubah staging, dan tidak mengubah `main`.
 - Waktu pencatatan: **12 Desember 2026, 09:28:21 WIB**.
+
+
+## 12 Desember 2026 — Penyelarasan dokumen keputusan pengembalian SOP
+
+- Meninjau kembali dokumen desain minimum dan urutan pelaksanaan. Ditemukan dua butir lama yang masih menyebut target pengembalian Ortaker dan MoU/PKS sebagai keputusan tertunda, padahal aturan final untuk seluruh enam SOP telah disepakati: pengembalian kepada pemohon dan pengajuan ulang dari langkah 1.
+- Menghapus butir tertunda tersebut dari `docs/DESAIN-MINIMUM-STATE-SOP.md` dan memperbarui instruksi pada `docs/URUTAN-PELAKSANAAN-KERJA-PENDIS.md` agar mengikuti keputusan final tanpa mengubah keputusan lain.
+- Pemetaan layanan/jenis dokumen, penentuan akun aktual untuk lane tiap langkah (termasuk langkah pertama), dan keputusan digitalisasi paraf/pengesahan tetap belum ditetapkan; tidak dibuat asumsi baru.
+- Checklist ditambah DOC-001 untuk pemeriksaan konsistensi dokumen. Pengujian tetap ditunda; tidak ada test aplikasi/database yang dijalankan dan SQL tidak dieksekusi.
+- Tidak ada perubahan kode aplikasi, route, database, staging, atau branch `main`.
+- Waktu pembaruan: **12 Desember 2026, 09:41:26 WIB**.
