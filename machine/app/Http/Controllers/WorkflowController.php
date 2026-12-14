@@ -809,6 +809,7 @@ class WorkflowController extends Controller
         ]);
 
         $storedStepDocument = null;
+        $uploadedStepDocumentName = null;
 
         try
         {
@@ -851,13 +852,14 @@ class WorkflowController extends Controller
             if ($request->hasFile('step_document'))
             {
                 $uploadedFile = $request->file('step_document');
+                $uploadedStepDocumentName = substr($uploadedFile->getClientOriginalName(), 0, 255);
                 $storedStepDocument = $uploadedFile->store('documents/workflow-steps', 'local');
 
                 DB::table('workflow_step_documents')->insert([
                     'submission_id' => $submission->id,
                     'workflow_config_step_id' => $currentStep->id,
                     'uploaded_by' => Auth::id(),
-                    'original_name' => substr($uploadedFile->getClientOriginalName(), 0, 255),
+                    'original_name' => $uploadedStepDocumentName,
                     'file_path' => $storedStepDocument,
                     'mime_type' => $uploadedFile->getClientMimeType(),
                     'file_size' => $uploadedFile->getSize(),
@@ -870,11 +872,6 @@ class WorkflowController extends Controller
             $state = 'in_progress';
             $historyTarget = (string) $currentStep->id;
             $activity = 'Tahap ' . $currentStep->nama_tahapan . ' disetujui.';
-
-            if ($storedStepDocument)
-            {
-                $activity .= ' Dokumen tahapan diunggah.';
-            }
 
             if ($validated['decision'] === 'reject')
             {
@@ -901,6 +898,11 @@ class WorkflowController extends Controller
                     $historyTarget = 'completed';
                     $activity .= ' Seluruh tahapan workflow telah selesai.';
                 }
+            }
+
+            if ($storedStepDocument)
+            {
+                $activity .= ' Dokumen tahapan diunggah: ' . $uploadedStepDocumentName . '.';
             }
 
             DB::table('submissions')
@@ -993,6 +995,11 @@ class WorkflowController extends Controller
         catch (\Symfony\Component\HttpKernel\Exception\HttpException $exception)
         {
             DB::rollBack();
+
+            if ($storedStepDocument)
+            {
+                Storage::disk('local')->delete($storedStepDocument);
+            }
 
             return response()->json([
                 'status' => 'error',
