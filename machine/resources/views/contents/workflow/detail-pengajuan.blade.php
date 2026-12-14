@@ -419,6 +419,42 @@
 
                             @endif
 
+                            <hr>
+
+                            <h6 class="font-weight-bold mb-3">
+                                Dokumen dari Tahapan Workflow
+                            </h6>
+
+                            @forelse($stepDocuments as $stepDocument)
+                                <div class="d-flex flex-wrap align-items-center justify-content-between border rounded p-3 mb-2">
+                                    <div>
+                                        <div class="font-weight-bold">
+                                            {{ $stepDocument->original_name }}
+                                        </div>
+                                        <small class="text-muted">
+                                            {{ $stepDocument->nama_tahapan }} ·
+                                            {{ $stepDocument->nama_pengunggah ?: 'Petugas' }} ·
+                                            {{ $stepDocument->created_at ? \Carbon\Carbon::parse($stepDocument->created_at)->format('d-m-Y H:i') : '-' }}
+                                        </small>
+                                    </div>
+
+                                    <div>
+                                        <a href="{{ route('workflow.step-document', $stepDocument->id) }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-eye mr-1"></i>
+                                            Lihat
+                                        </a>
+                                        <a href="{{ route('workflow.step-document-download', $stepDocument->id) }}" class="btn btn-sm btn-outline-success">
+                                            <i class="fas fa-download mr-1"></i>
+                                            Download
+                                        </a>
+                                    </div>
+                                </div>
+                            @empty
+                                <div class="text-muted text-center py-3">
+                                    Belum ada dokumen yang diunggah pada tahapan workflow.
+                                </div>
+                            @endforelse
+
                         </div>
 
                     </div>
