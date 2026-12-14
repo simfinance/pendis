@@ -894,6 +894,39 @@
                                         @endif
                                     </div>
                                 </div>
+
+                                <div class="col-md-12 mt-3">
+                                    <span class="tg-label">
+                                        Dokumen dari Tahapan Sebelumnya
+                                    </span>
+
+                                    @forelse($stepDocuments as $stepDocument)
+                                        <div class="d-flex flex-wrap align-items-center justify-content-between border rounded p-2 mb-2">
+                                            <div>
+                                                <div class="font-weight-bold">
+                                                    {{ $stepDocument->original_name }}
+                                                </div>
+                                                <small class="text-muted">
+                                                    {{ $stepDocument->nama_tahapan }} ·
+                                                    {{ $stepDocument->nama_pengunggah ?: 'Petugas' }} ·
+                                                    {{ $stepDocument->created_at ? \Carbon\Carbon::parse($stepDocument->created_at)->format('d-m-Y H:i') : '-' }}
+                                                </small>
+                                            </div>
+                                            <div class="tg-docs">
+                                                <a href="{{ route('workflow.step-document', $stepDocument->id) }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                                                    <i class="fas fa-eye mr-1"></i>
+                                                    Lihat
+                                                </a>
+                                                <a href="{{ route('workflow.step-document-download', $stepDocument->id) }}" class="btn btn-outline-success btn-sm">
+                                                    <i class="fas fa-download mr-1"></i>
+                                                    Unduh
+                                                </a>
+                                            </div>
+                                        </div>
+                                    @empty
+                                        <span class="text-muted">Belum ada dokumen dari tahapan sebelumnya.</span>
+                                    @endforelse
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -940,8 +973,31 @@
                             </div>
 
                             <div class="card-body">
-                                <form id="workflow-step-form">
+                                <form id="workflow-step-form" enctype="multipart/form-data">
                                     @csrf
+
+                                    @if((int) $submission->allow_document_upload === 1)
+                                        <div class="form-group">
+                                            <label for="step_document">
+                                                Dokumen Tahapan
+                                                @if((int) $submission->require_document_upload === 1)
+                                                    <span class="text-danger">*</span>
+                                                    <small class="text-danger">(Wajib)</small>
+                                                @else
+                                                    <small class="text-muted">(Opsional)</small>
+                                                @endif
+                                            </label>
+                                            <input
+                                                type="file"
+                                                name="step_document"
+                                                id="step_document"
+                                                class="form-control-file"
+                                                accept=".pdf,.doc,.docx"
+                                                {{ (int) $submission->require_document_upload === 1 ? 'required' : '' }}
+                                            >
+                                            <small class="form-text text-muted">Format PDF, DOC, DOCX. Maksimal 10 MB.</small>
+                                        </div>
+                                    @endif
 
                                     <div class="form-group">
                                         <label for="catatan">Catatan Tahapan</label>
@@ -1085,14 +1141,16 @@
         buttons.prop('disabled', true);
         icon.attr('class', 'fas fa-spinner fa-spin mr-1');
 
+        var formData = new FormData($('#workflow-step-form')[0]);
+
+        formData.append('decision', decision);
+
         $.ajax({
             url: '{{ route('workflow.steps.submit', $submission->id) }}',
             type: 'POST',
-            data: {
-                _token: '{{ csrf_token() }}',
-                decision: decision,
-                catatan: $('#catatan').val()
-            },
+            data: formData,
+            processData: false,
+            contentType: false,
             success: function (response)
             {
                 try
