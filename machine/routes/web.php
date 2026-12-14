@@ -120,6 +120,8 @@ $router->group(['prefix' => 'workflow',  'as' => 'workflow.'], function () use (
 
     Route::get('/{id}/dokumen', "WorkflowController@document")->name('document');
     Route::get('/{id}/dokumen/download', "WorkflowController@downloadDocument")->name('document-download');
+    Route::get('/step-documents/{id}', "WorkflowController@viewStepDocument")->name('step-document');
+    Route::get('/step-documents/{id}/download', "WorkflowController@downloadStepDocument")->name('step-document-download');
 
 });
 
