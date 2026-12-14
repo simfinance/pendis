@@ -401,7 +401,24 @@
 
         $('#workflow-title').on('input', updateWorkflowPreview);
         $('#workflow-division, #workflow-service').on('change', updateWorkflowPreview);
-        $('#workflow-steps').on('input change', '.workflow-step-name, .workflow-step-group', updateWorkflowPreview);
+        $('#workflow-steps').on('input change', '.workflow-step-name, .workflow-step-group, .workflow-step-allow-upload, .workflow-step-require-upload', function()
+        {
+            if ($(this).hasClass('workflow-step-allow-upload'))
+            {
+                var stepItem = $(this).closest('.step-item');
+                var allowUpload = $(this).val() === '1';
+                var requireSelect = stepItem.find('.workflow-step-require-upload');
+
+                requireSelect.prop('disabled', !allowUpload);
+
+                if (!allowUpload)
+                {
+                    requireSelect.val('0');
+                }
+            }
+
+            updateWorkflowPreview();
+        });
     });
 
     function escapeWorkflowHtml(value)
@@ -431,15 +448,36 @@
 
         steps.forEach(function(step)
         {
-            appendWorkflowStep(step.nama, step.menu_group_id);
+            appendWorkflowStep(
+                step.nama,
+                step.menu_group_id,
+                step.allow_document_upload,
+                step.require_document_upload
+            );
         });
 
         refreshWorkflowStepNumbers();
         updateWorkflowPreview();
     }
 
-    function appendWorkflowStep(name, groupId)
+    function getWorkflowYesNoOptions(selectedValue)
     {
+        var value = String(selectedValue || '0');
+
+        return '<option value="1"' + (value === '1' ? ' selected' : '') + '>Ya</option>' +
+            '<option value="0"' + (value === '0' ? ' selected' : '') + '>Tidak</option>';
+    }
+
+    function appendWorkflowStep(name, groupId, allowDocumentUpload, requireDocumentUpload)
+    {
+        var allowValue = String(allowDocumentUpload || '0');
+        var requireValue = String(requireDocumentUpload || '0');
+
+        if (allowValue !== '1')
+        {
+            requireValue = '0';
+        }
+
         var stepHtml = `
             <div class="step-item">
                 <div class="step-number">0</div>
@@ -448,12 +486,25 @@
                         <label class="section-label">Nama Tahapan</label>
                         <input type="text" class="form-control workflow-step-name" value="${escapeWorkflowHtml(name || '')}" placeholder="Contoh: Pemeriksaan Dokumen">
                     </div>
-                    <div class="form-group mb-0">
+                    <div class="form-group mb-3">
                         <label class="section-label">Role Akses Penanggung Jawab</label>
                         <select class="form-control workflow-step-group">
                             ${getWorkflowGroupOptions(groupId)}
                         </select>
                         <div class="helper-text mt-1">Role Akses yang bertanggung jawab menangani tahap ini.</div>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="section-label">Tersedia upload dokumen?</label>
+                        <select class="form-control workflow-step-allow-upload">
+                            ${getWorkflowYesNoOptions(allowValue)}
+                        </select>
+                    </div>
+                    <div class="form-group mb-0">
+                        <label class="section-label">Wajib upload?</label>
+                        <select class="form-control workflow-step-require-upload" ${allowValue === '1' ? '' : 'disabled'}>
+                            ${getWorkflowYesNoOptions(requireValue)}
+                        </select>
+                        <div class="helper-text mt-1">Jika Ya, petugas harus mengunggah dokumen sebelum memproses tahap.</div>
                     </div>
                 </div>
                 <div class="step-actions">
@@ -542,7 +593,9 @@
         {
             steps.push({
                 nama: $(this).find('.workflow-step-name').val(),
-                menu_group_id: $(this).find('.workflow-step-group').val()
+                menu_group_id: $(this).find('.workflow-step-group').val(),
+                allow_document_upload: $(this).find('.workflow-step-allow-upload').val(),
+                require_document_upload: $(this).find('.workflow-step-require-upload').val()
             });
         });
 
@@ -569,12 +622,20 @@
                 return String(item.id) === String(step.menu_group_id);
             });
 
+            var uploadLabel = step.allow_document_upload === '1'
+                ? 'Upload tersedia'
+                : 'Upload tidak tersedia';
+            var requiredLabel = step.allow_document_upload === '1'
+                ? (step.require_document_upload === '1' ? 'Wajib upload' : 'Upload opsional')
+                : 'Tidak wajib upload';
+
             html += `
                 <div class="preview-step">
                     <div class="preview-index">${index + 1}</div>
                     <div>
                         <div class="preview-title">${escapeWorkflowHtml(step.nama || 'Tahap belum diberi nama')}</div>
                         <div class="preview-role">${escapeWorkflowHtml(group ? group.nama : 'Role Akses belum dipilih')}</div>
+                        <div class="preview-role">${uploadLabel} · ${requiredLabel}</div>
                     </div>
                 </div>
             `;
@@ -633,7 +694,11 @@
 
         var invalidStep = steps.some(function(step)
         {
-            return !$.trim(step.nama) || !step.menu_group_id;
+            return !$.trim(step.nama) ||
+                !step.menu_group_id ||
+                !['0', '1'].includes(step.allow_document_upload) ||
+                !['0', '1'].includes(step.require_document_upload) ||
+                (step.require_document_upload === '1' && step.allow_document_upload !== '1');
         });
 
         if (!steps.length || invalidStep)
