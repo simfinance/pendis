@@ -137,6 +137,23 @@ class WorkflowController extends Controller
         $canEditSubmission = in_array($submission->submission_state, ['draft', 'rejected'], true)
             && (int) $submission->created_by === (int) Auth::id();
 
+        $stepDocuments = DB::table('workflow_step_documents')
+            ->join(
+                'workflow_config_steps',
+                'workflow_config_steps.id',
+                '=',
+                'workflow_step_documents.workflow_config_step_id'
+            )
+            ->leftJoin('users', 'users.id', '=', 'workflow_step_documents.uploaded_by')
+            ->select(
+                'workflow_step_documents.*',
+                'workflow_config_steps.nama_tahapan',
+                'users.nama as nama_pengunggah'
+            )
+            ->where('workflow_step_documents.submission_id', $id)
+            ->orderBy('workflow_step_documents.created_at')
+            ->get();
+
         return view('contents.workflow.detail-pengajuan', [
             'title' => 'Detail Pengajuan',
             'histories' => $histories,
@@ -146,7 +163,8 @@ class WorkflowController extends Controller
             'jenis_dokumen' => $jenis_dokumen,
             'jenis_pengajuan' => $jenis_pengajuan,
             'divisi' => $divisi,
-            'canEditSubmission' => $canEditSubmission
+            'canEditSubmission' => $canEditSubmission,
+            'stepDocuments' => $stepDocuments
         ]);
     }
 
@@ -707,6 +725,8 @@ class WorkflowController extends Controller
                 'submissions.*',
                 'workflow_config_steps.nama_tahapan',
                 'workflow_config_steps.menu_group_id',
+                'workflow_config_steps.allow_document_upload',
+                'workflow_config_steps.require_document_upload',
                 'master_divisi.nama_divisi',
                 'master_jenis_dokumen.nama_dokumen',
                 'master_jenis_pengajuan.nama_pengajuan'
@@ -722,10 +742,28 @@ class WorkflowController extends Controller
             ->orderBy('created_at')
             ->get();
 
+        $stepDocuments = DB::table('workflow_step_documents')
+            ->join(
+                'workflow_config_steps',
+                'workflow_config_steps.id',
+                '=',
+                'workflow_step_documents.workflow_config_step_id'
+            )
+            ->leftJoin('users', 'users.id', '=', 'workflow_step_documents.uploaded_by')
+            ->select(
+                'workflow_step_documents.*',
+                'workflow_config_steps.nama_tahapan',
+                'users.nama as nama_pengunggah'
+            )
+            ->where('workflow_step_documents.submission_id', $id)
+            ->orderBy('workflow_step_documents.created_at')
+            ->get();
+
         return view('contents.workflow.process-step', [
             'title' => 'Proses Pengajuan',
             'submission' => $submission,
-            'histories' => $histories
+            'histories' => $histories,
+            'stepDocuments' => $stepDocuments
         ]);
     }
 
@@ -735,6 +773,42 @@ class WorkflowController extends Controller
             'decision' => 'required|in:approve,reject',
             'catatan' => 'nullable|string|max:5000'
         ]);
+
+        $initialSubmission = DB::table('submissions')
+            ->where('id', $id)
+            ->first();
+
+        abort_unless($initialSubmission, 404);
+        abort_unless($initialSubmission->submission_state === 'in_progress', 422);
+
+        $initialStep = DB::table('workflow_config_steps')
+            ->where('id', $initialSubmission->current_workflow_step_id)
+            ->where('workflow_config_id', $initialSubmission->workflow_config_id)
+            ->first();
+
+        abort_unless($initialStep, 422);
+        abort_unless($this->canProcessStep((object) array_merge((array) $initialSubmission, [
+            'menu_group_id' => $initialStep->menu_group_id
+        ])), 403);
+
+        if (
+            (int) $initialStep->allow_document_upload !== 1 &&
+            $request->hasFile('step_document')
+        )
+        {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Upload dokumen tidak tersedia pada tahapan ini.'
+            ], 422);
+        }
+
+        $request->validate([
+            'step_document' => (int) $initialStep->require_document_upload === 1
+                ? 'required|file|mimes:pdf,doc,docx|max:10240'
+                : 'nullable|file|mimes:pdf,doc,docx|max:10240'
+        ]);
+
+        $storedStepDocument = null;
 
         try
         {
@@ -758,10 +832,49 @@ class WorkflowController extends Controller
                 'menu_group_id' => $currentStep->menu_group_id
             ])), 403);
 
+            if (
+                (int) $currentStep->allow_document_upload !== 1 &&
+                $request->hasFile('step_document')
+            )
+            {
+                abort(422, 'Upload dokumen tidak tersedia pada tahapan ini.');
+            }
+
+            if (
+                (int) $currentStep->require_document_upload === 1 &&
+                !$request->hasFile('step_document')
+            )
+            {
+                abort(422, 'Dokumen wajib diunggah sebelum tahapan diproses.');
+            }
+
+            if ($request->hasFile('step_document'))
+            {
+                $uploadedFile = $request->file('step_document');
+                $storedStepDocument = $uploadedFile->store('documents/workflow-steps', 'local');
+
+                DB::table('workflow_step_documents')->insert([
+                    'submission_id' => $submission->id,
+                    'workflow_config_step_id' => $currentStep->id,
+                    'uploaded_by' => Auth::id(),
+                    'original_name' => substr($uploadedFile->getClientOriginalName(), 0, 255),
+                    'file_path' => $storedStepDocument,
+                    'mime_type' => $uploadedFile->getClientMimeType(),
+                    'file_size' => $uploadedFile->getSize(),
+                    'created_at' => now(),
+                    'updated_at' => now()
+                ]);
+            }
+
             $nextStep = null;
             $state = 'in_progress';
             $historyTarget = (string) $currentStep->id;
             $activity = 'Tahap ' . $currentStep->nama_tahapan . ' disetujui.';
+
+            if ($storedStepDocument)
+            {
+                $activity .= ' Dokumen tahapan diunggah.';
+            }
 
             if ($validated['decision'] === 'reject')
             {
@@ -889,6 +1002,12 @@ class WorkflowController extends Controller
         catch (\Throwable $exception)
         {
             DB::rollBack();
+
+            if ($storedStepDocument)
+            {
+                Storage::disk('local')->delete($storedStepDocument);
+            }
+
             report($exception);
 
             return response()->json([
@@ -896,6 +1015,51 @@ class WorkflowController extends Controller
                 'message' => 'Gagal memproses tahapan workflow.'
             ], 500);
         }
+    }
+
+    public function viewStepDocument($id)
+    {
+        $document = DB::table('workflow_step_documents')
+            ->where('id', $id)
+            ->first();
+
+        abort_unless($document, 404, 'Dokumen tahapan tidak ditemukan.');
+
+        $submission = Submission::findOrFail($document->submission_id);
+        $this->ensureSubmissionAccess($submission);
+
+        abort_unless(
+            Storage::disk('local')->exists($document->file_path),
+            404,
+            'File dokumen tidak ditemukan.'
+        );
+
+        return response()->file(
+            Storage::disk('local')->path($document->file_path)
+        );
+    }
+
+    public function downloadStepDocument($id)
+    {
+        $document = DB::table('workflow_step_documents')
+            ->where('id', $id)
+            ->first();
+
+        abort_unless($document, 404, 'Dokumen tahapan tidak ditemukan.');
+
+        $submission = Submission::findOrFail($document->submission_id);
+        $this->ensureSubmissionAccess($submission);
+
+        abort_unless(
+            Storage::disk('local')->exists($document->file_path),
+            404,
+            'File dokumen tidak ditemukan.'
+        );
+
+        return response()->download(
+            Storage::disk('local')->path($document->file_path),
+            $document->original_name
+        );
     }
 
     private function ensureSubmissionAccess($submission)
