@@ -55,7 +55,9 @@ class SystemController extends Controller
         $workflowSteps = [
             [
                 'nama' => '',
-                'menu_group_id' => ''
+                'menu_group_id' => '',
+                'allow_document_upload' => '0',
+                'require_document_upload' => '0'
             ]
         ];
 
@@ -73,7 +75,9 @@ class SystemController extends Controller
                 ->map(function ($step) {
                     return [
                         'nama' => $step->nama_tahapan,
-                        'menu_group_id' => (string) $step->menu_group_id
+                        'menu_group_id' => (string) $step->menu_group_id,
+                        'allow_document_upload' => (string) $step->allow_document_upload,
+                        'require_document_upload' => (string) $step->require_document_upload
                     ];
                 })
                 ->values()
@@ -146,8 +150,24 @@ class SystemController extends Controller
             'master_layanan_id' => 'required|integer|exists:master_layanan,id',
             'steps' => 'required|array|min:1',
             'steps.*.nama' => 'required|string|max:255',
-            'steps.*.menu_group_id' => 'required|integer|exists:menu_group,id'
+            'steps.*.menu_group_id' => 'required|integer|exists:menu_group,id',
+            'steps.*.allow_document_upload' => 'required|in:0,1',
+            'steps.*.require_document_upload' => 'required|in:0,1'
         ]);
+
+        foreach ($validated['steps'] as $step)
+        {
+            if (
+                (int) $step['require_document_upload'] === 1 &&
+                (int) $step['allow_document_upload'] !== 1
+            )
+            {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Upload wajib hanya dapat diaktifkan jika upload dokumen tersedia.'
+                ], 422);
+            }
+        }
 
         DB::beginTransaction();
 
@@ -236,6 +256,8 @@ class SystemController extends Controller
                     'nama_tahapan' => trim($step['nama']),
                     'urutan' => $index + 1,
                     'menu_group_id' => $step['menu_group_id'],
+                    'allow_document_upload' => $step['allow_document_upload'],
+                    'require_document_upload' => $step['require_document_upload'],
                     'created_at' => $now,
                     'updated_at' => $now
                 ];
